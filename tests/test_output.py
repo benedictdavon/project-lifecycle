@@ -50,7 +50,7 @@ def test_waivable_and_repair_errors_are_separated(repo):
     """F-07: the report never offers a waiver for an error a waiver cannot cover."""
     twice = f"\n## {fid(90)} · A\nStatus: planned\n- c\n" * 2
     repo.toml("medium").write("docs/product.md", "# P\n\nLine one.\nLine two.\nThree.\n" + twice)
-    (repo.path / "AGENTS.md").write_text("# Fixture project\n\nGoal: x\nDone when: y\n")
+    (repo.path / "AGENTS.md").write_text("# Fixture project\n\nGoal: x\nDone when: y\n", encoding="utf-8")
     text = repo.check_text("release").text
     assert "Draft now, or record a waiver:  ci, acceptance" in text
     repair = next(line for line in text.splitlines() if "Must be repaired" in line)

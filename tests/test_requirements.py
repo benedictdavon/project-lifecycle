@@ -78,7 +78,7 @@ def test_ci_detection(tmp_path):
         base = tmp_path / relative.replace("/", "_")
         repo = Repo(base).toml("medium").agents().claude().product((1, "planned"))
         repo.write(relative, "x: 1\n")
-        repo.write("lifecycle.toml", (base / "lifecycle.toml").read_text() + (
+        repo.write("lifecycle.toml", (base / "lifecycle.toml").read_text(encoding="utf-8") + (
             '[[acceptance]]\nfor = "release"\nwhat = "v1"\nby = "Owner"\n'
             'date = 2026-11-01\noutcome = "accepted"\n'))
         assert repo.check("release").has("ok", "ci"), relative

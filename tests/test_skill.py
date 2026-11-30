@@ -74,9 +74,9 @@ def test_eval_cases_are_complete():
     assert len(cases) >= 8
     for case in cases:
         assert re.fullmatch(r"[a-z][a-z0-9-]*", case.name), case.name
-        assert (case / "prompt.md").read_text().startswith("---\n"), case
-        assert f"name: {case.name}" in (case / "case.yaml").read_text(), case
+        assert (case / "prompt.md").read_text(encoding="utf-8").startswith("---\n"), case
+        assert f"name: {case.name}" in (case / "case.yaml").read_text(encoding="utf-8"), case
         graders = list((case / "graders").glob("*.md"))
         assert graders, case
         for grader in graders:
-            assert grader.read_text().startswith("---\ntype: llm\n"), grader
+            assert grader.read_text(encoding="utf-8").startswith("---\ntype: llm\n"), grader

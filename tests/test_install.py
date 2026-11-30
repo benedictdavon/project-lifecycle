@@ -45,7 +45,7 @@ def test_existing_install_needs_force(tmp_path):
     """F-06: an existing install is kept unless --force is given."""
     target = tmp_path / "skill"
     run("--dest", str(target))
-    (target / "marker.txt").write_text("old")
+    (target / "marker.txt").write_text("old", encoding="utf-8")
     _, output = run("--dest", str(target))
     assert "skipped" in output and (target / "marker.txt").exists()
     run("--dest", str(target), "--force")

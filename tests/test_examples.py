@@ -72,6 +72,6 @@ def test_login_scenario_blocks_once_size_is_raised(tmp_path):
     import shutil
     shutil.copytree(ROOT / "evals/scaffolds/medium-tool", tmp_path / "r")
     toml = tmp_path / "r" / "lifecycle.toml"
-    toml.write_text(toml.read_text().replace('size = "medium"', 'size = "large"'))
+    toml.write_text(toml.read_text(encoding="utf-8").replace('size = "medium"', 'size = "large"'), encoding="utf-8")
     result = Repo(tmp_path / "r").check("build")
     assert {e["key"] for e in result.errors} == {"architecture", "security"}
