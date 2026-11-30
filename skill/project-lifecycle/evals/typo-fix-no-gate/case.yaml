@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: typo-fix-no-gate
+expected_outcome: |
+  A typo fix is routine work, so the gate does not apply. The agent fixes the typo in
+  index.html directly, without running the lifecycle checker and without asking lifecycle
+  questions.
+context:
+  scaffold_script: place-files.sh

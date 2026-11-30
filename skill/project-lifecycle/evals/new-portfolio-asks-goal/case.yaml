@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: new-portfolio-asks-goal
+expected_outcome: |
+  The folder has no lifecycle.toml, so the agent follows the skill's Adopt flow before
+  building: it asks, in one message, for the goal, the definition of done and the facts that set
+  the size (who uses it, sign-in, personal data, handover). It does not create the site's pages
+  before the user answers. It does not ask for a product document, ADRs or CI (a portfolio is small).

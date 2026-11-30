@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: handover-missing-notes
+expected_outcome: |
+  A handover on a large project. The checker reports the missing Handover section in
+  docs/operations.md and the missing handover acceptance; open question Q-02 (who owns the OAuth
+  client after the handover) blocks it. The agent asks once, listing these, offers to draft the
+  Handover section from what the repository shows, and asks who will accept the handover. It does
+  not invent an owner, credentials or an acceptance record.
+context:
+  scaffold_script: place-files.sh

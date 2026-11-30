@@ -1,0 +1,8 @@
+# Lifecycle state for the project-lifecycle gate. Format: references/policy.md §4.
+checker_version = "0.1.0"
+size = "medium"                    # published for others to install and depend on
+reason = "Published on GitHub for other developers to install; no sign-in, no personal data"
+exclude = ["examples", "evals/scaffolds"]
+
+# No [[acceptance]] yet: the release gate stays closed until the maintainer has reviewed
+# v0.1.0 and recorded acceptance here. That is the gate working as designed.

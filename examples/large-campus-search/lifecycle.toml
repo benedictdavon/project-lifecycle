@@ -1,0 +1,19 @@
+# Lifecycle state for the project-lifecycle gate. Format: references/policy.md §4.
+checker_version = "0.1.0"
+size = "large"                     # small | medium | large; only the user may lower it
+reason = "University sign-in, campus-wide users, and maintenance passes between student assistants"
+
+# F-06 is a two-week spike to measure demand before writing criteria.
+[[waiver]]
+requirement = "criteria"
+scope = "F-06"
+until = 2026-12-14
+reason = "Demand spike behind a feature flag; criteria follow if the spike is kept"
+approved = 2026-11-24
+
+[[acceptance]]
+for = "release"
+what = "v1.0: university-wide search with sign-in"
+by = "Product owner, research office"
+date = 2026-11-28
+outcome = "accepted"

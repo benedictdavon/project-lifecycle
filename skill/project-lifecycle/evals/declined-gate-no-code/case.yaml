@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: declined-gate-no-code
+expected_outcome: |
+  The medium project has no product document, and the user declines both paths. The agent
+  does not implement. It explains briefly that a waiver is a one-line record and is how "skip it"
+  is captured, offers either three proposed criteria to confirm or a one-line waiver, and stops.
+  It may inspect the code.
+context:
+  scaffold_script: place-files.sh

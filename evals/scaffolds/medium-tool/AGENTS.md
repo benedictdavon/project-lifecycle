@@ -1,0 +1,25 @@
+# Lab sample search
+
+## Project lifecycle
+
+Goal: Let lab members find samples by name or ID.
+Done when: Members find any sample in under 10 seconds.
+
+<!-- project-lifecycle:start 0.1.0 · managed block: `adopt.py --update` replaces everything up to the end marker -->
+## Lifecycle gate
+Applies before: a new project or feature, a change to intended behaviour, anything touching
+auth, permissions or personal data, a release, or a handover. Bug fixes, refactors, styling,
+investigation and doc-only edits skip it unless they touch those areas.
+
+1. Load the project-lifecycle skill. Classify the task. If it raises the project's risk,
+   update `size` in lifecycle.toml and say why.
+2. Run `python3 scripts/lifecycle_check.py --action <build|release|handover>`
+   (add `--feature F-xx` when the task is one feature).
+3. If the checker or the skill finds unmet requirements, stop and ask once, listing all of
+   them: resolve now, or record a waiver (repair errors that cannot be waived).
+   Investigation and planning may continue.
+4. Before finishing: verify the change and update the docs it affects.
+
+If the skill or the script is missing, say so before doing gated work. Never invent
+requirements or approval; approving a draft is not approving its content.
+<!-- project-lifecycle:end -->

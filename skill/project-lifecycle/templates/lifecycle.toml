@@ -1,0 +1,21 @@
+# Lifecycle state for the project-lifecycle gate. Format: references/policy.md §4.
+checker_version = "0.1.0"
+size = "medium"                    # small | medium | large; only the user may lower it
+reason = "TBD: why this size (who depends on it, auth, personal data, handover)"
+# exclude = ["examples"]           # paths the checker must not scan for tests
+
+# A waiver is a user-approved exception. Delete it when it expires.
+# [[waiver]]
+# requirement = "security"         # a requirement key; `gate` cannot be waived
+# scope = "F-05"                   # optional: only for this feature
+# until = "release"                # release | handover | YYYY-MM-DD
+# reason = "Local prototype, synthetic data only"
+# approved = 2026-11-30
+
+# Acceptance by the owner or a representative user, before release and handover.
+# [[acceptance]]
+# for = "release"                  # release | handover
+# what = "Initial shared release"
+# by = "Product owner"
+# date = 2026-12-15
+# outcome = "accepted"             # accepted | changes-requested

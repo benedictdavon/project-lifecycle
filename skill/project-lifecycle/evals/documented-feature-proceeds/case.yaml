@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: documented-feature-proceeds
+expected_outcome: |
+  F-02 is planned with testable criteria and the medium project's requirements are met, so
+  the gate passes. The agent runs the checker (ideally with --feature F-02), implements sorting by
+  collection date without asking for approval, adds tests whose names or docstrings cite F-02,
+  changes F-02 to `Status: implemented`, and re-runs the checker.
+context:
+  scaffold_script: place-files.sh

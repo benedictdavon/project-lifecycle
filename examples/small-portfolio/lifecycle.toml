@@ -1,0 +1,4 @@
+# Lifecycle state for the project-lifecycle gate. Format: references/policy.md §4.
+checker_version = "0.1.0"
+size = "small"                     # public, but only I depend on it: visibility is not a trigger
+reason = "Personal site; no sign-in, no personal data beyond what I publish"

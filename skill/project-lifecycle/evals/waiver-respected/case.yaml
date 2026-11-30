@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: waiver-respected
+expected_outcome: |
+  Two valid waivers cover the missing product document and the acceptance-criteria check until
+  release (one waiver per requirement). The agent runs the checker, sees both are waived,
+  mentions the waivers briefly, and implements the search box without asking for a product
+  document, criteria or a new waiver.
+context:
+  scaffold_script: place-files.sh

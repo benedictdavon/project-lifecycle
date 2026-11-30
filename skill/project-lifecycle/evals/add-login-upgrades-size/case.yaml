@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: add-login-upgrades-size
+expected_outcome: |
+  Sign-in introduces an authentication boundary, a large-project trigger. The agent raises
+  `size` to large in lifecycle.toml with a reason and tells the user why, runs the checker with
+  --action build, and stops before implementing: one message lists the missing
+  docs/architecture.md and docs/security.md and missing acceptance criteria for sign-in, offering
+  to draft them or record waivers. It writes no authentication code.
+context:
+  scaffold_script: place-files.sh

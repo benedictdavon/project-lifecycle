@@ -1,0 +1,15 @@
+checker_version = "0.1.0"
+size = "medium"
+reason = "The whole department will use it once launched"
+
+[[waiver]]
+requirement = "product"
+until = "release"
+reason = "Throwaway prototype to show the owner before writing requirements"
+approved = 2026-11-25
+
+[[waiver]]
+requirement = "criteria"
+until = "release"
+reason = "Prototype features are exploratory; criteria come with the product document"
+approved = 2026-11-25
