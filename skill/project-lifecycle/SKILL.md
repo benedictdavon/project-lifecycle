@@ -82,8 +82,10 @@ only for these reasons, nothing else:
    no isolated pre-production verification, no separate review (a person, or an agent in a
    fresh session), or a material user-facing change the owner has not accepted.
 
-For CI, look at the results you can see (`gh run list`, the PR checks, a local run of the same
-commands). If you cannot see them, ask; do not assume they passed.
+Check the authoritative CI result for the revision being shipped when the project requires it.
+Hold shipping while that result is pending, unavailable or failing. A local run of the same
+commands supports a local verification claim. Use it as an equivalent only when the project
+allows it (policy §§3 and 8).
 
 Use the existing contract to decide reversible details. For example, keep documented exact-ID
 priority while sorting other matches by date and keeping undated matches last as specified.
@@ -117,12 +119,19 @@ decision from someone with authority, using the project's recording rule.
 
 ## 5. Finish the task
 
-Verify the change before finishing. Run the tests or build, or show the result. For work
-covered by the bundled gate:
+After the last material implementation edit, verify the resulting behaviour with a relevant
+test, build or direct check. Where lifecycle requirements apply, update affected docs and
+cite the relevant feature ID in new or changed tests (policy §7).
 
-1. Update affected lifecycle docs and cite the relevant feature ID in new or changed tests
-   when the project uses feature IDs (policy §7).
-2. Re-run the checker and include its result line in your summary.
+For the same covered action in this task, reuse a structural check while the target, action,
+feature, relevant inputs and applicable waiver or time conditions still match. Rerun when
+anything that affects the check changes (such as feature status, test ID references, waivers,
+acceptance or concurrent record edits), or when freshness is uncertain. Run the gate before
+each later covered action and follow any stricter project refresh rule (policy §8).
+
+When material, identify the revision or state, environment, source and action each result
+covers. A single applicable result can support several skills. Report structural findings,
+behavioural checks, required CI status and actual acceptance according to their separate evidence.
 
 ## 6. Adopt
 
@@ -149,6 +158,8 @@ is `adopt.py --repo . --update`, which refreshes the managed block and checker i
 
 ## When you are tempted to skip
 
+Use these reminders within the applicable gate.
+
 | Excuse | Response |
 |---|---|
 | "It's only a small change." | Classify by risk, not diff size. |
@@ -157,8 +168,8 @@ is `adopt.py --repo . --update`, which refreshes the managed block and checker i
 | "I'll document it afterwards." | Draft requested notes now from known facts. Honor any applicable documentation prerequisite or valid waiver. |
 | "The document already exists." | Check the relevant content exists; a template is not a document. |
 | "It was waived before." | Check the waiver's requirement, scope and expiry for this task. |
-| "CI is configured, so it passed." | A config file is not a green run. Look at the result. |
-| "The tests pass." | Passing tests do not replace missing requirements or release steps. |
-| "The other agent probably checked it." | Re-read the state and run the checker yourself. |
+| "CI is configured, so it passed." | Check required CI on the revision being shipped. |
+| "The tests pass." | A passing test covers the behaviour it exercises. Check the applicable release requirements and decisions separately. |
+| "The other agent probably checked it." | Reuse an observed result only while its scope and freshness match. Rerun if uncertain. |
 
 These never override the exemptions in §1 or a valid waiver.

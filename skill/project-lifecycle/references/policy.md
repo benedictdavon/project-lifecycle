@@ -72,6 +72,8 @@ Each requirement has a stable key. Waivers refer to these keys.
 
 ### Structural (checked by the script)
 
+Structural findings describe the checked files and conditions at the time of the run (§8).
+
 | Key | Satisfied by | Sizes | Actions |
 |---|---|---|---|
 | `gate` | `AGENTS.md` contains a `## Lifecycle gate` section | all | all |
@@ -91,7 +93,7 @@ Each requirement has a stable key. Waivers refer to these keys.
 |---|---|---|---|
 | `criteria` | Does the feature being built have testable acceptance criteria? | medium, large | build |
 | `open-questions` | Does an open question or an owner-only decision block this task? | all | all |
-| `ci-passed` | Did CI pass for the exact revision being released? | medium, large | release |
+| `ci-passed` | Did the project's required CI pass for the exact revision being released? | medium, large | release |
 | `preprod` | Was the release verified in an isolated environment (local, preview or staging)? | large | release |
 | `review` | Did a separate reviewer (a person, or an agent in a fresh session) check it before production? | large | release |
 | `materiality` | If this release materially changes what users see, has the owner accepted it? | medium, large | release |
@@ -104,6 +106,10 @@ Use the documented contract to resolve reversible implementation details, includ
 interactions between compatible requirements. Ask about ambiguity only when the available
 evidence cannot resolve a material decision about intended behaviour, access, retained data,
 external effects or an owner commitment. An open question holds only the action it affects.
+
+Verify behaviour after the last material implementation change. A successful local equivalent
+supports a local claim and may satisfy a policy that explicitly permits it. When the project
+requires authoritative CI, a pending or unavailable result leaves the release pending.
 
 **Substantive** means at least 3 content lines after removing blank lines, headings, HTML
 comments, table separators, and lines containing `TBD`. An unfilled template is not substantive.
@@ -167,6 +173,8 @@ is for before delivering it.
 - Required for `medium` and `large` at `release` and `handover`.
 - The checker looks at the **latest** record (by date) whose `for` matches the action. It must be
   `accepted`. A later `changes-requested` record blocks until a newer `accepted` one exists.
+  A structural result describes the matched record. Confirm actual acceptance from the
+  applicable decision and reassess when the record or action changes.
 - The checker cannot judge whether a later release is a *material* change that needs fresh
   acceptance. That is the `materiality` judgment check. For non-material releases the agent
   reuses the existing record and does not ask again.
@@ -214,6 +222,14 @@ python3 scripts/lifecycle_check.py --action build|release|handover [--feature F-
 | 1 | At least one unmet requirement or structural error |
 | 2 | Configuration or usage error (missing or malformed `lifecycle.toml`, bad arguments, Python < 3.11) |
 
+Reuse a structural result only within the same task and covered action when the repository
+target, action, feature, checker inputs and applicable time and waiver conditions still match.
+Rerun after changes to relevant files or records, including requirements, product status,
+test ID references, waivers or acceptance. Account for concurrent edits and dated waiver
+expiry. If freshness is uncertain, rerun. Run the gate before each subsequent covered action
+and honor stricter project refresh rules. When reporting important evidence, identify the
+revision or state, environment, source and action it actually covers.
+
 **Errors that a waiver can cover:** an unmet requirement from §3 (except `gate`).
 
 **Errors that must be repaired:** missing gate; duplicate `F-`/`Q-`/ADR numbers; `--feature` or
@@ -234,8 +250,9 @@ importing `AGENTS.md`; `handover` on a project that is not `large`.
 whether a test really verifies its criteria, staleness by modification date, or whether an ADR
 should exist. Those need judgment, not pattern matching.
 
-**CI detection:** `.github/workflows/*.yml|yaml`, `.gitlab-ci.yml`, `.circleci/config.yml`,
-`azure-pipelines.yml`, `bitbucket-pipelines.yml`, `.woodpecker.yml`, `.woodpecker/`,
+**CI detection** checks configuration presence. Confirm CI results from the applicable
+authoritative source. Recognized paths are `.github/workflows/*.yml|yaml`, `.gitlab-ci.yml`,
+`.circleci/config.yml`, `azure-pipelines.yml`, `bitbucket-pipelines.yml`, `.woodpecker.yml`, `.woodpecker/`,
 `.forgejo/workflows/`, `.gitea/workflows/`, `Jenkinsfile`.
 
 **Test detection:** files under a directory named `tests`, `test`, `__tests__`, `spec`, `specs`
