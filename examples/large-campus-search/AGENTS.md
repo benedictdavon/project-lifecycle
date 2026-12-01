@@ -28,11 +28,16 @@ investigation and doc-only edits skip it unless they touch those areas.
 
 1. Load the project-lifecycle skill. Classify the task. If it raises the project's risk,
    update `size` in lifecycle.toml and say why.
-2. Run `python3 scripts/lifecycle_check.py --action <build|release|handover>`
-   (add `--feature F-xx` when the task is one feature).
-3. If the checker or the skill finds unmet requirements, stop and ask once, listing all of
-   them: resolve now, or record a waiver (repair errors that cannot be waived).
-   Investigation and planning may continue.
+2. Before each covered action, run the checker with an available Python 3.11+ interpreter.
+   Check `python --version`, then run `python scripts/lifecycle_check.py --action build`.
+   On Windows, for example, check `py -3.11 --version` and use `py -3.11` in place of
+   `python` if that version is installed. Choose `build`, `release` or `handover` and add
+   `--feature F-xx` when the task concerns one defined feature.
+3. Resolve reversible details using the documented contract. Hold the covered action for
+   unmet requirements or material decisions that need authority, and ask once about them.
+   Honor applicable waivers and repair non-waivable errors. Continue independent authorized
+   work, including drafting requested handover notes with unknowns marked. Transfer or ship
+   only with applicable authorization.
 4. Before finishing: verify the change and update the docs it affects.
 
 If the skill or the script is missing, say so before doing gated work. Never invent

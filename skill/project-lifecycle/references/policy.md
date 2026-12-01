@@ -49,8 +49,16 @@ The gate runs for three actions. Everything else is routine work and skips the g
 
 During a production incident, contain or restore first; reconcile documents afterwards.
 
+Under this gate, a repair touching auth, permissions or personal data is a covered build
+even when it restores documented behaviour. In an unadopted project, proceed with a safe
+restoration under the existing contract. A proposed expansion of access or other
+material change still needs any applicable policy decision.
+
 A task that spans several actions runs each gate immediately before its action: `build` before
 implementing, `release` before shipping the finished revision, `handover` before the transfer.
+Hold only the operation governed by an unmet prerequisite. Continue independent authorized
+work. Draft requested handover notes from known facts and mark unknowns while any required
+transfer authority is pending.
 
 For Medium and Large projects with an unwaived product requirement, reserve a new feature's
 ID in `docs/product.md` (`Status: planned`) before the gate runs with `--feature`. Respect
@@ -91,6 +99,11 @@ Each requirement has a stable key. Waivers refer to these keys.
 These are the **only** reasons the agent may stop on its own judgment. Anything else is a
 suggestion, not a blocker. This list is closed on purpose: an open-ended "semantic blocker"
 lets an agent invent reasons to interrupt.
+
+Use the documented contract to resolve reversible implementation details, including
+interactions between compatible requirements. Ask about ambiguity only when the available
+evidence cannot resolve a material decision about intended behaviour, access, retained data,
+external effects or an owner commitment. An open question holds only the action it affects.
 
 **Substantive** means at least 3 content lines after removing blank lines, headings, HTML
 comments, table separators, and lines containing `TBD`. An unfilled template is not substantive.
@@ -157,6 +170,13 @@ is for before delivering it.
 - The checker cannot judge whether a later release is a *material* change that needs fresh
   acceptance. That is the `materiality` judgment check. For non-material releases the agent
   reuses the existing record and does not ask again.
+- Confirm the decision comes from someone with authority for the action and follow the
+  project's recording rule. The `by` field identifies the person who accepted that record.
+  Reuse that person when their authority for the same purpose is established. A release
+  acceptor may have no handover authority.
+- Drafting notes is preparation. Mark unknowns and ask together for the OAuth owner,
+  recipient or acceptance still needed. Hold the transfer or release while its actual
+  authorization is unresolved, including when a waiver covers a documentation requirement.
 
 ## 7. Document formats
 

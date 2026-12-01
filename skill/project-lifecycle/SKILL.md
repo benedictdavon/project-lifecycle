@@ -51,16 +51,22 @@ the prerequisite, with explicit authorization for any new persistent setup.
 
 ## 3. Run the checker
 
-```bash
-python3 scripts/lifecycle_check.py --action <build|release|handover> [--feature F-07]
+```text
+python --version
+python scripts/lifecycle_check.py --action build
+
+py -3.11 --version
+py -3.11 scripts/lifecycle_check.py --action build
 ```
 
-Use `python` or `py` on Windows. Pass `--feature` for one defined feature so its scoped
-waivers apply. Follow policy §§2 and 7 for feature ID reservation and formats. When an
-applicable gate calls for reserving a planned feature, keep any proposed criteria clearly
-labelled as drafts. `Status: planned` tracks implementation. Use confirmed requirements and
-existing authorized decisions to answer the criteria check. A structural pass or agent-authored
-criteria supply no user approval.
+Use an available Python 3.11+ interpreter. The first example uses `python` across platforms
+(`python3` where that is the available command). The second uses the Windows launcher;
+select an installed 3.11+ version. Choose `--action build`, `release` or `handover` for the task.
+Pass `--feature` for one defined feature so its scoped waivers apply. Follow policy §§2 and 7
+for feature ID reservation and formats. When reserving a planned feature under the gate,
+label any proposed criteria as drafts. `Status: planned` tracks implementation. Use confirmed
+requirements and existing authorized decisions to answer the criteria check. A structural pass
+or agent-authored criteria supply no user approval.
 
 Exit 0 means the structural requirements are met, 1 means something is unmet, and 2 means a
 setup or usage problem. Apply §2 if the checker or its required state is missing.
@@ -68,9 +74,10 @@ setup or usage problem. Apply §2 if the checker or its required state is missin
 The script cannot judge content. Its "Judgment checks" lines are yours to answer. You may stop
 only for these reasons, nothing else:
 
-1. The feature being built has no testable acceptance criteria, or they are ambiguous.
-2. An open question (`docs/questions.md`) or a decision only the owner can make blocks the task:
-   access rules, hosting, data retention, naming, licensing.
+1. An applicable feature is missing testable acceptance criteria, or the documented contract
+   leaves intended behaviour materially unresolved.
+2. An open question (`docs/questions.md`) or an owner-only decision materially affects the
+   covered action, such as eligibility, data retention, external effects or a commitment.
 3. A release-time judgment check is unmet: CI has not passed for the revision being released,
    no isolated pre-production verification, no separate review (a person, or an agent in a
    fresh session), or a material user-facing change the owner has not accepted.
@@ -78,44 +85,35 @@ only for these reasons, nothing else:
 For CI, look at the results you can see (`gh run list`, the PR checks, a local run of the same
 commands). If you cannot see them, ask; do not assume they passed.
 
-Anything else you notice is a suggestion: mention it after the work, do not block on it.
+Use the existing contract to decide reversible details. For example, keep documented exact-ID
+priority while sorting other matches by date and keeping undated matches last as specified.
+Ask a focused question if competing requirements leave a material decision unresolved.
 
-## 4. If anything is unmet: stop and ask once
+## 4. Resolve what holds the covered action
 
-Send one message that lists every unmet item, structural and judgment. The checker marks
-which errors a waiver can cover ("Draft now, or record a waiver") and which must be repaired
-("Must be repaired"): a duplicate ID, a malformed record, a missing gate, or a waiver that has
-reached its milestone. Offer a waiver only where one is possible. For waivable items, offer
-two paths:
+Continue independent authorized work. Hold the operation with an unmet prerequisite and ask
+once about the outstanding structural and judgment items that need a decision. Repair
+non-waivable errors and offer a waiver only where the project permits one. If an applicable
+requirement stays unmet and the authorized user declines a waiver, the covered action stays
+pending.
 
-```
-Before I build F-07 (CSV export), 2 lifecycle items are missing for this large project:
-1. docs/security.md: there is no threat model yet. I can draft one from the code now.
-2. F-07 has no acceptance criteria. Proposed: (a) …, (b) …. Confirm or edit.
-For each: draft/confirm it now, or record a waiver (I'll note the reason and expiry).
-```
+Draft requested handover notes now using confirmed facts from the user and the repository.
+Use the operations template where helpful. Mark unknowns and ask together about the missing
+OAuth owner, recipient or acceptance when they are needed. Transfer waits for applicable
+authorization. Use the same approach for authorized release preparation while shipping is pending.
 
-Until the user answers, you may investigate and plan, but do not modify implementation files.
-If the user declines both paths, do not implement; explain that a waiver is one line and is
-how "skip it" gets recorded.
+A repair that restores documented behaviour in an unadopted project can proceed when safe.
+An applicable security gate still applies to that repair. A proposed expansion of access,
+new external effects or other material changes may require a decision. During a production
+incident, contain or restore first (policy §2).
 
-**Drafting rules.** Start from `templates/`. Write only facts the user or the code confirms;
-turn unknowns into `Q-xx` entries instead of guessing. A draft is not approved until the user
-approves its content; "yes, draft it" approves drafting, not the requirements. For an existing
-codebase, describe current behaviour and mark unknown historical reasons as unknown.
+Use policy §5 for waiver scope and expiry. A waiver covers one requirement and needs explicit
+user approval in the current conversation to create or extend. When a waiver reaches its
+milestone, hold the transition until the user decides to remove or renew it under the policy.
 
-**Waivers.** Record one only with the user's explicit approval in this conversation, using
-the format in `references/policy.md` §5: `requirement`, optional `scope` (a feature ID),
-`until` (`release`, `handover` or a date), `reason`, `approved`. Never extend one silently.
-Waivers cover one requirement each: waiving `product` does not waive `criteria`. When a release
-or handover reaches a waiver's `until`, the checker blocks until the user decides to delete
-or renew it; that is what keeps an old waiver from quietly applying again afterwards.
-
-**Acceptance.** Reuse the existing acceptance record for releases that do not materially
-change what users see; do not ask again. Ask for fresh acceptance only for the first shared
-release, a material user-facing change, or a handover, and reuse the owner already recorded in
-`lifecycle.toml` instead of asking who it is. Record only acceptance the user explicitly reports,
-as `[[acceptance]]` (policy §6).
+Use policy §6 for acceptance. Reuse applicable acceptance and a known acceptor with authority
+for the same purpose. Release acceptance does not authorize handover. Record only an actual
+decision from someone with authority, using the project's recording rule.
 
 ## 5. Finish the task
 
@@ -155,8 +153,8 @@ is `adopt.py --repo . --update`, which refreshes the managed block and checker i
 |---|---|
 | "It's only a small change." | Classify by risk, not diff size. |
 | "It's just a prototype." | If someone else will use it, it is at least medium. |
-| "The requirements are obvious." | Then writing three criteria takes a minute. Use existing ones if approved. |
-| "I'll document it afterwards." | Do it now or record a scoped waiver. There is no afterwards. |
+| "The requirements are obvious." | Use the documented contract and resolve reversible details. Ask about material gaps. |
+| "I'll document it afterwards." | Draft requested notes now from known facts. Honor any applicable documentation prerequisite or valid waiver. |
 | "The document already exists." | Check the relevant content exists; a template is not a document. |
 | "It was waived before." | Check the waiver's requirement, scope and expiry for this task. |
 | "CI is configured, so it passed." | A config file is not a green run. Look at the result. |
