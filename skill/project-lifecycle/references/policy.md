@@ -4,6 +4,13 @@ This is the contract. `scripts/lifecycle_check.py` implements the structural par
 implements the judgment part, and the templates follow the formats defined here. If they ever
 disagree, this file wins and the others are bugs.
 
+Apply this policy when the bundled gate or an explicit project decision makes it applicable.
+Existing managed gates remain in force, including configurations from earlier versions.
+Installation only makes the skill available. Persistent adoption requires explicit authorization
+for the repository. Missing prerequisites hold the covered action. A file with unclear
+provenance establishes no project decision on its own. Confirm requirements from authorized
+sources and keep proposals visibly in draft until confirmed.
+
 Contents: [Sizes](#1-sizes) · [Actions](#2-actions) · [Requirements](#3-requirements) ·
 [lifecycle.toml](#4-lifecycletoml) · [Waivers](#5-waivers) · [Acceptance](#6-acceptance) ·
 [Document formats](#7-document-formats) · [Checker behaviour](#8-checker-behaviour)

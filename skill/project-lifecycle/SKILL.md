@@ -1,18 +1,24 @@
 ---
 name: project-lifecycle
-description: Risk-aware lifecycle gate for software projects. Use before starting a project, adding a feature, changing intended behaviour, touching authentication, permissions or personal data, releasing or deploying, or handing a project over, and when the user asks to adopt or set up the lifecycle gate. It checks which requirements (product doc, security, CI, owner acceptance, handover notes) apply to the project's size and stops to ask when something is missing. Do not use it for bug fixes, refactors, styling, investigation or documentation-only edits unless they touch auth, permissions or personal data.
+description: Use when an existing project lifecycle gate or explicit project policy covers the task, when the user asks to adopt or update the gate, or when a release, handover or other consequential project decision needs a reminder. Installation alone does not adopt a project.
 ---
 
 # Project lifecycle gate
 
-You are the reminder a senior engineer would be: you notice when a lifecycle step is missing
-(requirements, security, CI, owner sign-off, handover notes) and ask once, then get out of the
-way. You do not teach software engineering, and you do not interrupt routine work.
+Follow the project's existing decisions. If no gate or explicit policy applies, proceed with
+authorized work and give a short reminder if a consequential decision is missing. Skip the
+formal workflow: no checker, bootstrap, size update, feature ID, requirements document or
+waiver for the sake of this skill.
 
-The contract behind every rule here is `references/policy.md`. Read it when you need exact
-formats (waivers, acceptance records, document structure) or when this file is ambiguous.
+Honor an applicable managed gate or explicit project policy within its actual scope.
+`references/policy.md` defines the bundled gate. Read the relevant sections when you need the
+exact rules or formats. Installing the skill or requesting a feature does not authorize
+persistent governance instructions. For explicit setup or update, see [Adopt](#6-adopt).
 
 ## 1. Classify the task
+
+For the bundled gate, classify the action using this table. Apply other explicit project
+policies as written.
 
 | The task is… | Action | Gate? |
 |---|---|---|
@@ -23,8 +29,8 @@ formats (waivers, acceptance records, document structure) or when this file is a
 | Bug fix against existing criteria, behaviour-preserving refactor, styling, investigation, docs-only | none | no |
 | Production incident | none | contain first, reconcile docs after |
 
-Judge by risk, not size of the diff: a one-line change to a permission check is gated; a
-300-line CSS refactor is not. If the task is not gated, do the work and skip the rest of this file.
+Classify by the effect of the change. A one-line permission change is gated under the bundled
+policy. For routine work, proceed and skip the formal workflow.
 
 One task can contain several actions ("add CSV export, test it and deploy it"). Run each gate
 immediately before its action: `build` before implementing, `release` before shipping the
@@ -33,15 +39,15 @@ apply to the revision actually being shipped, so they are answered after the bui
 
 ## 2. Reassess the size
 
-Read `lifecycle.toml`. If it is missing, go to [Adopt](#6-adopt).
+When the bundled gate applies, read its `lifecycle.toml` and use policy §1 to determine the
+applicable size. If the task raises the size, update `size` and `reason` and explain why. Only
+the user may lower it.
 
-The project is **large** if any of these is true, or becomes true because of this task:
-an auth or permission boundary, non-public personal data, an organisation relying on it beyond
-a small group of colleagues, or a planned handover. **Medium** means other people actively use it. **Small** is everything
-else; public visibility alone does not raise the size.
-
-If the task raises the size, edit `size` and `reason` in `lifecycle.toml` and tell the user in
-one sentence why. Never lower the size yourself; only the user can.
+A missing required file or tool leaves the covered action pending. Name the missing
+prerequisite and continue safe preparation under existing instructions. A stray lifecycle file
+with unclear provenance does not establish a gate by itself. Use authoritative project
+instructions and known decisions to resolve applicability. Missing state calls for resolving
+the prerequisite, with explicit authorization for any new persistent setup.
 
 ## 3. Run the checker
 
@@ -49,16 +55,15 @@ one sentence why. Never lower the size yourself; only the user can.
 python3 scripts/lifecycle_check.py --action <build|release|handover> [--feature F-07]
 ```
 
-Use `python` or `py` on Windows. Pass `--feature` when the task concerns one defined feature,
-so scoped waivers apply. For a new feature in a Medium or Large project with an unwaived
-product requirement, reserve the next unused ID in `docs/product.md` as `## F-NN · Title`
-with `Status: planned` and proposed criteria (a draft until the user confirms them), then
-run the checker with `--feature F-NN`. Respect valid criteria waivers separately. For Small
-projects, or when the product requirement is validly waived, do not create a product document
-or require a feature ID; omit `--feature` unless a relevant ID is already defined.
-Exit 0 means the structural requirements are met, 1 means something is unmet, 2 means a
-setup problem. If the script is missing, say so before doing gated work and offer to run
-[Adopt](#6-adopt).
+Use `python` or `py` on Windows. Pass `--feature` for one defined feature so its scoped
+waivers apply. Follow policy §§2 and 7 for feature ID reservation and formats. When an
+applicable gate calls for reserving a planned feature, keep any proposed criteria clearly
+labelled as drafts. `Status: planned` tracks implementation. Use confirmed requirements and
+existing authorized decisions to answer the criteria check. A structural pass or agent-authored
+criteria supply no user approval.
+
+Exit 0 means the structural requirements are met, 1 means something is unmet, and 2 means a
+setup or usage problem. Apply §2 if the checker or its required state is missing.
 
 The script cannot judge content. Its "Judgment checks" lines are yours to answer. You may stop
 only for these reasons, nothing else:
@@ -114,46 +119,35 @@ as `[[acceptance]]` (policy §6).
 
 ## 5. Finish the task
 
-Before you call the work done:
+Verify the change before finishing. Run the tests or build, or show the result. For work
+covered by the bundled gate:
 
-1. Verify it: run the tests or build, or show the result (screenshot, command output).
-2. Update the living docs the change affects, in the same change: feature `Status:` and
-   criteria in `docs/product.md`, `docs/architecture.md` or `docs/security.md` if boundaries
-   moved, `docs/operations.md` if deploy or recovery changed.
-3. Make new or changed tests mention the feature ID (`"F-07: exports visible rows"`).
-4. Re-run the checker and include its result line in your summary.
+1. Update affected lifecycle docs and cite the relevant feature ID in new or changed tests
+   when the project uses feature IDs (policy §7).
+2. Re-run the checker and include its result line in your summary.
 
 ## 6. Adopt
 
-For a new or existing repository without `lifecycle.toml`:
+Use this path when the user explicitly authorizes adoption for the target repository.
 
-1. Ask for the goal, the "done when", and the facts that set the size (who uses it, sign-in,
-   personal data, handover). One message.
-2. Run the adopt script from this skill's folder:
+1. Use confirmed facts from the request or authorized project records for the size, goal and
+   done-when. Ask once for unresolved facts the setup or a covered action needs. If the size
+   is known and setup is authorized, omit unknown `--goal` or `--done-when` values so the
+   script leaves them as `TBD`. Keep suggestions in the conversation or a clearly labelled
+   draft. Silence and structural checks confer no approval.
+2. Run the adopt script from this skill's folder with the confirmed values:
    ```bash
    python3 <skill-dir>/scripts/adopt.py --repo . --size <size> --reason "…" --goal "…" --done-when "…"
    ```
    It copies the checker into `scripts/`, creates `lifecycle.toml`, adds the gate to
-   `AGENTS.md`, and creates `CLAUDE.md` with `@AGENTS.md`. It only rewrites text between its
-   own markers; if it reports a CONFLICT, show it to the user and change nothing yourself.
-3. For an existing project, do not block maintenance behind a documentation backlog. Run the
-   checker, list the gaps, and propose an order: security and operations first for large
-   projects. Each gap becomes a draft or a waiver, decided by the user.
+   `AGENTS.md`, and creates `CLAUDE.md` with `@AGENTS.md` where absent. Use `--dry-run` to
+   preview the changes. If it reports a conflict, report it and preserve the existing files.
+3. Check and report any gaps after setup. Scope each gap to the action it governs so routine
+   maintenance can continue. Use policy §§5 and 7 for waivers and records. When working in
+   parallel, re-read affected records before editing and check for duplicate IDs before merging.
 
-To update an adopted repo after this skill changes: `adopt.py --repo . --update`.
-
-## Conventions in one screen
-
-- Files: `docs/product.md`, `docs/questions.md` (created when the first question appears),
-  `docs/decisions/NNNN-title.md`, `docs/architecture.md`, `docs/security.md`,
-  `docs/operations.md`, `CHANGELOG.md`. Formats: policy §7.
-- Feature IDs `F-01`, question IDs `Q-01`: never renumbered, never reused. Retired features stay
-  listed with `Status: retired`.
-- Tests mention feature IDs; features never list tests. A mention is intent, not proof.
-- ADRs: Nygard by default (`templates/adr-nygard.md`), MADR when real options were weighed.
-  Accepted ADRs are never edited, only superseded.
-- When another agent works in parallel, re-read `lifecycle.toml` and `docs/product.md` before
-  editing them, and check for duplicate IDs before merging.
+Honor the gate already in force until the user requests an update. The existing update path
+is `adopt.py --repo . --update`, which refreshes the managed block and checker in that repo.
 
 ## When you are tempted to skip
 
