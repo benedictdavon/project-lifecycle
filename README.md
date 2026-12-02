@@ -2,8 +2,9 @@
 
 **A risk-aware lifecycle gate for coding agents.** Claude Code and Codex follow the project's
 existing decisions and raise missing prerequisites for the actions they govern. Projects opt
-into the bundled gate. Elsewhere the skill can give a short reminder when a consequential
-decision is missing.
+into the bundled gate. Elsewhere the skill skips the formal workflow but still asks one focused
+question, and holds only the affected work, when an access, personal-data or other consequential
+decision is unresolved.
 
 [![ci](https://github.com/benedictdavon/project-lifecycle/actions/workflows/ci.yml/badge.svg)](https://github.com/benedictdavon/project-lifecycle/actions/workflows/ci.yml)
 ![python](https://img.shields.io/badge/python-3.11%2B-blue)
@@ -64,7 +65,7 @@ prerequisites. Fixing a typo on the same project triggers nothing.
 ```mermaid
 flowchart LR
     T[Task] --> P{Bundled gate applies?}
-    P -- no --> W[Follow existing project decisions<br/>and proceed with authorized work]
+    P -- no --> W[Follow existing project decisions<br/>and proceed with authorized work;<br/>ask about unresolved material decisions]
     P -- yes --> C{Covered action?<br/>build, release, handover}
     C -- no --> W
     C -- yes --> S[Reassess size<br/>small · medium · large]

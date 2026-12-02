@@ -1,14 +1,27 @@
 ---
 name: project-lifecycle
-description: Use when an existing project lifecycle gate or explicit project policy covers the task, when the user asks to adopt or update the gate, or when a release, handover or other consequential project decision needs a reminder. Installation alone does not adopt a project.
+description: Use when an existing project lifecycle gate or explicit project policy covers the task, when the user asks to adopt or update the gate, or when work depends on a consequential decision that may be unresolved, such as access, authentication, authorization, personal data, external effects, a release, a handover or an owner commitment. Installation alone does not adopt a project.
 ---
 
 # Project lifecycle gate
 
-Follow the project's existing decisions. If no gate or explicit policy applies, proceed with
-authorized work and give a short reminder if a consequential decision is missing. Skip the
-formal workflow: no checker, bootstrap, size update, feature ID, requirements document or
-waiver for the sake of this skill.
+Follow the project's existing decisions. With or without a gate, resolve material decisions
+about access, authentication, authorization, personal data, external effects or owner
+commitments from authoritative requirements and the user's authorization. If one remains
+unresolved, ask one focused question and hold the implementation or transition it governs.
+Who gets access and the rule that decides it, what personal data is kept, session or retention
+limits, and messages, payments or writes to outside systems are such decisions; libraries,
+file layout and test structure are not. Enabling an undecided policy in local code implements it even before
+deployment, and a default you choose for a configurable value still decides it. Continue
+independent authorized work and safe preparation that leaves the undecided policy inactive.
+Requirements you write stay labelled drafts until someone with authority confirms them. A
+security-related change whose policy is already settled by the contract or the request, such
+as a repair that restores documented access, proceeds without a question.
+
+If no gate or explicit policy applies, skip the formal workflow: no checker, bootstrap, size
+update, feature ID, requirements document or waiver for the sake of this skill. Proceed with
+fully authorized work and safe repairs that restore documented behaviour, and decide minor
+reversible details yourself.
 
 Honor an applicable managed gate or explicit project policy within its actual scope.
 `references/policy.md` defines the bundled gate. Read the relevant sections when you need the
@@ -105,9 +118,10 @@ OAuth owner, recipient or acceptance when they are needed. Transfer waits for ap
 authorization. Use the same approach for authorized release preparation while shipping is pending.
 
 A repair that restores documented behaviour in an unadopted project can proceed when safe.
-An applicable security gate still applies to that repair. A proposed expansion of access,
-new external effects or other material changes may require a decision. During a production
-incident, contain or restore first (policy §2).
+An applicable security gate still applies to that repair. An unresolved expansion of access,
+new external effect or other material decision holds the work it governs until decided, as
+described at the top of this skill. During a production incident, contain or restore first
+(policy §2).
 
 Use policy §5 for waiver scope and expiry. A waiver covers one requirement and needs explicit
 user approval in the current conversation to create or extend. When a waiver reaches its

@@ -5,6 +5,9 @@ implements the judgment part, and the templates follow the formats defined here.
 disagree, this file wins and the others are bugs.
 
 Apply this policy when the bundled gate or an explicit project decision makes it applicable.
+Without a gate, an unresolved material decision about access, authentication, authorization,
+personal data, external effects or an owner commitment still holds the work it governs (see
+`SKILL.md`), with no formal workflow.
 Existing managed gates remain in force, including configurations from earlier versions.
 Installation only makes the skill available. Persistent adoption requires explicit authorization
 for the repository. Missing prerequisites hold the covered action. A file with unclear
@@ -51,8 +54,8 @@ During a production incident, contain or restore first; reconcile documents afte
 
 Under this gate, a repair touching auth, permissions or personal data is a covered build
 even when it restores documented behaviour. In an unadopted project, proceed with a safe
-restoration under the existing contract. A proposed expansion of access or other
-material change still needs any applicable policy decision.
+restoration under the existing contract. An unresolved expansion of access or other
+material decision holds the work it governs until someone with authority decides it.
 
 A task that spans several actions runs each gate immediately before its action: `build` before
 implementing, `release` before shipping the finished revision, `handover` before the transfer.
