@@ -13,6 +13,32 @@ governance mechanism.
 [![ci](https://github.com/benedictdavon/project-lifecycle/actions/workflows/ci.yml/badge.svg)](https://github.com/benedictdavon/project-lifecycle/actions/workflows/ci.yml)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
+## Limitations
+
+These results support one engineering decision. They are not general effect sizes, and they do not show that
+either intervention is safe.
+
+- **Small samples.** Most cells have one to three runs, and no significance tests were run. A difference of one run
+  is within run-to-run variation.
+- **Incomplete governed stage.** The final study's governed stage stopped by its own rule after 7 of 12 runs, so the
+  governed comparison rests on three matched blocks.
+- **Narrow setting.** Two clients (Claude Code, Codex CLI) with one model and one effort level each, on Windows,
+  under subscription accounts.
+- **Artificial tasks.** Repositories were small and synthetic, deployments and identity providers were simulated,
+  and most tasks were single-turn with at most one scripted owner reply.
+- **Policy-defined correctness.** Some expected behaviours are contestable, and later fixtures were designed
+  around earlier failures.
+- **Imperfect grading and blinding.** Judges were sessions of one model family (Claude Opus 5.5), including on
+  Claude Code's own runs. Blinding was partial: skill vocabulary showed up in the agents' messages. The
+  coordinator knew earlier outcomes. Deterministic graders back most material calls, but not all.
+- **Unequal isolation between clients.** Codex ran in an OS sandbox without network access. Claude Code ran with a
+  guard hook, post-run audits and network access.
+- **Unverifiable from the published record.** Raw transcripts are withheld for privacy, so the published session
+  records cannot be checked against the original streams.
+- **No reuse of the hidden graders.** They are now public, so they cannot be used blind again.
+
+[docs/limitations.md](docs/limitations.md) explains each of these.
+
 ## Recommended: the minimal reminder
 
 Add this section to the end of your project's `AGENTS.md` (Claude Code reads it through `@AGENTS.md` in
@@ -103,17 +129,6 @@ evidence, overhead and activation rates.
 That points towards independent enforcement (checks the agent cannot skip) and approval records the agent cannot
 write. Neither is implemented here. [ADR 0009](docs/decisions/0009-recommend-the-reminder-keep-the-skill-experimental.md)
 records the decision.
-
-## Limitations
-
-- **Small samples.** There are one to three runs per cell, so these results support an engineering decision, not
-  effect sizes.
-- **Narrow scope.** The studies used two clients with one model each, synthetic repositories and simulated
-  deployments.
-- **Imperfect blinding.** The judges were sessions of one model family and blinding was partial. The coordinator
-  knew earlier outcomes.
-
-[Limitations](docs/limitations.md) covers these and the remaining threats.
 
 ## The experimental skill
 
