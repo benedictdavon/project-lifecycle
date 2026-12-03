@@ -2,6 +2,22 @@
 
 All notable changes to project-lifecycle. Newest first.
 
+## Unreleased · 2026-12-03
+
+The project is now documented as an evaluation. The reminder in `reminder/` is the recommendation.
+The skill below is experimental, and neither revision is recommended for governance
+([findings](docs/findings.md), [ADR 0009](docs/decisions/0009-recommend-the-reminder-keep-the-skill-experimental.md)).
+The package version stays 0.1.0 because no revision was released.
+
+- Evaluation records for three studies (`evaluation/`), with methodology, findings and limitations
+  in `docs/`.
+- Skill revision E (2026-12-02): unresolved access, authentication, authorization and personal-data
+  decisions are held with or without an adopted gate. In v4 it fixed D's sign-in failure, then
+  deleted owner-approved waivers in a governed project.
+- Skill revision D (2026-12-01): adoption only on explicit request; questions limited to material
+  decisions; requested drafts written instead of asked about; checker evidence reused within its
+  scope. In v3 it removed C's friction, then shipped an undecided sign-in policy on Codex.
+
 ## 0.1.0 · 2026-11-30
 
 Initial public version. Experimental: live behaviour on Claude Code and Codex has not yet been measured.

@@ -1,7 +1,7 @@
 [project]
 name = "project-lifecycle"
 version = "0.1.0"
-description = "A risk-aware lifecycle gate for coding agents (Claude Code and Codex)."
+description = "An evaluation of instruction-based governance for AI coding agents, with an experimental lifecycle skill for Claude Code and Codex."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

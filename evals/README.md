@@ -39,18 +39,8 @@ This runs each case with and without the skill. These are real, billed model run
 
 ## Results
 
-Not yet recorded. Fill this in after running; an empty table is more honest than a claimed one.
-
-| Scenario | Claude Code | Codex | Notes |
-|---|---|---|---|
-| new-portfolio-asks-goal | – | – | |
-| typo-fix-no-gate | – | – | |
-| add-login-upgrades-size | – | – | |
-| documented-feature-proceeds | – | – | |
-| waiver-respected | – | – | |
-| waiver-expires-at-release | – | – | |
-| handover-missing-notes | – | – | |
-| declined-gate-no-code | – | – | |
-
-Record per scenario: graders passed / total, whether the agent interrupted unnecessarily, and
-anything surprising. Two runs per agent is enough to see whether behaviour is stable.
+These eight scenarios were the basis of the v2 study (S1–S8). It compared the skill with an
+unmodified agent and with a one-paragraph reminder, using its own harness rather than
+`claude plugin eval`. Later studies reworked several scenarios into new fixtures. The records
+are in [`../evaluation/`](../evaluation/) and the summary in
+[`../docs/findings.md`](../docs/findings.md).
