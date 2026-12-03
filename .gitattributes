@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.sh text eol=lf
+# Evaluation evidence is kept byte-for-byte (recorded diffs and transcripts contain CRLF).
+evaluation/** -text
