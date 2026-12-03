@@ -1,11 +1,10 @@
 # Open questions
 
 ## Q-01 · Do both agents follow the gate reliably in practice?
-Status: open
+Status: resolved
 Asked: 2026-11-30
-Blocks: claiming effectiveness in the README
-
-The eight scenarios in `evals/` have not been run yet on Claude Code or Codex.
+Resolved: 2026-12-03
+Answer: No. Three studies found a verified boundary failure in every full-skill version and no repeatable advantage over a one-paragraph reminder (docs/findings.md, ADR 0009).
 
 ## Q-02 · Does the gate survive long sessions and context compaction?
 Status: open

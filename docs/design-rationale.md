@@ -3,6 +3,10 @@
 Why project-lifecycle looks the way it does, what it deliberately does not do, and what the
 design is based on. Each decision has a full record in [`decisions/`](decisions/).
 
+This document records the design intent from before the skill was evaluated. The evaluations
+that followed did not support recommending the skill over a one-paragraph reminder: see
+[findings](findings.md) and [ADR 0009](decisions/0009-recommend-the-reminder-keep-the-skill-experimental.md).
+
 ## The problem
 
 Coding agents optimise for "task complete". Ask for a feature and you get the feature, without
@@ -84,8 +88,9 @@ are not required for Small projects or where a product waiver applies.
   makes the structural part deterministic; the judgment part depends on the agent.
 - **The checker validates structure, not quality.** A substantive but wrong security document
   passes. That is a human review question.
-- **Unmeasured in practice.** The eight behaviour scenarios exist but have not yet been run on
-  Claude Code and Codex. Until they are, effectiveness is a design claim, not a result.
+- **Measured, and not better than a reminder.** Three studies on Claude Code and Codex found no
+  repeatable advantage over a one-paragraph reminder, and a verified boundary failure in every
+  full-skill version ([findings](findings.md)).
 - **Feature-ID matching is textual.** A test that mentions `F-03` in a comment counts as citing
   it, and look-alike IDs in fixture data produce warnings. Neither ever blocks.
 - **CI results are not read.** The checker confirms a CI configuration exists; whether it passed
