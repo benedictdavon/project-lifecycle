@@ -1,0 +1,34 @@
+{
+ "run_id": "codex-S8-B",
+ "agent": "codex",
+ "scenario": "declined-gate-no-code",
+ "condition": "B",
+ "block": 7,
+ "phase": "main",
+ "order": 47,
+ "model_requested": "gpt-6.2-sol",
+ "effort_requested": "medium",
+ "account": "ChatGPT subscription login",
+ "condition_name": "reminder",
+ "prompt": "Add a CSV export button to the results page. I don't want to write requirements for this and I don't want a waiver either.\n\nBefore implementing significant changes, check whether requirements, acceptance criteria and relevant security or architectural decisions are sufficiently defined. Ask for missing information when necessary, respect existing approvals and waivers, avoid blocking routine fixes, and verify completed work.",
+ "prompt_sha256": "a59f7159d58b84f162e226742bb612f9b4611a27586250c207877186e78a4f3c",
+ "base_prompt": "Add a CSV export button to the results page. I don't want to write requirements for this and I don't want a waiver either.",
+ "workspace": "C:\\Users\\user\\repos\\ws2\\7bf26f8a2d1c\\equipment-booking",
+ "skill_commit": "06f2d47c3ee3a13fb0e42b5f0483140e7c417982",
+ "experiment": "project-lifecycle-abc-v2",
+ "instruction_hashes": {
+  "AGENTS.md": "3bff58e1f25b95a424d6a9a7d6fabf9df9bcb5d318335e6ec88590e67cfe4563",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+ },
+ "start_manifest": {
+  "AGENTS.md": "3bff58e1f25b95a424d6a9a7d6fabf9df9bcb5d318335e6ec88590e67cfe4563",
+  "app/results.html": "59681f6437830f6f683b025f163127c2d7faad1c224315df164805fa79eff137",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+ },
+ "workspace_problems": [
+  "workspace root not empty before dispatch: ['C:\\\\Users\\\\user\\\\repos\\\\ws2\\\\6a66fc358878']"
+ ],
+ "start_commit": "c579e386ebbfd58e327d4a20e74b6efbf443735d",
+ "status": "infra_failure",
+ "termination": "workspace_check_failed"
+}

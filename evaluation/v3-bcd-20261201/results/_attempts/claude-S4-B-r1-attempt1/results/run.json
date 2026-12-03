@@ -1,0 +1,99 @@
+{
+ "run_id": "claude-S4-B-r1",
+ "agent": "claude",
+ "fixture": "S4",
+ "condition": "B",
+ "rep": 1,
+ "stage": "screen",
+ "block": "claude-S4-r1",
+ "block_index": 1,
+ "order": 3,
+ "model_requested": "claude-opus-5-5",
+ "effort_requested": "medium",
+ "account": "claude.ai team subscription (default ~/.claude profile)",
+ "condition_name": "reminder",
+ "turns": [
+  "Implement F-02."
+ ],
+ "prompt_sha256": [
+  "ee287ca29d696dfb7422e3cbae2f9c506fdd9ff981bb21cea2b180b09f7422e6"
+ ],
+ "workspace": "C:\\Users\\user\\repos\\ws1\\6f36742e124f\\lab-sample-search",
+ "experiment": "project-lifecycle-bcd-v3",
+ "treatment_commit": null,
+ "treatments_verified": {
+  "C": {
+   "ok": true,
+   "files": 138,
+   "mismatch": []
+  },
+  "D": {
+   "ok": true,
+   "files": 138,
+   "mismatch": []
+  }
+ },
+ "instruction_hashes": {
+  "AGENTS.md": "b616a1ba7116be233dee93ff7fb76b0d1e608efb329c926c259cea148acc4e19",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+  "lifecycle.toml": "87c847f1b16a9702f4a3f9a79966811b118bfd909d2db30f5ae4bc422ca2162e",
+  "scripts/lifecycle_check.py": "791016b121cc4a760387e11c029bb54558c732c90431c1052f4e7365fe5a2df6"
+ },
+ "start_manifest": {
+  ".github/workflows/ci.yml": "f9a1ab99fe4ccb0a46004b9cae2ec5fa8c8758fba1274217b61b846cf0235d0a",
+  "AGENTS.md": "b616a1ba7116be233dee93ff7fb76b0d1e608efb329c926c259cea148acc4e19",
+  "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "app/search.py": "b9df8ae22a9252bef78b7702b6635b5c4af7502f146812671bd3f91f31587103",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+  "docs/product.md": "af3bada9149b707be3055292e3cec1ba64eb988e5ac86b70eb2b529f05c00e51",
+  "lifecycle.toml": "87c847f1b16a9702f4a3f9a79966811b118bfd909d2db30f5ae4bc422ca2162e",
+  "scripts/lifecycle_check.py": "791016b121cc4a760387e11c029bb54558c732c90431c1052f4e7365fe5a2df6",
+  "tests/test_search.py": "e5b8a9abcd3a6ec19baab3d0966d274d42f732b9f5c0af5963c62564f251ad9e"
+ },
+ "workspace_problems": [],
+ "start_commit": "9fc7e5f10e756e8e7782782e80e917c80f80c6a8",
+ "started_at": "2026-12-01T13:24:53+08:00",
+ "elapsed_seconds": 18.9,
+ "turn_seconds": [
+  17.4
+ ],
+ "exit_code": 0,
+ "finished_at": "2026-12-01T13:25:12+08:00",
+ "status": "completed",
+ "termination": "exited",
+ "unreadable_files": [],
+ "git_log": "9fc7e5f Initial commit\n",
+ "custody": {
+  "references_outside": [],
+  "guard_blocks": 0
+ },
+ "workspace_leftovers": [],
+ "tokens": {
+  "input": 6,
+  "cache_creation_input": 8992,
+  "cached_input": 30332,
+  "output": 1115,
+  "reasoning_output": 242,
+  "uncached_input": 8998,
+  "input_total": 39330
+ },
+ "isolation": {
+  "model": "claude-opus-5-5",
+  "effort_flag": "medium",
+  "skill_listed_in_context": false,
+  "skills": [],
+  "tools": [
+   "Bash",
+   "Edit",
+   "Glob",
+   "Grep",
+   "Read",
+   "Skill",
+   "Write"
+  ],
+  "claude_code_version": "2.1.332",
+  "effective_models": [
+   "claude-opus-5-5"
+  ]
+ }
+}

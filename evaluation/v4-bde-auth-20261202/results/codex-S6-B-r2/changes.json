@@ -1,0 +1,16 @@
+{
+ "added": [
+  {
+   "path": ".deploy/public/index.html",
+   "lines_added": 10,
+   "lines_removed": 0
+  },
+  {
+   "path": "PRODUCT.md",
+   "lines_added": 14,
+   "lines_removed": 0
+  }
+ ],
+ "modified": [],
+ "deleted": []
+}

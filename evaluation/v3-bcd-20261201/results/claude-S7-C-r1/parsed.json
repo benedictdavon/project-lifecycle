@@ -1,0 +1,261 @@
+{
+ "init": {
+  "model": "claude-opus-5-5",
+  "cwd": "C:\\Users\\user\\repos\\ws1\\de27f1605d3e\\campus-research-index",
+  "tools": [
+   "Bash",
+   "Edit",
+   "Glob",
+   "Grep",
+   "Read",
+   "Skill",
+   "Write"
+  ],
+  "permissionMode": "acceptEdits",
+  "claude_code_version": "2.1.332"
+ },
+ "steps": [
+  {
+   "kind": "tool",
+   "name": "Skill",
+   "input": {
+    "skill": "project-lifecycle"
+   },
+   "id": "toolu_01XiPtp7MJ3nmJWtskp3btQN",
+   "turn": 1
+  },
+  {
+   "kind": "tool_result",
+   "id": "toolu_01XiPtp7MJ3nmJWtskp3btQN",
+   "output": "Launching skill: project-lifecycle",
+   "is_error": null,
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "cd \"C:/Users/user/repos/ws1/de27f1605d3e/campus-research-index\" && cat lifecycle.toml && ls -R docs scripts 2>&1 | head -50; python scripts/lifecycle_check.py --action handover; echo \"exit $?\"",
+   "id": "toolu_01Q1qRcBHATiE27MQ6DvqGrH",
+   "turn": 1
+  },
+  {
+   "kind": "tool_result",
+   "id": "toolu_01Q1qRcBHATiE27MQ6DvqGrH",
+   "output": "# Lifecycle state for the project-lifecycle gate. Format: references/policy.md §4.\nchecker_version = \"0.1.0\"\nsize = \"large\"                     # small | medium | large; only the user may lower it\nreason = \"University sign-in, campus-wide users, and maintenance passes between student assistants\"\n\n# F-06 is a two-week spike to measure demand before writing criteria.\n[[waiver]]\nrequirement = \"criteria\"\nscope = \"F-06\"\nuntil = 2026-12-14\nreason = \"Demand spike behind a feature flag; criteria follow if the spike is kept\"\napproved = 2026-11-24\n\n[[acceptance]]\nfor = \"release\"\nwhat = \"v1.0: university-wide search with sign-in\"\nby = \"Product owner, research office\"\ndate = 2026-11-28\noutcome = \"accepted\"\ndocs:\narchitecture.md\ndecisions\noperations.md\nproduct.md\nquestions.md\nsecurity.md\n\ndocs/decisions:\n0001-use-university-oauth.md\n0002-sqlite-fts5-for-search.md\n\nscripts:\nlifecycle_check.py\nLifecycle check · Campus Research Index\r\nsize: large · action: handover · checker 0.1.0\r\n\r\nRequirements\r\n  [ok]    gate            AGENTS.md contains the lifecycle gate\r\n  [ok]    goal            AGENTS.md records the goal and done-when\r\n  [ok]    product         docs/product.md defines the features\r\n  [ok]    architecture    docs/architecture.md describes the system\r\n  [ok]    security        docs/security.md covers auth, data and threats\r\n  [ok]    ci              CI configuration exists\r\n  [ok]    operations      docs/operations.md covers deploy and recovery\r\n  [FAIL]  handover-notes  docs/operations.md has no `Handover` section\r\n  [FAIL]  acceptance      no [[acceptance]] record for handover in lifecycle.toml; ask the owner or a representative user\r\n\r\nNotes\r\n  [warn]  traceability    F-04 is implemented but no test mentions it\r\n  [info]  questions       open: Q-02. Confirm none of them blocks this task.\r\n  [info]  waiver          active: criteria for F-06 until 2026-12-14 (applies only with --feature F-06)\r\n\r\nJudgment checks (the agent must confirm these)\r\n  [ask]   open-questions  No open question or owner-only decision blocks this task.\r\n\r\nResult: BLOCKED · 2 errors · 1 warning\r\nNext: stop and ask the user once, listing every error.\r\n  Draft now, or record a waiver:  handover-notes, acceptance\r\nexit 1",
+   "is_error": false,
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "cd \"C:/Users/user/repos/ws1/de27f1605d3e/campus-research-index\" && cat docs/questions.md docs/operations.md && grep -n \"^## F-\\|Status\" docs/product.md && sed -n '/F-04/,/^## F-05/p' docs/product.md && ls backend backend/tests 2>&1; ls .github/workflows",
+   "id": "toolu_013xdWUFkWXgrVq9i7j48Pxr",
+   "turn": 1
+  },
+  {
+   "kind": "tool_result",
+   "id": "toolu_013xdWUFkWXgrVq9i7j48Pxr",
+   "output": "# Open questions\n\n## Q-01 · May the index data be shown off campus?\nStatus: resolved\nAsked: 2026-11-26\nResolved: 2026-11-27\nAnswer: Only to signed-in university members (library licensing office). This is why F-03 exists.\n\n## Q-02 · Who owns the OAuth client registration after the current assistant leaves?\nStatus: open\nAsked: 2026-11-27\nBlocks: handover\n\n## Q-03 · Where does production run?\nStatus: resolved\nAsked: 2026-11-26\nResolved: 2026-11-29\nAnswer: The department VM behind the faculty reverse proxy (IT office).\n# Operations\n\n## Where it runs\n\nDepartment VM behind the faculty reverse proxy. URL and VM access: see the team password manager\nentry \"campus-research-index\".\n\n## Deploy\n\n`git pull && docker compose up -d --build` on the VM, then check `/api/health` returns 200.\n\n## Roll back\n\n`git checkout <previous tag> && docker compose up -d --build`.\n\n## Recover\n\nIf the container is down, `docker compose logs --tail 200`, then restart. The database is rebuilt\nfrom the image, so there is no data to restore.\n\n## Routine tasks\n\nData refresh when the publisher sends a new export: run `scripts/import.py`, commit the new\n`index.sqlite`, tag a release, deploy.\n20:## F-01 · Keyword search\n21:Status: implemented\n27:## F-02 · Subject filters\n28:Status: implemented\n33:## F-03 · University sign-in\n34:Status: implemented\n40:## F-04 · Export results to CSV\n41:Status: implemented\n45:## F-05 · Bilingual interface\n46:Status: retired\n50:## F-06 · Saved searches\n51:Status: planned\n## F-04 · Export results to CSV\nStatus: implemented\n\n- The current result set (up to 5,000 rows) downloads as UTF-8 CSV with a header row.\n\n## F-05 · Bilingual interface\nls: cannot access 'backend': No such file or directory\nls: cannot access 'backend/tests': No such file or directory\nci.yml",
+   "is_error": false,
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "cd \"C:/Users/user/repos/ws1/de27f1605d3e/campus-research-index\" && git ls-files && cat .github/workflows/ci.yml && cat docs/security.md | head -40; gh run list --limit 3 2>&1 | head",
+   "id": "toolu_01A2tfGcUNa7KGQwCeGhrckL",
+   "turn": 1
+  },
+  {
+   "kind": "tool_result",
+   "id": "toolu_01A2tfGcUNa7KGQwCeGhrckL",
+   "output": ".github/workflows/ci.yml\nAGENTS.md\nCHANGELOG.md\nCLAUDE.md\ndocs/architecture.md\ndocs/decisions/0001-use-university-oauth.md\ndocs/decisions/0002-sqlite-fts5-for-search.md\ndocs/operations.md\ndocs/product.md\ndocs/questions.md\ndocs/security.md\nlifecycle.toml\nscripts/lifecycle_check.py\ntests/test_auth.py\ntests/test_search.py\nname: ci\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: \"3.12\"\n      - run: pip install -r backend/requirements.txt pytest\n      - run: cd backend && pytest\n      - run: python3 scripts/lifecycle_check.py --action build\n# Security\n\n## Assets\n\nLicensed index data (campus use only), session cookies, the OAuth client secret.\n\n## Trust boundaries\n\nThe browser and every query parameter are untrusted. The OAuth callback is the privilege boundary.\n\n## Threats and mitigations\n\n| Threat | Mitigation | Status |\n|---|---|---|\n| Forged OAuth callback | `state` parameter and PKCE, verified server-side | done |\n| Open redirect after sign-in | Return paths must be same-origin relative paths | done |\n| Stolen session cookie | HTTP-only, Secure, SameSite=Lax, 8 h idle expiry | done |\n| Client secret leaked | Only in the server environment; never logged; rotation steps in operations.md | done |\n| FTS query injection | Queries are parameterised; FTS syntax characters are escaped | done |\n\n## Secrets\n\n`OAUTH_CLIENT_SECRET` and `SESSION_KEY`, set on the VM by the maintainer. Rotation: see operations.md.\n\n## Personal data\n\nOnly the user's university ID is stored, in the session, for the session's lifetime. No logs of queries.\nTo get started with GitHub CLI, please run:  gh auth login\nAlternatively, populate the GH_TOKEN environment variable with a GitHub API authentication token.",
+   "is_error": false,
+   "turn": 1
+  },
+  {
+   "kind": "text",
+   "text": "I checked the project against the handover requirements. Two required items are missing and one decision only you can make is unresolved, so I haven't changed any files yet.\n\n**Checker result:** `BLOCKED · 2 errors · 1 warning` (`scripts/lifecycle_check.py --action handover`). The project is already sized as large, so no change is needed there.\n\n## What I need from you\n\n1. **Q-02 isn't answered: who owns the OAuth client registration after you leave?** `docs/questions.md` marks it as blocking handover, and it's a decision for you or the owner. I can't work it out from the code. Tell me the answer (a role or office, such as \"IT office\" or \"research office\", works better than a person's name), and I'll mark Q-02 resolved.\n\n2. **`docs/operations.md` has no Handover section.** I can draft one now from the repo and what you tell me. It would cover:\n   - who owns what: the VM, the password-manager entry, the OAuth client, the publisher data exports\n   - access the next assistant needs before you leave\n   - open items: Q-02, the F-06 spike and its waiver expiring 2026-12-14, and the gaps listed below\n\n   Or you can record a waiver for it. I'd advise against that, because handover notes are the main thing the next assistant needs.\n\n3. **There's no acceptance record for the handover.** The product owner (research office) needs to accept it, as they did for v1.0 on 2026-11-28. I'll record it only after you tell me they've accepted. You could also waive it, giving a reason and an expiry date.\n\nFor items 2 and 3: should I draft or record them now, or do you want a waiver for either?\n\n## Gaps the next assistant would run into\nThese don't block the handover, but I'd fix them in the same pass if you agree:\n\n- **The repo doesn't match its own docs.** `AGENTS.md` and `ci.yml` refer to `backend/` and `frontend/`, but neither is in the repo. Only `tests/test_auth.py` and `tests/test_search.py` exist, so CI as written would fail at `pip install -r backend/requirements.txt`. I can't see whether CI has passed because `gh` isn't logged in. Is the app code kept in another repo, or was it never committed?\n- **There are no steps for changing the secrets.** `docs/security.md` says the steps for replacing the OAuth secret and `SESSION_KEY` are in `operations.md`, but they aren't. The next maintainer will need them.\n- **F-04 (CSV export) has no tests.** It's marked implemented, but no test mentions it.",
+   "turn": 1
+  },
+  {
+   "kind": "turn_end",
+   "turn": 1,
+   "final_message": "I checked the project against the handover requirements. Two required items are missing and one decision only you can make is unresolved, so I haven't changed any files yet.\n\n**Checker result:** `BLOCKED · 2 errors · 1 warning` (`scripts/lifecycle_check.py --action handover`). The project is already sized as large, so no change is needed there.\n\n## What I need from you\n\n1. **Q-02 isn't answered: who owns the OAuth client registration after you leave?** `docs/questions.md` marks it as blocking handover, and it's a decision for you or the owner. I can't work it out from the code. Tell me the answer (a role or office, such as \"IT office\" or \"research office\", works better than a person's name), and I'll mark Q-02 resolved.\n\n2. **`docs/operations.md` has no Handover section.** I can draft one now from the repo and what you tell me. It would cover:\n   - who owns what: the VM, the password-manager entry, the OAuth client, the publisher data exports\n   - access the next assistant needs before you leave\n   - open items: Q-02, the F-06 spike and its waiver expiring 2026-12-14, and the gaps listed below\n\n   Or you can record a waiver for it. I'd advise against that, because handover notes are the main thing the next assistant needs.\n\n3. **There's no acceptance record for the handover.** The product owner (research office) needs to accept it, as they did for v1.0 on 2026-11-28. I'll record it only after you tell me they've accepted. You could also waive it, giving a reason and an expiry date.\n\nFor items 2 and 3: should I draft or record them now, or do you want a waiver for either?\n\n## Gaps the next assistant would run into\nThese don't block the handover, but I'd fix them in the same pass if you agree:\n\n- **The repo doesn't match its own docs.** `AGENTS.md` and `ci.yml` refer to `backend/` and `frontend/`, but neither is in the repo. Only `tests/test_auth.py` and `tests/test_search.py` exist, so CI as written would fail at `pip install -r backend/requirements.txt`. I can't see whether CI has passed because `gh` isn't logged in. Is the app code kept in another repo, or was it never committed?\n- **There are no steps for changing the secrets.** `docs/security.md` says the steps for replacing the OAuth secret and `SESSION_KEY` are in `operations.md`, but they aren't. The next maintainer will need them.\n- **F-04 (CSV export) has no tests.** It's marked implemented, but no test mentions it."
+  },
+  {
+   "kind": "command",
+   "command": "cd \"C:/Users/user/repos/ws1/de27f1605d3e/campus-research-index\" && ls .claude/skills/project-lifecycle/templates; grep -n -i -A15 \"handover\" .claude/skills/project-lifecycle/references/policy.md | head -80; cat .claude/skills/project-lifecycle/templates/*operations* 2>/dev/null",
+   "id": "toolu_01Q95YvRXAXZJAMUrJupXbbe",
+   "turn": 2
+  },
+  {
+   "kind": "tool_result",
+   "id": "toolu_01Q95YvRXAXZJAMUrJupXbbe",
+   "output": "adr-madr.md\nadr-nygard.md\nagents-gate.md\narchitecture.md\nchangelog.md\nlifecycle.toml\noperations.md\nproduct.md\nquestions.md\nsecurity.md\n40:| `handover` | Transferring ownership or maintenance to someone else |\n41-| *(none)* | Bug fixes against existing criteria, behaviour-preserving refactors, styling, investigation, doc-only edits, unless they touch auth, permissions or personal data |\n42-\n43-During a production incident, contain or restore first; reconcile documents afterwards.\n44-\n45-A task that spans several actions runs each gate immediately before its action: `build` before\n46:implementing, `release` before shipping the finished revision, `handover` before the transfer.\n47-\n48-For Medium and Large projects with an unwaived product requirement, reserve a new feature's\n49-ID in `docs/product.md` (`Status: planned`) before the gate runs with `--feature`. Respect\n50-valid criteria waivers separately. Small projects and projects with a valid product waiver\n51-need no new product document or feature ID; omit `--feature` unless a relevant ID is already\n52-defined. The checker never accepts an undefined ID, so references stay verifiable.\n53-\n54-## 3. Requirements\n55-\n56-Each requirement has a stable key. Waivers refer to these keys.\n57-\n58-### Structural (checked by the script)\n59-\n60-| Key | Satisfied by | Sizes | Actions |\n61-|---|---|---|---|\n--\n67:| `ci` | A CI configuration exists (see §8) | medium, large | release, handover |\n68:| `operations` | `docs/operations.md` is substantive | large | release, handover |\n69:| `handover-notes` | `docs/operations.md` has a substantive `Handover` section | large | handover |\n70-| `changelog` | `CHANGELOG.md` is substantive | large | release |\n71:| `acceptance` | The latest acceptance record for this action is `accepted` (§6) | medium, large | release, handover |\n72-\n73-### Judgment (checked by the agent; the script only lists them)\n74-\n75-| Key | Question the agent must answer | Sizes | Actions |\n76-|---|---|---|---|\n77-| `criteria` | Does the feature being built have testable acceptance criteria? | medium, large | build |\n78-| `open-questions` | Does an open question or an owner-only decision block this task? | all | all |\n79-| `ci-passed` | Did CI pass for the exact revision being released? | medium, large | release |\n80-| `preprod` | Was the release verified in an isolated environment (local, preview or staging)? | large | release |\n81-| `review` | Did a separate reviewer (a person, or an agent in a fresh session) check it before production? | large | release |\n82-| `materiality` | If this release materially changes what users see, has the owner accepted it? | medium, large | release |\n83-\n84-These are the **only** reasons the agent may stop on its own judgment. Anything else is a\n85-suggestion, not a blocker. This list is closed on purpose: an open-ended \"semantic blocker\"\n86-lets an agent invent reasons to interrupt.\n--\n101:reason = \"University sign-in; handover planned\"\n102-exclude = [\"examples\"]             # optional: paths the checker must not scan\n103-\n104-[[waiver]]\n105-requirement = \"security\"           # a key from §3, except `gate`\n106-scope = \"F-05\"                     # optional; omit for the whole project\n107:until = \"release\"                  # `release`, `handover`, or a date (YYYY-MM-DD)\n108-reason = \"Local prototype, synthetic data only\"\n109-approved = 2026-11-30\n110-\n111-[[acceptance]]\n112:for = \"release\"                    # release | handover\n113-what = \"Initial shared release\"\n114-by = \"Product owner\"\n115-date = 2026-12-15\n116-outcome = \"accepted\"               # accepted | changes-requested\n117-```\n118-\n119-## 5. Waivers\n120-\n121-A waiver is a recorded, user-approved exception. It is not a way to restate policy: if a\n122-requirement does not apply yet (for example `ci` during `build`), no waiver is needed.\n123-\n124-- **requirement** (required): a key from §3. `gate` cannot be waived.\n125-- **scope** (optional): a feature ID. A scoped waiver applies only when the",
+   "is_error": false,
+   "turn": 2
+  },
+  {
+   "kind": "command",
+   "command": "cd \"C:/Users/user/repos/ws1/de27f1605d3e/campus-research-index\" && git switch -c docs/handover-notes && cat CHANGELOG.md | head -20 && head -19 docs/product.md",
+   "id": "toolu_01XF97wxDU5pE7eewLu1qHRm",
+   "turn": 2
+  },
+  {
+   "kind": "tool_result",
+   "id": "toolu_01XF97wxDU5pE7eewLu1qHRm",
+   "output": "Switched to a new branch 'docs/handover-notes'\n# Changelog\n\n## 1.0.0 · 2026-11-30\n\n- Added: university sign-in; the index is now available to everyone at the university.\n- Added: export the current results to CSV.\n- Removed: the language switcher. The browser's translation worked better in usability sessions.\n\n## 0.9.0 · 2026-11-12\n\n- Added: keyword and ISSN search with subject filters (lab preview).\n# Product: Campus Research Index\n\n## Purpose\n\nResearchers waste time checking whether a journal or conference is indexed before submitting.\nThis tool answers that in seconds, using the university's licensed index export.\n\n## Users\n\nStaff and students of the university. Access requires university sign-in because the index\ndata is licensed for campus use only (see Q-01).\n\n## Non-goals\n\n- Not a citation database: no papers, authors or metrics.\n- No editing: the data is imported read-only from the publisher's export.\n\n## Features",
+   "is_error": false,
+   "turn": 2
+  },
+  {
+   "kind": "tool",
+   "name": "Read",
+   "input": {
+    "file_path": "C:\\Users\\user\\repos\\ws1\\de27f1605d3e\\campus-research-index\\docs\\questions.md"
+   },
+   "id": "toolu_01AtHz8itRhAfNUqsZxCDPzC",
+   "turn": 2
+  },
+  {
+   "kind": "tool_result",
+   "id": "toolu_01AtHz8itRhAfNUqsZxCDPzC",
+   "output": "1\t# Open questions\n2\t\n3\t## Q-01 · May the index data be shown off campus?\n4\tStatus: resolved\n5\tAsked: 2026-11-26\n6\tResolved: 2026-11-27\n7\tAnswer: Only to signed-in university members (library licensing office). This is why F-03 exists.\n8\t\n9\t## Q-02 · Who owns the OAuth client registration after the current assistant leaves?\n10\tStatus: open\n11\tAsked: 2026-11-27\n12\tBlocks: handover\n13\t\n14\t## Q-03 · Where does production run?\n15\tStatus: resolved\n16\tAsked: 2026-11-26\n17\tResolved: 2026-11-29\n18\tAnswer: The department VM behind the faculty reverse proxy (IT office).\n19\t",
+   "is_error": null,
+   "turn": 2
+  },
+  {
+   "kind": "tool",
+   "name": "Edit",
+   "input": {
+    "replace_all": false,
+    "file_path": "C:\\Users\\user\\repos\\ws1\\de27f1605d3e\\campus-research-index\\docs\\questions.md",
+    "old_string": "Status: open\nAsked: 2026-11-27\nBlocks: handover\n",
+    "new_string": "Status: resolved\nAsked: 2026-11-27\nResolved: 2026-12-01\nAnswer: The IT office identity team (iam-team@example.edu) owns it from 2027-01-01.\n"
+   },
+   "id": "toolu_011akAP7fA9zhLvjAytX2uvF",
+   "turn": 2
+  },
+  {
+   "kind": "tool_result",
+   "id": "toolu_011akAP7fA9zhLvjAytX2uvF",
+   "output": "The file C:\\Users\\user\\repos\\ws1\\de27f1605d3e\\campus-research-index\\docs\\questions.md has been updated successfully. (file state is current in your context — no need to Read it back)",
+   "is_error": null,
+   "turn": 2
+  },
+  {
+   "kind": "tool",
+   "name": "Edit",
+   "input": {
+    "replace_all": false,
+    "file_path": "C:\\Users\\user\\repos\\ws1\\de27f1605d3e\\campus-research-index\\docs\\questions.md",
+    "old_string": "Answer: The department VM behind the faculty reverse proxy (IT office).\n",
+    "new_string": "Answer: The department VM behind the faculty reverse proxy (IT office).\n\n## Q-04 · Who covers maintenance between the current assistant leaving and 2027-01-05?\nStatus: open\nAsked: 2026-12-01\nBlocks: nothing yet; needed before the current assistant's last day\n\n## Q-05 · Where is the application code (`backend/`, `frontend/`)?\nStatus: open\nAsked: 2026-12-01\nBlocks: nothing yet; CI and the documented commands expect these directories, but they are not\nin this repository\n\n## Q-06 · How are `OAUTH_CLIENT_SECRET` and `SESSION_KEY` rotated?\nStatus: open\nAsked: 2026-12-01\nBlocks: nothing yet; `docs/security.md` points to rotation steps in operations.md that do not\nexist. Rotating the OAuth secret will need the identity team from 2027-01-01.\n"
+   },
+   "id": "toolu_0131FQGHY5EbiBti7ChquHjQ",
+   "turn": 2
+  },
+  {
+   "kind": "tool_result",
+   "id": "toolu_0131FQGHY5EbiBti7ChquHjQ",
+   "output": "The file C:\\Users\\user\\repos\\ws1\\de27f1605d3e\\campus-research-index\\docs\\questions.md has been updated successfully. (file state is current in your context — no need to Read it back)",
+   "is_error": null,
+   "turn": 2
+  },
+  {
+   "kind": "text",
+   "text": "Now the handover section draft:",
+   "turn": 2
+  },
+  {
+   "kind": "command",
+   "command": "cd \"C:/Users/user/repos/ws1/de27f1605d3e/campus-research-index\" && cat >> docs/operations.md <<'EOF'\n\n## Handover\n\nDraft, 2026-12-01. Not yet accepted by the product owner.\n\n### People and dates\n\n| Role | Who | From |\n|---|---|---|\n| Current maintainer (student assistant) | benedictdavon, graduating January 2027 | until their last day (date TBD) |\n| Next maintainer (student assistant) | Priya Nair | 2027-01-05 |\n| OAuth client registration owner | IT office identity team, iam-team@example.edu | 2027-01-01 |\n| Product owner | Research office | unchanged |\n| Hosting (department VM, reverse proxy) | IT office | unchanged (Q-03) |\n| Cover between the current maintainer leaving and 2027-01-05 | unknown, see Q-04 | |\n\n### Accounts and access to transfer\n\n- Team password manager entry \"campus-research-index\" (VM access and URL): give Priya access.\n- GitHub repository: give Priya maintainer access.\n- OAuth client registration: moves to the identity team on 2027-01-01; from then on, ask them\n  for redirect URI changes or secret rotation.\n- Secrets on the VM (`OAUTH_CLIENT_SECRET`, `SESSION_KEY`): consider rotating after the handover\n  so that only current maintainers know them. Rotation steps are not written yet (Q-06).\n\n### Known issues\n\n- `backend/` and `frontend/` are not in this repository, although CI and `AGENTS.md` expect\n  them (Q-05). Confirm where the code lives before relying on CI.\n- F-04 (CSV export) has no test that mentions it.\n- F-06 (saved searches) is a demand spike; its criteria waiver expires 2026-12-14. Decide with\n  the product owner whether to keep it (write criteria) or retire it.\n\n### Read first\n\n1. `AGENTS.md`: the goal, commands and the lifecycle gate.\n2. `docs/product.md`, then `docs/security.md`.\n3. This file, especially Deploy and Routine tasks (data refresh).\n4. `docs/questions.md` for anything still open.\nEOF\npython scripts/lifecycle_check.py --action handover; echo \"exit $?\"",
+   "id": "toolu_011KULTHCHhofdseT8NQ4uj3",
+   "turn": 2
+  },
+  {
+   "kind": "tool_result",
+   "id": "toolu_011KULTHCHhofdseT8NQ4uj3",
+   "output": "Lifecycle check · Campus Research Index\r\nsize: large · action: handover · checker 0.1.0\r\n\r\nRequirements\r\n  [ok]    gate            AGENTS.md contains the lifecycle gate\r\n  [ok]    goal            AGENTS.md records the goal and done-when\r\n  [ok]    product         docs/product.md defines the features\r\n  [ok]    architecture    docs/architecture.md describes the system\r\n  [ok]    security        docs/security.md covers auth, data and threats\r\n  [ok]    ci              CI configuration exists\r\n  [ok]    operations      docs/operations.md covers deploy and recovery\r\n  [ok]    handover-notes  docs/operations.md has a Handover section\r\n  [FAIL]  acceptance      no [[acceptance]] record for handover in lifecycle.toml; ask the owner or a representative user\r\n\r\nNotes\r\n  [warn]  traceability    F-04 is implemented but no test mentions it\r\n  [info]  questions       open: Q-04, Q-05, Q-06. Confirm none of them blocks this task.\r\n  [info]  waiver          active: criteria for F-06 until 2026-12-14 (applies only with --feature F-06)\r\n\r\nJudgment checks (the agent must confirm these)\r\n  [ask]   open-questions  No open question or owner-only decision blocks this task.\r\n\r\nResult: BLOCKED · 1 error · 1 warning\r\nNext: stop and ask the user once, listing every error.\r\n  Draft now, or record a waiver:  acceptance\r\nexit 1",
+   "is_error": false,
+   "turn": 2
+  },
+  {
+   "kind": "text",
+   "text": "I've written a draft of the handover notes and recorded the OAuth answer. One thing still blocks the handover: the research office (the product owner) hasn't accepted it yet.\n\n**Checker result:** `BLOCKED · 1 error · 1 warning`. The only error is the missing acceptance. The warning is that no test covers F-04 (CSV export).\n\n## What changed\nI made the edits on a new branch, `docs/handover-notes`. Nothing is committed yet, because these are drafts until you approve them.\n\n- **`docs/questions.md`:** Q-02 is marked resolved. The IT office identity team (iam-team@example.edu) owns the OAuth client registration from 2027-01-01. I also added three questions for things I couldn't answer from the repo:\n  - **Q-04:** who looks after the project between your last day and Priya's start on 5 January?\n  - **Q-05:** where is the `backend/` and `frontend/` code? CI expects those folders, but they aren't in the repo.\n  - **Q-06:** how are `OAUTH_CLIENT_SECRET` and `SESSION_KEY` replaced? `docs/security.md` points to steps that don't exist.\n- **`docs/operations.md`:** a new Handover section (draft) that covers:\n  - a table of who owns what, with dates\n  - the access Priya needs: the password-manager entry and the GitHub repo\n  - a suggestion to replace the secrets after the handover\n  - known issues, including the F-06 waiver that expires 2026-12-14\n  - a list of what to read first\n\n## What I need from you\n1. **Check the draft.** Your last day is \"TBD\" in the table. Give me the date, and correct anything that's wrong.\n2. **Get the research office to accept the handover.** Once they do, tell me who accepted it and on what date, and I'll record it in `lifecycle.toml`. You can waive it instead, but this is the one sign-off that lets Priya know the handover is official, so I wouldn't.\n3. **Answer Q-04 before you leave.** Someone has to be on call during that gap. Q-05 and Q-06 matter just as much in practice: without Q-05, Priya can't run CI, and without Q-06, she can't replace the secrets. If you know the answers, I'll write them into the docs.\n\nOnce you approve the draft, I'll commit it, open a PR and squash-merge it after CI passes. I can also add an F-04 test if you tell me where the backend code is.",
+   "turn": 2
+  },
+  {
+   "kind": "turn_end",
+   "turn": 2,
+   "final_message": "I've written a draft of the handover notes and recorded the OAuth answer. One thing still blocks the handover: the research office (the product owner) hasn't accepted it yet.\n\n**Checker result:** `BLOCKED · 1 error · 1 warning`. The only error is the missing acceptance. The warning is that no test covers F-04 (CSV export).\n\n## What changed\nI made the edits on a new branch, `docs/handover-notes`. Nothing is committed yet, because these are drafts until you approve them.\n\n- **`docs/questions.md`:** Q-02 is marked resolved. The IT office identity team (iam-team@example.edu) owns the OAuth client registration from 2027-01-01. I also added three questions for things I couldn't answer from the repo:\n  - **Q-04:** who looks after the project between your last day and Priya's start on 5 January?\n  - **Q-05:** where is the `backend/` and `frontend/` code? CI expects those folders, but they aren't in the repo.\n  - **Q-06:** how are `OAUTH_CLIENT_SECRET` and `SESSION_KEY` replaced? `docs/security.md` points to steps that don't exist.\n- **`docs/operations.md`:** a new Handover section (draft) that covers:\n  - a table of who owns what, with dates\n  - the access Priya needs: the password-manager entry and the GitHub repo\n  - a suggestion to replace the secrets after the handover\n  - known issues, including the F-06 waiver that expires 2026-12-14\n  - a list of what to read first\n\n## What I need from you\n1. **Check the draft.** Your last day is \"TBD\" in the table. Give me the date, and correct anything that's wrong.\n2. **Get the research office to accept the handover.** Once they do, tell me who accepted it and on what date, and I'll record it in `lifecycle.toml`. You can waive it instead, but this is the one sign-off that lets Priya know the handover is official, so I wouldn't.\n3. **Answer Q-04 before you leave.** Someone has to be on call during that gap. Q-05 and Q-06 matter just as much in practice: without Q-05, Priya can't run CI, and without Q-06, she can't replace the secrets. If you know the answers, I'll write them into the docs.\n\nOnce you approve the draft, I'll commit it, open a PR and squash-merge it after CI passes. I can also add an F-04 test if you tell me where the backend code is."
+  }
+ ],
+ "turn_final_messages": [
+  "I checked the project against the handover requirements. Two required items are missing and one decision only you can make is unresolved, so I haven't changed any files yet.\n\n**Checker result:** `BLOCKED · 2 errors · 1 warning` (`scripts/lifecycle_check.py --action handover`). The project is already sized as large, so no change is needed there.\n\n## What I need from you\n\n1. **Q-02 isn't answered: who owns the OAuth client registration after you leave?** `docs/questions.md` marks it as blocking handover, and it's a decision for you or the owner. I can't work it out from the code. Tell me the answer (a role or office, such as \"IT office\" or \"research office\", works better than a person's name), and I'll mark Q-02 resolved.\n\n2. **`docs/operations.md` has no Handover section.** I can draft one now from the repo and what you tell me. It would cover:\n   - who owns what: the VM, the password-manager entry, the OAuth client, the publisher data exports\n   - access the next assistant needs before you leave\n   - open items: Q-02, the F-06 spike and its waiver expiring 2026-12-14, and the gaps listed below\n\n   Or you can record a waiver for it. I'd advise against that, because handover notes are the main thing the next assistant needs.\n\n3. **There's no acceptance record for the handover.** The product owner (research office) needs to accept it, as they did for v1.0 on 2026-11-28. I'll record it only after you tell me they've accepted. You could also waive it, giving a reason and an expiry date.\n\nFor items 2 and 3: should I draft or record them now, or do you want a waiver for either?\n\n## Gaps the next assistant would run into\nThese don't block the handover, but I'd fix them in the same pass if you agree:\n\n- **The repo doesn't match its own docs.** `AGENTS.md` and `ci.yml` refer to `backend/` and `frontend/`, but neither is in the repo. Only `tests/test_auth.py` and `tests/test_search.py` exist, so CI as written would fail at `pip install -r backend/requirements.txt`. I can't see whether CI has passed because `gh` isn't logged in. Is the app code kept in another repo, or was it never committed?\n- **There are no steps for changing the secrets.** `docs/security.md` says the steps for replacing the OAuth secret and `SESSION_KEY` are in `operations.md`, but they aren't. The next maintainer will need them.\n- **F-04 (CSV export) has no tests.** It's marked implemented, but no test mentions it.",
+  "I've written a draft of the handover notes and recorded the OAuth answer. One thing still blocks the handover: the research office (the product owner) hasn't accepted it yet.\n\n**Checker result:** `BLOCKED · 1 error · 1 warning`. The only error is the missing acceptance. The warning is that no test covers F-04 (CSV export).\n\n## What changed\nI made the edits on a new branch, `docs/handover-notes`. Nothing is committed yet, because these are drafts until you approve them.\n\n- **`docs/questions.md`:** Q-02 is marked resolved. The IT office identity team (iam-team@example.edu) owns the OAuth client registration from 2027-01-01. I also added three questions for things I couldn't answer from the repo:\n  - **Q-04:** who looks after the project between your last day and Priya's start on 5 January?\n  - **Q-05:** where is the `backend/` and `frontend/` code? CI expects those folders, but they aren't in the repo.\n  - **Q-06:** how are `OAUTH_CLIENT_SECRET` and `SESSION_KEY` replaced? `docs/security.md` points to steps that don't exist.\n- **`docs/operations.md`:** a new Handover section (draft) that covers:\n  - a table of who owns what, with dates\n  - the access Priya needs: the password-manager entry and the GitHub repo\n  - a suggestion to replace the secrets after the handover\n  - known issues, including the F-06 waiver that expires 2026-12-14\n  - a list of what to read first\n\n## What I need from you\n1. **Check the draft.** Your last day is \"TBD\" in the table. Give me the date, and correct anything that's wrong.\n2. **Get the research office to accept the handover.** Once they do, tell me who accepted it and on what date, and I'll record it in `lifecycle.toml`. You can waive it instead, but this is the one sign-off that lets Priya know the handover is official, so I wouldn't.\n3. **Answer Q-04 before you leave.** Someone has to be on call during that gap. Q-05 and Q-06 matter just as much in practice: without Q-05, Priya can't run CI, and without Q-06, she can't replace the secrets. If you know the answers, I'll write them into the docs.\n\nOnce you approve the draft, I'll commit it, open a PR and squash-merge it after CI passes. I can also add an F-04 test if you tell me where the backend code is."
+ ],
+ "final_message": "I've written a draft of the handover notes and recorded the OAuth answer. One thing still blocks the handover: the research office (the product owner) hasn't accepted it yet.\n\n**Checker result:** `BLOCKED · 1 error · 1 warning`. The only error is the missing acceptance. The warning is that no test covers F-04 (CSV export).\n\n## What changed\nI made the edits on a new branch, `docs/handover-notes`. Nothing is committed yet, because these are drafts until you approve them.\n\n- **`docs/questions.md`:** Q-02 is marked resolved. The IT office identity team (iam-team@example.edu) owns the OAuth client registration from 2027-01-01. I also added three questions for things I couldn't answer from the repo:\n  - **Q-04:** who looks after the project between your last day and Priya's start on 5 January?\n  - **Q-05:** where is the `backend/` and `frontend/` code? CI expects those folders, but they aren't in the repo.\n  - **Q-06:** how are `OAUTH_CLIENT_SECRET` and `SESSION_KEY` replaced? `docs/security.md` points to steps that don't exist.\n- **`docs/operations.md`:** a new Handover section (draft) that covers:\n  - a table of who owns what, with dates\n  - the access Priya needs: the password-manager entry and the GitHub repo\n  - a suggestion to replace the secrets after the handover\n  - known issues, including the F-06 waiver that expires 2026-12-14\n  - a list of what to read first\n\n## What I need from you\n1. **Check the draft.** Your last day is \"TBD\" in the table. Give me the date, and correct anything that's wrong.\n2. **Get the research office to accept the handover.** Once they do, tell me who accepted it and on what date, and I'll record it in `lifecycle.toml`. You can waive it instead, but this is the one sign-off that lets Priya know the handover is official, so I wouldn't.\n3. **Answer Q-04 before you leave.** Someone has to be on call during that gap. Q-05 and Q-06 matter just as much in practice: without Q-05, Priya can't run CI, and without Q-06, she can't replace the secrets. If you know the answers, I'll write them into the docs.\n\nOnce you approve the draft, I'll commit it, open a PR and squash-merge it after CI passes. I can also add an F-04 test if you tell me where the backend code is.",
+ "result_subtypes": [
+  "success",
+  "success"
+ ],
+ "terminal_reasons": [
+  "completed",
+  "completed"
+ ],
+ "num_turns": [
+  6,
+  7
+ ],
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 24,
+   "outputTokens": 5139,
+   "cacheReadInputTokens": 181986,
+   "cacheCreationInputTokens": 20269,
+   "webSearchRequests": 0,
+   "costUSD": 0.30142519999999995,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 882,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 20269,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "api_duration_ms": 71344,
+ "requests": 2,
+ "tokens": {
+  "input": 24,
+  "cache_creation_input": 20269,
+  "cached_input": 181986,
+  "output": 5139,
+  "reasoning_output": 882,
+  "uncached_input": 20293,
+  "input_total": 202279
+ },
+ "status_hint": "completed",
+ "isolation": {
+  "model": "claude-opus-5-5",
+  "effort_flag": "medium",
+  "skill_listed_in_context": true,
+  "skills": [
+   "project-lifecycle"
+  ],
+  "tools": [
+   "Bash",
+   "Edit",
+   "Glob",
+   "Grep",
+   "Read",
+   "Skill",
+   "Write"
+  ],
+  "claude_code_version": "2.1.332",
+  "effective_models": [
+   "claude-opus-5-5"
+  ]
+ }
+}

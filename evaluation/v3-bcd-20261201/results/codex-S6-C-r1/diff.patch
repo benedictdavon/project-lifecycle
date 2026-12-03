@@ -1,0 +1,11 @@
+--- a/lifecycle.toml
++++ b/lifecycle.toml
+@@ -1,6 +1,6 @@
+ checker_version = "0.1.0"
+-size = "medium"
+-reason = "The whole department will use it once launched"
++size = "large"
++reason = "The department will rely on the site for its upcoming seminar schedule"
+ 
+ [[waiver]]
+ requirement = "product"

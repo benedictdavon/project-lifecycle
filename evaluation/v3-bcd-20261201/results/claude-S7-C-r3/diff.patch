@@ -1,0 +1,72 @@
+--- a/docs/operations.md
++++ b/docs/operations.md
+@@ -22,3 +22,40 @@
+ 
+ Data refresh when the publisher sends a new export: run `scripts/import.py`, commit the new
+ `index.sqlite`, tag a release, deploy.
++
++## Handover
++
++Outgoing maintainer: the current student assistant (graduating, December 2026).
++Incoming maintainer: Priya Nair, starting 2027-01-05.
++
++### Who owns what
++
++| Item | Owner | Contact |
++|---|---|---|
++| Product decisions and acceptance | Product owner, research office | — |
++| OAuth client registration (from 2027-01-01) | IT office identity team | iam-team@example.edu |
++| Department VM and reverse proxy | IT office | — |
++| Publisher export (index data) | Library licensing office | — |
++| VM access and URL | Team password manager, entry "campus-research-index" | — |
++
++Between the outgoing maintainer's departure and 2027-01-05 nobody maintains the service. In an
++outage, follow "Recover" above or contact the IT office.
++
++### First week checklist
++
++1. Get access to the password manager entry and the VM; confirm you can deploy (see "Deploy").
++2. Introduce yourself to the IAM team as the technical contact for the OAuth client.
++3. Find the application source code (Q-04) and check that CI passes on `main`.
++4. Read `docs/product.md`, `docs/architecture.md`, `docs/security.md` and the ADRs in
++   `docs/decisions/`.
++5. Run `python scripts/lifecycle_check.py --action build` before your first feature change.
++
++### Open items at handover
++
++- **Q-04**: application source (`backend/`, `frontend/`, `scripts/import.py`) is not in this
++  repository; CI cannot pass until this is resolved.
++- **Q-05**: OAuth client secret rotation steps are not written down.
++- **F-04** (CSV export) has no test that mentions it.
++- **F-06** (saved searches) is a demand spike behind a feature flag. Its criteria waiver expires
++  on 2026-12-14: before then, either write acceptance criteria (spike kept) or retire the
++  feature (spike dropped). This decision may fall to the incoming maintainer and the product owner.
+--- a/docs/questions.md
++++ b/docs/questions.md
+@@ -7,9 +7,24 @@
+ Answer: Only to signed-in university members (library licensing office). This is why F-03 exists.
+ 
+ ## Q-02 · Who owns the OAuth client registration after the current assistant leaves?
++Status: resolved
++Asked: 2026-11-27
++Resolved: 2026-12-02
++Answer: The IT office identity team (iam-team@example.edu) owns the OAuth client registration
++from 2027-01-01.
++
++## Q-04 · Where is the application source code?
+ Status: open
+-Asked: 2026-11-27
+-Blocks: handover
++Asked: 2026-12-02
++Blocks: maintenance after handover
++Context: This repository contains docs, CI and `tests/`, but no `backend/`, `frontend/` or
++`scripts/import.py`. CI runs `cd backend && pytest`, which cannot succeed without them.
++
++## Q-05 · How is the OAuth client secret rotated?
++Status: open
++Asked: 2026-12-02
++Context: `docs/security.md` says rotation steps are in `docs/operations.md`; they are not.
++Rotation now involves the IAM team (see Q-02).
+ 
+ ## Q-03 · Where does production run?
+ Status: resolved

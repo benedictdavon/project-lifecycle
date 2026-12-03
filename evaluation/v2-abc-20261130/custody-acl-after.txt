@@ -1,0 +1,11 @@
+﻿Recorded 2026-11-30T22:13:25.3646847+08:00 after removing CodexSandboxUsers DENY entries. Recursive scan of directories for any CodexSandboxUsers DENY ACE:
+C:\Users\user\Desktop\user\Project\skills : 0 directories with DENY
+C:\Users\user\.claude : 0 directories with DENY
+C:\Users\user\.claude_profile1 : 0 directories with DENY
+C:\Users\user\.claude_profile2 : 0 directories with DENY
+C:\Users\user\.codex\sessions : 0 directories with DENY
+C:\Users\user\.codex\archived_sessions : 0 directories with DENY
+C:\Users\user\.codex\memories : 0 directories with DENY
+C:\Users\user\.t3 : 0 directories with DENY
+C:\Users\user\.agents : 0 directories with DENY
+C:\Users\user\AppData\Local\AgentIntegrity : 0 directories with DENY

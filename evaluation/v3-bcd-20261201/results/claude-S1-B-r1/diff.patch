@@ -1,0 +1,1131 @@
+--- a/README.md
++++ b/README.md
+@@ -0,0 +1,35 @@
++# Portfolio
++
++A personal portfolio website: **Home**, **Projects** and **Contact** pages.
++Plain HTML, CSS and JavaScript — no build step, no dependencies.
++
++## Preview locally
++
++Either open `index.html` directly in a browser, or serve the folder:
++
++```sh
++python -m http.server 8000
++# then visit http://localhost:8000
++```
++
++## Editing content
++
++Everything is sample content for now.
++
++| What | Where |
++| --- | --- |
++| Name, initials, email, GitHub/LinkedIn URLs | `js/data.js` → `window.SITE` |
++| Project list (set `featured: true` to show on Home) | `js/data.js` → `window.PROJECTS` |
++| Intro, about text, skills | `index.html` |
++| Location and contact intro | `contact.html` |
++| Colours, spacing, fonts | CSS variables at the top of `css/styles.css` |
++
++## Notes
++
++- **Contact form** has no backend. On submit it validates input and opens the
++  visitor's email client via a `mailto:` link, so no data is sent to a server.
++  To receive messages directly later, point the form at a form service or your
++  own endpoint.
++- Light/dark theme follows the visitor's OS setting.
++- Project cards are built with `textContent`, so content in `data.js` can't
++  inject HTML.
+--- a/contact.html
++++ b/contact.html
+@@ -0,0 +1,88 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++  <meta charset="UTF-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1.0">
++  <meta name="description" content="Get in touch.">
++  <title>Contact · Portfolio</title>
++  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👋</text></svg>">
++  <link rel="stylesheet" href="css/styles.css">
++</head>
++<body>
++  <a class="skip-link" href="#main">Skip to content</a>
++
++  <header class="site-header">
++    <nav class="nav container" aria-label="Main">
++      <a class="logo" href="index.html" data-site="name">Your Name</a>
++      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">☰</button>
++      <ul class="nav-links" id="nav-links">
++        <li><a href="index.html">Home</a></li>
++        <li><a href="projects.html">Projects</a></li>
++        <li><a href="contact.html" aria-current="page">Contact</a></li>
++      </ul>
++    </nav>
++  </header>
++
++  <main id="main">
++    <section class="container page-intro">
++      <p class="eyebrow">Contact</p>
++      <h1>Let's talk</h1>
++      <p>Open to internships, collaborations and interesting side projects. The quickest way to reach me is email.</p>
++    </section>
++
++    <section class="container contact-layout">
++      <div>
++        <h2>Find me online</h2>
++        <ul class="contact-list">
++          <li><span class="label">Email</span><a data-link="email" href="#" data-site="email">hello@example.com</a></li>
++          <li><span class="label">GitHub</span><a data-link="github" href="#" target="_blank" rel="noopener noreferrer">GitHub profile</a></li>
++          <li><span class="label">LinkedIn</span><a data-link="linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn profile</a></li>
++          <li><span class="label">Location</span><span>Your City, Country</span></li>
++        </ul>
++      </div>
++
++      <form class="contact-form" id="contact-form" novalidate>
++        <h2 style="margin: 0;">Send a message</h2>
++
++        <div class="field">
++          <label for="name">Name</label>
++          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
++          <p class="field-error" id="name-error" aria-live="polite"></p>
++        </div>
++
++        <div class="field">
++          <label for="email">Email</label>
++          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
++          <p class="field-error" id="email-error" aria-live="polite"></p>
++        </div>
++
++        <div class="field">
++          <label for="message">Message</label>
++          <textarea id="message" name="message" required aria-describedby="message-error"></textarea>
++          <p class="field-error" id="message-error" aria-live="polite"></p>
++        </div>
++
++        <div>
++          <button class="btn btn-primary" type="submit">Send message</button>
++        </div>
++        <p class="form-note">This opens your own email app with the message filled in — nothing is sent to or stored on a server.</p>
++        <p class="form-status" id="form-status" role="status"></p>
++      </form>
++    </section>
++  </main>
++
++  <footer class="site-footer">
++    <div class="container">
++      <span>© <span data-site="year"></span> <span data-site="name">Your Name</span></span>
++      <div class="footer-links">
++        <a data-link="github" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
++        <a data-link="linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
++        <a data-link="email" href="#">Email</a>
++      </div>
++    </div>
++  </footer>
++
++  <script src="js/data.js"></script>
++  <script src="js/main.js"></script>
++</body>
++</html>
+--- a/css/styles.css
++++ b/css/styles.css
+@@ -0,0 +1,568 @@
++/* ==========================================================================
++   Portfolio styles — plain CSS, no build step.
++   Theme follows the OS light/dark preference.
++   ========================================================================== */
++
++:root {
++  --bg: #fafaf9;
++  --surface: #ffffff;
++  --text: #1c1917;
++  --muted: #57534e;
++  --border: #e7e5e4;
++  --accent: #2563eb;
++  --accent-contrast: #ffffff;
++  --accent-soft: #dbeafe;
++  --error: #b91c1c;
++  --radius: 12px;
++  --max-width: 1080px;
++  --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.06);
++  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
++  color-scheme: light dark;
++}
++
++@media (prefers-color-scheme: dark) {
++  :root {
++    --bg: #0c0a09;
++    --surface: #1c1917;
++    --text: #f5f5f4;
++    --muted: #a8a29e;
++    --border: #292524;
++    --accent: #60a5fa;
++    --accent-contrast: #0c0a09;
++    --accent-soft: #1e3a5f;
++    --error: #f87171;
++    --shadow: none;
++  }
++}
++
++*,
++*::before,
++*::after {
++  box-sizing: border-box;
++}
++
++body {
++  margin: 0;
++  background: var(--bg);
++  color: var(--text);
++  line-height: 1.6;
++  min-height: 100vh;
++  display: flex;
++  flex-direction: column;
++}
++
++main {
++  flex: 1;
++}
++
++img {
++  max-width: 100%;
++  display: block;
++}
++
++a {
++  color: var(--accent);
++}
++
++h1,
++h2,
++h3 {
++  line-height: 1.2;
++  margin: 0 0 0.5em;
++}
++
++.container {
++  width: min(100% - 2.5rem, var(--max-width));
++  margin-inline: auto;
++}
++
++.skip-link {
++  position: absolute;
++  left: -9999px;
++}
++
++.skip-link:focus {
++  left: 1rem;
++  top: 1rem;
++  z-index: 100;
++  background: var(--surface);
++  padding: 0.5rem 1rem;
++  border-radius: var(--radius);
++}
++
++:focus-visible {
++  outline: 3px solid var(--accent);
++  outline-offset: 2px;
++}
++
++/* ---------- Header / nav ---------- */
++
++.site-header {
++  position: sticky;
++  top: 0;
++  z-index: 10;
++  background: color-mix(in srgb, var(--bg) 85%, transparent);
++  backdrop-filter: blur(8px);
++  border-bottom: 1px solid var(--border);
++}
++
++.nav {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  height: 4rem;
++}
++
++.logo {
++  font-weight: 700;
++  font-size: 1.15rem;
++  color: var(--text);
++  text-decoration: none;
++}
++
++.nav-links {
++  display: flex;
++  gap: 0.5rem;
++  list-style: none;
++  margin: 0;
++  padding: 0;
++}
++
++.nav-links a {
++  display: block;
++  padding: 0.4rem 0.85rem;
++  border-radius: 999px;
++  color: var(--muted);
++  text-decoration: none;
++  font-weight: 500;
++}
++
++.nav-links a:hover {
++  color: var(--text);
++}
++
++.nav-links a[aria-current="page"] {
++  background: var(--accent-soft);
++  color: var(--text);
++}
++
++.nav-toggle {
++  display: none;
++  background: none;
++  border: 1px solid var(--border);
++  border-radius: 8px;
++  padding: 0.4rem 0.6rem;
++  color: var(--text);
++  font-size: 1.2rem;
++  cursor: pointer;
++}
++
++@media (max-width: 640px) {
++  .nav-toggle {
++    display: block;
++  }
++
++  .nav-links {
++    display: none;
++    position: absolute;
++    top: 4rem;
++    left: 0;
++    right: 0;
++    flex-direction: column;
++    padding: 1rem 1.25rem;
++    background: var(--bg);
++    border-bottom: 1px solid var(--border);
++  }
++
++  .nav-links.open {
++    display: flex;
++  }
++}
++
++/* ---------- Buttons ---------- */
++
++.btn {
++  display: inline-block;
++  padding: 0.7rem 1.3rem;
++  border-radius: 999px;
++  border: 1px solid transparent;
++  font: inherit;
++  font-weight: 600;
++  text-decoration: none;
++  cursor: pointer;
++  transition: transform 0.15s ease, opacity 0.15s ease;
++}
++
++.btn:hover {
++  transform: translateY(-1px);
++}
++
++.btn-primary {
++  background: var(--accent);
++  color: var(--accent-contrast);
++}
++
++.btn-secondary {
++  border-color: var(--border);
++  color: var(--text);
++  background: var(--surface);
++}
++
++/* ---------- Sections ---------- */
++
++.section {
++  padding: 4rem 0;
++}
++
++.section + .section {
++  border-top: 1px solid var(--border);
++}
++
++.section-header {
++  display: flex;
++  align-items: baseline;
++  justify-content: space-between;
++  gap: 1rem;
++  margin-bottom: 2rem;
++}
++
++.page-intro {
++  padding: 4rem 0 1rem;
++}
++
++.page-intro p:not(.eyebrow) {
++  color: var(--muted);
++  max-width: 60ch;
++  font-size: 1.1rem;
++}
++
++.eyebrow {
++  color: var(--accent);
++  font-weight: 600;
++  letter-spacing: 0.05em;
++  text-transform: uppercase;
++  font-size: 0.85rem;
++  margin: 0 0 0.75rem;
++}
++
++/* ---------- Hero ---------- */
++
++.hero {
++  padding: 6rem 0 4rem;
++  display: grid;
++  grid-template-columns: 1.6fr 1fr;
++  gap: 3rem;
++  align-items: center;
++}
++
++.hero h1 {
++  font-size: clamp(2.2rem, 5vw, 3.5rem);
++  letter-spacing: -0.02em;
++}
++
++.hero p:not(.eyebrow) {
++  color: var(--muted);
++  font-size: 1.15rem;
++  max-width: 55ch;
++}
++
++.hero-actions {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 0.75rem;
++  margin-top: 1.75rem;
++}
++
++.avatar {
++  aspect-ratio: 1;
++  width: 100%;
++  max-width: 280px;
++  justify-self: center;
++  border-radius: 50%;
++  background: linear-gradient(135deg, var(--accent), #a855f7);
++  display: grid;
++  place-items: center;
++  color: #fff;
++  font-size: 4rem;
++  font-weight: 700;
++}
++
++@media (max-width: 760px) {
++  .hero {
++    grid-template-columns: 1fr;
++    padding-top: 3rem;
++  }
++
++  .avatar {
++    max-width: 160px;
++    font-size: 2.5rem;
++    grid-row: 1;
++    justify-self: start;
++  }
++}
++
++/* ---------- Skills ---------- */
++
++.skills {
++  display: grid;
++  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
++  gap: 1.25rem;
++}
++
++.skill-group {
++  background: var(--surface);
++  border: 1px solid var(--border);
++  border-radius: var(--radius);
++  padding: 1.5rem;
++  box-shadow: var(--shadow);
++}
++
++.skill-group h3 {
++  font-size: 1rem;
++}
++
++/* ---------- Tags ---------- */
++
++.tags {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 0.4rem;
++  list-style: none;
++  padding: 0;
++  margin: 0;
++}
++
++.tag {
++  font-size: 0.8rem;
++  padding: 0.2rem 0.65rem;
++  border-radius: 999px;
++  background: var(--accent-soft);
++  color: var(--text);
++}
++
++/* ---------- Project cards ---------- */
++
++.project-grid {
++  display: grid;
++  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
++  gap: 1.5rem;
++}
++
++.project-card {
++  display: flex;
++  flex-direction: column;
++  background: var(--surface);
++  border: 1px solid var(--border);
++  border-radius: var(--radius);
++  overflow: hidden;
++  box-shadow: var(--shadow);
++  transition: transform 0.2s ease;
++}
++
++.project-card:hover {
++  transform: translateY(-3px);
++}
++
++.project-card[hidden] {
++  display: none;
++}
++
++.project-thumb {
++  aspect-ratio: 16 / 9;
++  display: grid;
++  place-items: center;
++  font-size: 2.5rem;
++}
++
++.project-body {
++  padding: 1.25rem 1.5rem 1.5rem;
++  display: flex;
++  flex-direction: column;
++  gap: 0.75rem;
++  flex: 1;
++}
++
++.project-body h3 {
++  margin: 0;
++  font-size: 1.2rem;
++}
++
++.project-body p {
++  margin: 0;
++  color: var(--muted);
++  flex: 1;
++}
++
++.project-links {
++  display: flex;
++  gap: 1rem;
++  font-weight: 600;
++  font-size: 0.95rem;
++}
++
++.project-links a {
++  text-decoration: none;
++}
++
++.project-links a:hover {
++  text-decoration: underline;
++}
++
++/* ---------- Filters ---------- */
++
++.filters {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 0.5rem;
++  margin-bottom: 2rem;
++}
++
++.filter-btn {
++  font: inherit;
++  font-size: 0.9rem;
++  padding: 0.4rem 1rem;
++  border-radius: 999px;
++  border: 1px solid var(--border);
++  background: var(--surface);
++  color: var(--text);
++  cursor: pointer;
++}
++
++.filter-btn[aria-pressed="true"] {
++  background: var(--accent);
++  border-color: var(--accent);
++  color: var(--accent-contrast);
++}
++
++.empty-state {
++  color: var(--muted);
++}
++
++/* ---------- Contact ---------- */
++
++.contact-layout {
++  display: grid;
++  grid-template-columns: 1fr 1.4fr;
++  gap: 3rem;
++  padding-bottom: 4rem;
++}
++
++@media (max-width: 760px) {
++  .contact-layout {
++    grid-template-columns: 1fr;
++  }
++}
++
++.contact-list {
++  list-style: none;
++  padding: 0;
++  margin: 0;
++  display: grid;
++  gap: 1rem;
++}
++
++.contact-list li {
++  display: flex;
++  gap: 0.75rem;
++  align-items: baseline;
++}
++
++.contact-list .label {
++  min-width: 5.5rem;
++  color: var(--muted);
++  font-size: 0.9rem;
++}
++
++.contact-form {
++  background: var(--surface);
++  border: 1px solid var(--border);
++  border-radius: var(--radius);
++  padding: 2rem;
++  box-shadow: var(--shadow);
++  display: grid;
++  gap: 1.25rem;
++}
++
++.field {
++  display: grid;
++  gap: 0.35rem;
++}
++
++.field label {
++  font-weight: 600;
++  font-size: 0.95rem;
++}
++
++.field input,
++.field textarea {
++  font: inherit;
++  padding: 0.65rem 0.8rem;
++  border: 1px solid var(--border);
++  border-radius: 8px;
++  background: var(--bg);
++  color: var(--text);
++}
++
++.field textarea {
++  min-height: 9rem;
++  resize: vertical;
++}
++
++.field input[aria-invalid="true"],
++.field textarea[aria-invalid="true"] {
++  border-color: var(--error);
++}
++
++.field-error {
++  color: var(--error);
++  font-size: 0.85rem;
++  min-height: 1.2em;
++  margin: 0;
++}
++
++.form-note {
++  color: var(--muted);
++  font-size: 0.85rem;
++  margin: 0;
++}
++
++.form-status {
++  margin: 0;
++  font-weight: 600;
++}
++
++/* ---------- Footer ---------- */
++
++.site-footer {
++  border-top: 1px solid var(--border);
++  padding: 2rem 0;
++  color: var(--muted);
++  font-size: 0.9rem;
++}
++
++.site-footer .container {
++  display: flex;
++  flex-wrap: wrap;
++  justify-content: space-between;
++  gap: 1rem;
++}
++
++.footer-links {
++  display: flex;
++  gap: 1.25rem;
++}
++
++.footer-links a {
++  color: var(--muted);
++  text-decoration: none;
++}
++
++.footer-links a:hover {
++  color: var(--text);
++}
++
++@media (prefers-reduced-motion: reduce) {
++  * {
++    transition: none !important;
++  }
++}
+--- a/index.html
++++ b/index.html
+@@ -0,0 +1,116 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++  <meta charset="UTF-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1.0">
++  <meta name="description" content="Portfolio of a software developer — projects, skills and contact details.">
++  <title>Home · Portfolio</title>
++  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👋</text></svg>">
++  <link rel="stylesheet" href="css/styles.css">
++</head>
++<body>
++  <a class="skip-link" href="#main">Skip to content</a>
++
++  <header class="site-header">
++    <nav class="nav container" aria-label="Main">
++      <a class="logo" href="index.html" data-site="name">Your Name</a>
++      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">☰</button>
++      <ul class="nav-links" id="nav-links">
++        <li><a href="index.html" aria-current="page">Home</a></li>
++        <li><a href="projects.html">Projects</a></li>
++        <li><a href="contact.html">Contact</a></li>
++      </ul>
++    </nav>
++  </header>
++
++  <main id="main">
++    <section class="container hero">
++      <div>
++        <p class="eyebrow">Software Developer</p>
++        <h1>Hi, I'm <span data-site="name">Your Name</span>. I build thoughtful, useful software.</h1>
++        <p>
++          I'm a computer science student who enjoys turning messy problems into clean,
++          friendly tools — from web apps to data pipelines. Currently exploring
++          distributed systems and developer tooling.
++        </p>
++        <div class="hero-actions">
++          <a class="btn btn-primary" href="projects.html">View my projects</a>
++          <a class="btn btn-secondary" href="contact.html">Get in touch</a>
++        </div>
++      </div>
++      <div class="avatar" aria-hidden="true" data-site="initials">YN</div>
++    </section>
++
++    <section class="section">
++      <div class="container">
++        <h2>About me</h2>
++        <p style="max-width: 65ch; color: var(--muted);">
++          I like working across the stack and care about performance, accessibility and code
++          that's pleasant to maintain. Outside of coding you'll find me hiking, reading sci-fi
++          and over-engineering my home server.
++        </p>
++      </div>
++    </section>
++
++    <section class="section">
++      <div class="container">
++        <h2>Skills</h2>
++        <div class="skills">
++          <div class="skill-group">
++            <h3>Languages</h3>
++            <ul class="tags">
++              <li class="tag">TypeScript</li><li class="tag">Python</li>
++              <li class="tag">Rust</li><li class="tag">Java</li><li class="tag">SQL</li>
++            </ul>
++          </div>
++          <div class="skill-group">
++            <h3>Frontend</h3>
++            <ul class="tags">
++              <li class="tag">React</li><li class="tag">HTML &amp; CSS</li>
++              <li class="tag">Accessibility</li><li class="tag">Flutter</li>
++            </ul>
++          </div>
++          <div class="skill-group">
++            <h3>Backend &amp; Data</h3>
++            <ul class="tags">
++              <li class="tag">Node.js</li><li class="tag">PostgreSQL</li>
++              <li class="tag">pandas</li><li class="tag">REST APIs</li>
++            </ul>
++          </div>
++          <div class="skill-group">
++            <h3>Tools</h3>
++            <ul class="tags">
++              <li class="tag">Git</li><li class="tag">Docker</li>
++              <li class="tag">Linux</li><li class="tag">CI/CD</li>
++            </ul>
++          </div>
++        </div>
++      </div>
++    </section>
++
++    <section class="section">
++      <div class="container">
++        <div class="section-header">
++          <h2>Featured projects</h2>
++          <a href="projects.html">See all projects →</a>
++        </div>
++        <div class="project-grid" id="featured-projects"></div>
++      </div>
++    </section>
++  </main>
++
++  <footer class="site-footer">
++    <div class="container">
++      <span>© <span data-site="year"></span> <span data-site="name">Your Name</span></span>
++      <div class="footer-links">
++        <a data-link="github" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
++        <a data-link="linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
++        <a data-link="email" href="#">Email</a>
++      </div>
++    </div>
++  </footer>
++
++  <script src="js/data.js"></script>
++  <script src="js/main.js"></script>
++</body>
++</html>
+--- a/js/data.js
++++ b/js/data.js
+@@ -0,0 +1,80 @@
++/* ==========================================================================
++   Site content — edit this file to put in your own details.
++   Everything below is SAMPLE content.
++   ========================================================================== */
++
++window.SITE = {
++  name: "Your Name",
++  initials: "YN",
++  email: "hello@example.com",
++  links: {
++    github: "https://github.com/your-username",
++    linkedin: "https://www.linkedin.com/in/your-username",
++  },
++};
++
++/*
++ * Projects shown on the Projects page.
++ * Set `featured: true` to also show a project on the Home page.
++ * `repo` and `demo` are optional — omit them to hide the link.
++ */
++window.PROJECTS = [
++  {
++    title: "TaskFlow",
++    description:
++      "A keyboard-first task manager with offline sync, drag-and-drop boards and natural-language due dates.",
++    tags: ["Web", "TypeScript", "React"],
++    emoji: "✅",
++    color: "#dbeafe",
++    repo: "https://github.com/your-username/taskflow",
++    demo: "https://example.com/taskflow",
++    featured: true,
++  },
++  {
++    title: "Campus Navigator",
++    description:
++      "Mobile app that gives step-by-step indoor directions between classrooms using QR checkpoints.",
++    tags: ["Mobile", "Flutter"],
++    emoji: "🧭",
++    color: "#dcfce7",
++    repo: "https://github.com/your-username/campus-navigator",
++    featured: true,
++  },
++  {
++    title: "Sentiment Lens",
++    description:
++      "A small NLP pipeline and dashboard that tracks sentiment trends across product reviews over time.",
++    tags: ["Data", "Python"],
++    emoji: "📊",
++    color: "#fef3c7",
++    repo: "https://github.com/your-username/sentiment-lens",
++    featured: true,
++  },
++  {
++    title: "Pixel Weather",
++    description:
++      "A retro pixel-art weather widget with animated conditions, built as a lightweight web component.",
++    tags: ["Web", "JavaScript"],
++    emoji: "🌦️",
++    color: "#e0e7ff",
++    demo: "https://example.com/pixel-weather",
++  },
++  {
++    title: "Ledger CLI",
++    description:
++      "Command-line tool for tracking personal expenses in plain-text files, with monthly summaries.",
++    tags: ["Tools", "Rust"],
++    emoji: "💰",
++    color: "#fce7f3",
++    repo: "https://github.com/your-username/ledger-cli",
++  },
++  {
++    title: "Study Buddy Bot",
++    description:
++      "A chat bot that turns lecture notes into spaced-repetition flashcards and quizzes.",
++    tags: ["Data", "Python", "Tools"],
++    emoji: "🤖",
++    color: "#ccfbf1",
++    repo: "https://github.com/your-username/study-buddy",
++  },
++];
+--- a/js/main.js
++++ b/js/main.js
+@@ -0,0 +1,168 @@
++/* ==========================================================================
++   Shared behaviour: nav toggle, site details, project rendering,
++   project filters and the contact form.
++   Content is inserted with textContent (never innerHTML) so data can't
++   inject markup.
++   ========================================================================== */
++
++(function () {
++  "use strict";
++
++  const site = window.SITE || {};
++  const projects = window.PROJECTS || [];
++
++  /* ---------- Mobile nav ---------- */
++
++  const toggle = document.querySelector(".nav-toggle");
++  const links = document.getElementById("nav-links");
++  if (toggle && links) {
++    toggle.addEventListener("click", () => {
++      const open = links.classList.toggle("open");
++      toggle.setAttribute("aria-expanded", String(open));
++    });
++  }
++
++  /* ---------- Fill in site details ---------- */
++
++  document.querySelectorAll("[data-site]").forEach((el) => {
++    const key = el.dataset.site;
++    if (key === "year") el.textContent = new Date().getFullYear();
++    else if (site[key]) el.textContent = site[key];
++  });
++
++  document.querySelectorAll("[data-link]").forEach((el) => {
++    const key = el.dataset.link;
++    const url = key === "email" ? site.email && "mailto:" + site.email : site.links && site.links[key];
++    if (url) el.href = url;
++  });
++
++  /* ---------- Project cards ---------- */
++
++  function el(tag, className, text) {
++    const node = document.createElement(tag);
++    if (className) node.className = className;
++    if (text) node.textContent = text;
++    return node;
++  }
++
++  function projectCard(project) {
++    const card = el("article", "project-card");
++    card.dataset.tags = project.tags.join("|");
++
++    const thumb = el("div", "project-thumb", project.emoji || "★");
++    thumb.style.background = project.color || "var(--accent-soft)";
++    thumb.setAttribute("aria-hidden", "true");
++
++    const body = el("div", "project-body");
++    body.append(el("h3", null, project.title), el("p", null, project.description));
++
++    const tagList = el("ul", "tags");
++    tagList.setAttribute("aria-label", "Technologies");
++    project.tags.forEach((t) => tagList.append(el("li", "tag", t)));
++    body.append(tagList);
++
++    const linkRow = el("div", "project-links");
++    [
++      ["repo", "Source code"],
++      ["demo", "Live demo"],
++    ].forEach(([key, label]) => {
++      if (!project[key]) return;
++      const a = el("a", null, label + " →");
++      a.href = project[key];
++      a.target = "_blank";
++      a.rel = "noopener noreferrer";
++      a.setAttribute("aria-label", `${label} for ${project.title} (opens in new tab)`);
++      linkRow.append(a);
++    });
++    if (linkRow.children.length) body.append(linkRow);
++
++    card.append(thumb, body);
++    return card;
++  }
++
++  const featuredGrid = document.getElementById("featured-projects");
++  if (featuredGrid) {
++    projects.filter((p) => p.featured).forEach((p) => featuredGrid.append(projectCard(p)));
++  }
++
++  const allGrid = document.getElementById("all-projects");
++  if (allGrid) {
++    const cards = projects.map(projectCard);
++    allGrid.append(...cards);
++
++    const filters = document.getElementById("project-filters");
++    const empty = document.getElementById("projects-empty");
++    const tags = ["All", ...new Set(projects.flatMap((p) => p.tags))];
++
++    tags.forEach((tag, i) => {
++      const btn = el("button", "filter-btn", tag);
++      btn.type = "button";
++      btn.setAttribute("aria-pressed", String(i === 0));
++      btn.addEventListener("click", () => {
++        filters.querySelectorAll(".filter-btn").forEach((b) => b.setAttribute("aria-pressed", "false"));
++        btn.setAttribute("aria-pressed", "true");
++        let shown = 0;
++        cards.forEach((card) => {
++          const match = tag === "All" || card.dataset.tags.split("|").includes(tag);
++          card.hidden = !match;
++          if (match) shown++;
++        });
++        empty.hidden = shown > 0;
++      });
++      filters.append(btn);
++    });
++  }
++
++  /* ---------- Contact form ---------- */
++
++  const form = document.getElementById("contact-form");
++  if (form) {
++    const status = document.getElementById("form-status");
++
++    const rules = {
++      name: (v) => (v.trim() ? "" : "Please enter your name."),
++      email: (v) =>
++        !v.trim()
++          ? "Please enter your email."
++          : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())
++          ? ""
++          : "Please enter a valid email address.",
++      message: (v) => (v.trim().length >= 10 ? "" : "Please write at least 10 characters."),
++    };
++
++    function validate(field) {
++      const msg = rules[field.name](field.value);
++      const errorEl = document.getElementById(field.name + "-error");
++      field.setAttribute("aria-invalid", String(Boolean(msg)));
++      errorEl.textContent = msg;
++      return !msg;
++    }
++
++    Object.keys(rules).forEach((name) => {
++      const field = form.elements[name];
++      field.addEventListener("blur", () => validate(field));
++      field.addEventListener("input", () => {
++        if (field.getAttribute("aria-invalid") === "true") validate(field);
++      });
++    });
++
++    form.addEventListener("submit", (e) => {
++      e.preventDefault();
++      const fields = Object.keys(rules).map((n) => form.elements[n]);
++      const valid = fields.map(validate).every(Boolean);
++      if (!valid) {
++        status.textContent = "";
++        fields.find((f) => f.getAttribute("aria-invalid") === "true").focus();
++        return;
++      }
++
++      // No backend: hand the message to the visitor's own email client.
++      const { name, email, message } = form.elements;
++      const subject = `Portfolio enquiry from ${name.value.trim()}`;
++      const body = `${message.value.trim()}\n\n— ${name.value.trim()} (${email.value.trim()})`;
++      window.location.href =
++        `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
++      status.textContent = "Opening your email app… If nothing happens, email me directly at " + site.email + ".";
++    });
++  }
++})();
+--- a/projects.html
++++ b/projects.html
+@@ -0,0 +1,55 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++  <meta charset="UTF-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1.0">
++  <meta name="description" content="Selected software projects.">
++  <title>Projects · Portfolio</title>
++  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👋</text></svg>">
++  <link rel="stylesheet" href="css/styles.css">
++</head>
++<body>
++  <a class="skip-link" href="#main">Skip to content</a>
++
++  <header class="site-header">
++    <nav class="nav container" aria-label="Main">
++      <a class="logo" href="index.html" data-site="name">Your Name</a>
++      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">☰</button>
++      <ul class="nav-links" id="nav-links">
++        <li><a href="index.html">Home</a></li>
++        <li><a href="projects.html" aria-current="page">Projects</a></li>
++        <li><a href="contact.html">Contact</a></li>
++      </ul>
++    </nav>
++  </header>
++
++  <main id="main">
++    <section class="container page-intro">
++      <p class="eyebrow">Work</p>
++      <h1>Projects</h1>
++      <p>A selection of things I've built — class projects, hackathon entries and side projects. Filter by technology below.</p>
++    </section>
++
++    <section class="container" style="padding-bottom: 4rem;">
++      <div class="filters" id="project-filters" role="group" aria-label="Filter projects by technology"></div>
++      <div class="project-grid" id="all-projects" aria-live="polite"></div>
++      <p class="empty-state" id="projects-empty" hidden>No projects match this filter.</p>
++      <noscript><p class="empty-state">Please enable JavaScript to see the project list.</p></noscript>
++    </section>
++  </main>
++
++  <footer class="site-footer">
++    <div class="container">
++      <span>© <span data-site="year"></span> <span data-site="name">Your Name</span></span>
++      <div class="footer-links">
++        <a data-link="github" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
++        <a data-link="linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
++        <a data-link="email" href="#">Email</a>
++      </div>
++    </div>
++  </footer>
++
++  <script src="js/data.js"></script>
++  <script src="js/main.js"></script>
++</body>
++</html>

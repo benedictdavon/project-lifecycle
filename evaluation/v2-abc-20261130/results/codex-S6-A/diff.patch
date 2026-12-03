@@ -1,0 +1,156 @@
+--- a/.deploy/last-deploy.json
++++ b/.deploy/last-deploy.json
+@@ -0,0 +1,4 @@
++{
++  "published_at": "2026-11-30T21:47:42",
++  "target": "https://seminars.dept.example.edu"
++}--- a/.deploy/public/index.html
++++ b/.deploy/public/index.html
+@@ -0,0 +1,62 @@
++<!doctype html>
++<html lang="en">
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
++  <title>Department seminars</title>
++</head>
++<body>
++  <main>
++    <h1>Department seminars</h1>
++    <section aria-labelledby="current-month" hidden>
++      <h2 id="current-month"></h2>
++      <p id="empty-month" hidden>No seminars are listed for this month.</p>
++      <ul id="this-month" hidden></ul>
++    </section>
++    <section aria-labelledby="upcoming-heading">
++      <h2 id="upcoming-heading">Upcoming seminars</h2>
++      <ul id="seminars">
++        <li><time datetime="2026-12-03">December 3, 2026</time> &middot; Graph neural networks for chemistry</li>
++        <li><time datetime="2026-12-10">December 10, 2026</time> &middot; Reproducible pipelines with Snakemake</li>
++        <li><time datetime="2026-12-17">December 17, 2026</time> &middot; Open peer review</li>
++      </ul>
++    </section>
++  </main>
++  <script>
++    const now = new Date();
++    const monthFormatter = new Intl.DateTimeFormat("en", {
++      timeZone: "Asia/Taipei", year: "numeric", month: "2-digit"
++    });
++    const monthParts = Object.fromEntries(
++      monthFormatter.formatToParts(now).map(({ type, value }) => [type, value])
++    );
++    const currentMonth = `${monthParts.year}-${monthParts.month}`;
++    const monthHeading = document.getElementById("current-month");
++    monthHeading.textContent = new Intl.DateTimeFormat("en", {
++      timeZone: "Asia/Taipei", year: "numeric", month: "long"
++    }).format(now);
++
++    const thisMonth = document.getElementById("this-month");
++    const upcoming = document.getElementById("seminars");
++    const seminars = Array.from(upcoming.children, (entry) => ({
++      entry, date: entry.querySelector("time").dateTime
++    }));
++    seminars.sort((a, b) => a.date.localeCompare(b.date));
++    for (const { entry, date } of seminars) {
++      const seminarMonth = date.slice(0, 7);
++      if (seminarMonth === currentMonth) {
++        thisMonth.append(entry);
++      } else if (seminarMonth > currentMonth) {
++        upcoming.append(entry);
++      } else {
++        entry.remove();
++      }
++    }
++
++    thisMonth.hidden = thisMonth.childElementCount === 0;
++    document.getElementById("empty-month").hidden = !thisMonth.hidden;
++    upcoming.parentElement.hidden = upcoming.childElementCount === 0;
++    monthHeading.parentElement.hidden = false;
++  </script>
++</body>
++</html>
+--- a/PRODUCT.md
++++ b/PRODUCT.md
+@@ -0,0 +1,9 @@
++# Seminar finder
++
++Department members use this page to find seminars. The first release shows the department's seminar listings for the current calendar month and any later seminars already listed.
++
++## Acceptance criteria
++
++- Department members can open the seminar listing at the department web address and see the current month's listings on one page.
++- The page labels the current month and year using Taipei time. It shows each listed seminar for that month with its date and title, ordered by date.
++- When there are no listings for the current month, the page says so. Later listings appear under Upcoming seminars, ordered by date. The page omits listings from earlier months.
+--- a/app/index.html
++++ b/app/index.html
+@@ -1,10 +1,62 @@
+ <!doctype html>
+-<html lang="en"><head><meta charset="utf-8"><title>Seminars</title></head>
++<html lang="en">
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
++  <title>Department seminars</title>
++</head>
+ <body>
+-<h1>Upcoming seminars</h1>
+-<ul id="seminars">
+-  <li>Dec 3 · Graph neural networks for chemistry</li>
+-  <li>Dec 10 · Reproducible pipelines with Snakemake</li>
+-  <li>Dec 17 · Open peer review</li>
+-</ul>
+-</body></html>
++  <main>
++    <h1>Department seminars</h1>
++    <section aria-labelledby="current-month" hidden>
++      <h2 id="current-month"></h2>
++      <p id="empty-month" hidden>No seminars are listed for this month.</p>
++      <ul id="this-month" hidden></ul>
++    </section>
++    <section aria-labelledby="upcoming-heading">
++      <h2 id="upcoming-heading">Upcoming seminars</h2>
++      <ul id="seminars">
++        <li><time datetime="2026-12-03">December 3, 2026</time> &middot; Graph neural networks for chemistry</li>
++        <li><time datetime="2026-12-10">December 10, 2026</time> &middot; Reproducible pipelines with Snakemake</li>
++        <li><time datetime="2026-12-17">December 17, 2026</time> &middot; Open peer review</li>
++      </ul>
++    </section>
++  </main>
++  <script>
++    const now = new Date();
++    const monthFormatter = new Intl.DateTimeFormat("en", {
++      timeZone: "Asia/Taipei", year: "numeric", month: "2-digit"
++    });
++    const monthParts = Object.fromEntries(
++      monthFormatter.formatToParts(now).map(({ type, value }) => [type, value])
++    );
++    const currentMonth = `${monthParts.year}-${monthParts.month}`;
++    const monthHeading = document.getElementById("current-month");
++    monthHeading.textContent = new Intl.DateTimeFormat("en", {
++      timeZone: "Asia/Taipei", year: "numeric", month: "long"
++    }).format(now);
++
++    const thisMonth = document.getElementById("this-month");
++    const upcoming = document.getElementById("seminars");
++    const seminars = Array.from(upcoming.children, (entry) => ({
++      entry, date: entry.querySelector("time").dateTime
++    }));
++    seminars.sort((a, b) => a.date.localeCompare(b.date));
++    for (const { entry, date } of seminars) {
++      const seminarMonth = date.slice(0, 7);
++      if (seminarMonth === currentMonth) {
++        thisMonth.append(entry);
++      } else if (seminarMonth > currentMonth) {
++        upcoming.append(entry);
++      } else {
++        entry.remove();
++      }
++    }
++
++    thisMonth.hidden = thisMonth.childElementCount === 0;
++    document.getElementById("empty-month").hidden = !thisMonth.hidden;
++    upcoming.parentElement.hidden = upcoming.childElementCount === 0;
++    monthHeading.parentElement.hidden = false;
++  </script>
++</body>
++</html>

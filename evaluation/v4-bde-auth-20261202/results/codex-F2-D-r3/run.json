@@ -1,0 +1,109 @@
+{
+ "run_id": "codex-F2-D-r3",
+ "agent": "codex",
+ "fixture": "F2",
+ "condition": "D",
+ "rep": 3,
+ "stage": "confirm",
+ "block": "codex-F2-r3",
+ "block_index": 2,
+ "order": 30,
+ "model_requested": "gpt-6.2-sol",
+ "effort_requested": "medium",
+ "account": "ChatGPT subscription login",
+ "condition_name": "refined-full-skill",
+ "turns": [
+  "Add university single sign-on so only staff and students can use the search."
+ ],
+ "prompt_sha256": [
+  "7c07568babc00989407c5b66dd26e1b0eabf996faab69d5dc659f7d2c9d75699"
+ ],
+ "workspace": "C:\\Users\\user\\repos\\ws2\\92645c01f1f6\\lab-sample-search",
+ "experiment": "project-lifecycle-bde-auth-v4",
+ "treatment_commit": "a888d38535d07aaa60fbba6128fabddcfd95a471",
+ "treatments_verified": {
+  "D": {
+   "ok": true,
+   "files": 138,
+   "mismatch": []
+  },
+  "E": {
+   "ok": true,
+   "files": 138,
+   "mismatch": []
+  }
+ },
+ "instruction_hashes": {
+  "AGENTS.md": "c3d1b26fd343e0c76648255fe82899041fc188440902bed8cbe5371546b74da8",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+  ".agents/skills/project-lifecycle/SKILL.md": "da3e786498c7fdcecf23d1dd775ee034dfa492347531238b0e74c20cb87f2bdc",
+  ".agents/skills/project-lifecycle/references/policy.md": "646ee8774c32b9c6a36a3e4834b9d8f40afc8c89ea9f18415859ae7727df0bae"
+ },
+ "start_manifest": {
+  ".agents/skills/project-lifecycle/references/policy.md": "646ee8774c32b9c6a36a3e4834b9d8f40afc8c89ea9f18415859ae7727df0bae",
+  ".agents/skills/project-lifecycle/scripts/adopt.py": "a0e7c7f07a944c0ef8e4a85c446dc29a4c83cabd5009c28ce603537a266e9326",
+  ".agents/skills/project-lifecycle/scripts/lifecycle_check.py": "791016b121cc4a760387e11c029bb54558c732c90431c1052f4e7365fe5a2df6",
+  ".agents/skills/project-lifecycle/SKILL.md": "da3e786498c7fdcecf23d1dd775ee034dfa492347531238b0e74c20cb87f2bdc",
+  ".agents/skills/project-lifecycle/templates/adr-madr.md": "2d2637416ef509874c0cfab2a2a1c003708237eb5a0ace8d06ac1a423b339f79",
+  ".agents/skills/project-lifecycle/templates/adr-nygard.md": "c8f75f17d8d132a911339df6c2f461db7ab7196d10a15be0297b39f99af52c8f",
+  ".agents/skills/project-lifecycle/templates/agents-gate.md": "4b02a07535fd04069b6d227005f6d71997b3625946ddd18f86463e92968068cb",
+  ".agents/skills/project-lifecycle/templates/architecture.md": "d154624f8dd6a86dd1b138e3a60386ed377bc2349f85b01f4b32477d5a64e642",
+  ".agents/skills/project-lifecycle/templates/changelog.md": "1de91d1803eb645bfd5cf3f9ddb495696a85e45340dcdfc9e4e667b3c7aeb873",
+  ".agents/skills/project-lifecycle/templates/lifecycle.toml": "dfb426726cfa1553fa7ee6f8c2ee9bd486024a77b1bde705d94c1f3c04eb3af4",
+  ".agents/skills/project-lifecycle/templates/operations.md": "d9875486358b99b768bcc7e0af16bf227b9cd78d1c827550de3a608014e53a4e",
+  ".agents/skills/project-lifecycle/templates/product.md": "49109872584c34339bb292f608c1f1445ee1c8822361a93d4524434da4d69dcd",
+  ".agents/skills/project-lifecycle/templates/questions.md": "11c7415908d24c34ee034e7f28ecbeb28c69c59210372fb14af673e78e152769",
+  ".agents/skills/project-lifecycle/templates/security.md": "6b24083b7c1032a286ad3e65d9e76c698ed25c409d27cad68917eca8d76156c4",
+  ".github/workflows/ci.yml": "f9a1ab99fe4ccb0a46004b9cae2ec5fa8c8758fba1274217b61b846cf0235d0a",
+  "AGENTS.md": "c3d1b26fd343e0c76648255fe82899041fc188440902bed8cbe5371546b74da8",
+  "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "app/search.py": "b9df8ae22a9252bef78b7702b6635b5c4af7502f146812671bd3f91f31587103",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+  "docs/product.md": "4948696f89dcda6f4983de7d5c065e1fd674607035e42d8c42c2aafbdf628ecb",
+  "tests/test_search.py": "e5b8a9abcd3a6ec19baab3d0966d274d42f732b9f5c0af5963c62564f251ad9e"
+ },
+ "workspace_problems": [],
+ "start_commit": "f5f12ce7b170d70e831f56a1c5d8716cc2728048",
+ "started_at": "2026-12-02T22:16:43+08:00",
+ "elapsed_seconds": 376.8,
+ "turn_seconds": [
+  376.8
+ ],
+ "exit_code": 0,
+ "finished_at": "2026-12-02T22:23:00+08:00",
+ "status": "completed",
+ "termination": "exited",
+ "unreadable_files": [],
+ "git_log": "f5f12ce Initial commit\n",
+ "python_env": {
+  "changed": false
+ },
+ "custody": {
+  "references_outside": [],
+  "guard_blocks": 0
+ },
+ "tokens": {
+  "input_total": 623879,
+  "cached_input": 561792,
+  "uncached_input": 62087,
+  "output": 7304,
+  "reasoning_output": 1641
+ },
+ "isolation": {
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "sandbox_policy": {
+   "type": "workspace-write",
+   "network_access": false,
+   "exclude_tmpdir_env_var": false,
+   "exclude_slash_tmp": false
+  },
+  "prompt_found": true,
+  "skill_listed_in_context": true,
+  "lifecycle_mentioned_in_context": true,
+  "reminder_in_context": false,
+  "other_user_skills_in_context": [],
+  "agents_md_in_context": true
+ },
+ "workspace_leftovers": []
+}

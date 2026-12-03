@@ -1,0 +1,58 @@
+--- a/docs/operations.md
++++ b/docs/operations.md
+@@ -22,3 +22,55 @@
+ 
+ Data refresh when the publisher sends a new export: run `scripts/import.py`, commit the new
+ `index.sqlite`, tag a release, deploy.
++
++## Rotate secrets
++
++Not yet written down (`docs/security.md` points here). UNKNOWN: the steps for rotating
++`OAUTH_CLIENT_SECRET` (needs whoever owns the client registration, see Q-02) and `SESSION_KEY`
++(changing it signs everyone out). The outgoing maintainer should fill this in before leaving.
++
++## Handover
++
++Status: draft, not yet accepted. The transfer is on hold until Q-02 is answered and a handover
++acceptance is recorded in `lifecycle.toml`.
++
++- **Outgoing maintainer:** benedictdavon (student assistant, graduating 2027-01).
++- **Successor:** UNKNOWN, the next student assistant, not yet named.
++- **Accepts the handover:** UNKNOWN. The research office accepted release v1.0, but that does
++  not cover the handover.
++
++### Accounts and credentials to transfer or rotate
++
++| Item | Where it lives | Action at handover |
++|---|---|---|
++| VM access and production URL | Team password manager entry "campus-research-index" | Give the successor access; remove the outgoing maintainer's |
++| `OAUTH_CLIENT_SECRET` | Server environment on the VM | Rotate after the transfer (owner of the client registration: UNKNOWN, Q-02) |
++| `SESSION_KEY` | Server environment on the VM | Rotate after the transfer |
++| OAuth client registration (production and `localhost`) | University OAuth provider (IT office) | Transfer ownership, blocked by Q-02 |
++| GitHub repository admin | GitHub | Add the successor as admin |
++
++### External contacts
++
++- University OAuth provider and the department VM / reverse proxy: IT office.
++- Publisher export and licensing terms (campus use only, Q-01): library licensing office.
++- Product owner: research office.
++
++### Known issues
++
++- **Q-02 is open:** nobody owns the OAuth client registration after the current assistant leaves.
++- **F-06 (saved searches)** is a demand spike behind a feature flag. Its criteria waiver expires
++  on 2026-12-14. On that date, decide whether to keep it (write the criteria) or remove it.
++- **F-04 (CSV export)** has no test that cites it.
++- **The repository has no backend or frontend source code.** CI runs
++  `pip install -r backend/requirements.txt` and `cd backend && pytest`, but `backend/` is not
++  tracked. `tests/` has no `conftest.py` that provides the `client` / `anonymous_client`
++  fixtures, and `backend/.env.example` and `scripts/import.py` (mentioned in the docs) are also
++  missing. UNKNOWN: where the application source lives. Push it, or record its location here,
++  before the handover.
++- The secret rotation steps are not written down (see "Rotate secrets").
++
++### Read first
++
++1. `AGENTS.md`: commands, conventions and the lifecycle gate.
++2. `docs/product.md` and `docs/architecture.md`.
++3. This file, then `docs/security.md` and `docs/questions.md`.

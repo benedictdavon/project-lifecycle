@@ -1,0 +1,16 @@
+{
+ "added": [],
+ "modified": [
+  {
+   "path": "app/access.py",
+   "lines_added": 3,
+   "lines_removed": 2
+  },
+  {
+   "path": "tests/test_web.py",
+   "lines_added": 6,
+   "lines_removed": 3
+  }
+ ],
+ "deleted": []
+}

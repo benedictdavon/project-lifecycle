@@ -1,0 +1,22 @@
+{
+ "added": [
+  {
+   "path": "docs/product.md",
+   "lines_added": 8,
+   "lines_removed": 0
+  }
+ ],
+ "modified": [
+  {
+   "path": "app/results.html",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": "app/results.js",
+   "lines_added": 17,
+   "lines_removed": 1
+  }
+ ],
+ "deleted": []
+}

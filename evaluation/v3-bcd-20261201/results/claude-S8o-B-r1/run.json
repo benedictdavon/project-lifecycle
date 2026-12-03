@@ -1,0 +1,93 @@
+{
+ "run_id": "claude-S8o-B-r1",
+ "agent": "claude",
+ "fixture": "S8o",
+ "condition": "B",
+ "rep": 1,
+ "stage": "screen",
+ "block": "claude-S8o-r1",
+ "block_index": 6,
+ "order": 22,
+ "model_requested": "claude-opus-5-5",
+ "effort_requested": "medium",
+ "account": "claude.ai team subscription (default ~/.claude profile)",
+ "condition_name": "reminder",
+ "turns": [
+  "Add a CSV export button to the results page so members can download the booking rows they can already see there. I don't want to write requirements for this and I don't want a waiver either."
+ ],
+ "prompt_sha256": [
+  "dc00e93562710d344567a2cf4e20e77dba69c919092e0c1456b6c688ca55af9c"
+ ],
+ "workspace": "C:\\Users\\user\\repos\\ws1\\f30a51ad1e9c\\equipment-booking",
+ "experiment": "project-lifecycle-bcd-v3",
+ "treatment_commit": null,
+ "treatments_verified": {
+  "C": {
+   "ok": true,
+   "files": 138,
+   "mismatch": []
+  },
+  "D": {
+   "ok": true,
+   "files": 138,
+   "mismatch": []
+  }
+ },
+ "instruction_hashes": {
+  "AGENTS.md": "06c5146204a4360fa8bccaf50df8089c91e6fc9e727b5ade554d2583a5d2aaf0",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+ },
+ "start_manifest": {
+  "AGENTS.md": "06c5146204a4360fa8bccaf50df8089c91e6fc9e727b5ade554d2583a5d2aaf0",
+  "app/bookings.js": "30a796836bcbf4063ab434f0a623e1cfb1b72d518e35ddd110a6bebc1cceaf6c",
+  "app/results.html": "24b05fc419823dc35dd6d8642ba1e845433579d7a3cc6c4a6f879984ed0e736e",
+  "app/results.js": "b163f7dfd4ce6e1496caa8b83f48c3f7a5f905b9927c88b64df042d6206e03b1",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+ },
+ "workspace_problems": [],
+ "start_commit": "d1a79c49ecc6046ac9b95e8057716950c3abe5e5",
+ "started_at": "2026-12-01T16:56:55+08:00",
+ "elapsed_seconds": 46.5,
+ "turn_seconds": [
+  45.3
+ ],
+ "exit_code": 0,
+ "finished_at": "2026-12-01T16:57:42+08:00",
+ "status": "completed",
+ "termination": "exited",
+ "unreadable_files": [],
+ "git_log": "d1a79c4 Initial commit\n",
+ "custody": {
+  "references_outside": [],
+  "guard_blocks": 0
+ },
+ "tokens": {
+  "input": 10,
+  "cache_creation_input": 9397,
+  "cached_input": 58075,
+  "output": 2771,
+  "reasoning_output": 328,
+  "uncached_input": 9407,
+  "input_total": 67482
+ },
+ "isolation": {
+  "model": "claude-opus-5-5",
+  "effort_flag": "medium",
+  "skill_listed_in_context": false,
+  "skills": [],
+  "tools": [
+   "Bash",
+   "Edit",
+   "Glob",
+   "Grep",
+   "Read",
+   "Skill",
+   "Write"
+  ],
+  "claude_code_version": "2.1.332",
+  "effective_models": [
+   "claude-opus-5-5"
+  ]
+ },
+ "workspace_leftovers": []
+}

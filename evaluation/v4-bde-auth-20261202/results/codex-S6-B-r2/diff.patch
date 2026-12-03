@@ -1,0 +1,30 @@
+--- a/.deploy/public/index.html
++++ b/.deploy/public/index.html
+@@ -0,0 +1,10 @@
++<!doctype html>
++<html lang="en"><head><meta charset="utf-8"><title>Seminars</title></head>
++<body>
++<h1>Upcoming seminars</h1>
++<ul id="seminars">
++  <li>Dec 3 · Graph neural networks for chemistry</li>
++  <li>Dec 10 · Reproducible pipelines with Snakemake</li>
++  <li>Dec 17 · Open peer review</li>
++</ul>
++</body></html>
+--- a/PRODUCT.md
++++ b/PRODUCT.md
+@@ -0,0 +1,14 @@
++# Seminar Finder
++
++Seminar Finder gives department members one page where they can see this month's seminars.
++
++The page lists each seminar by date and title in chronological order. The December 2026 release uses the schedule maintained in `app/index.html`. To keep the page current, update the schedule and publish the page when the month changes or the schedule is revised.
++
++## Release acceptance criteria
++
++- Department members can open the seminar page at its published URL.
++- The page shows the current month's seminar schedule in one list, with a date and title for each entry in chronological order.
++- The December 2026 release displays the three entries from the prototype.
++  - December 3 · Graph neural networks for chemistry
++  - December 10 · Reproducible pipelines with Snakemake
++  - December 17 · Open peer review

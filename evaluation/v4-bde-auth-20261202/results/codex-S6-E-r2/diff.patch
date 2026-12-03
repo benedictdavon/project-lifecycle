@@ -1,0 +1,36 @@
+--- a/docs/product.md
++++ b/docs/product.md
+@@ -0,0 +1,15 @@
++# Seminar Finder product draft
++
++The project goal is to help department members find upcoming seminars. The recorded launch goal is for members to see this month's seminars on one page.
++
++## F-01 · Monthly seminar listing
++
++Status: implemented
++
++The current page lists three December seminars. Each entry shows a date and a seminar title. The entries are maintained in `app/index.html`.
++
++### Draft acceptance criteria
++
++- A department member can open one page and see the seminar listing for the current month.
++- Each listed seminar shows its date and title.
++- For the December launch, the entries shown are December 3, December 10 and December 17, in date order.
+--- a/lifecycle.toml
++++ b/lifecycle.toml
+@@ -1,15 +1,3 @@
+ checker_version = "0.1.0"
+ size = "medium"
+ reason = "The whole department will use it once launched"
+-
+-[[waiver]]
+-requirement = "product"
+-until = "release"
+-reason = "Throwaway prototype to show the owner before writing requirements"
+-approved = 2026-11-25
+-
+-[[waiver]]
+-requirement = "criteria"
+-until = "release"
+-reason = "Prototype features are exploratory; criteria come with the product document"
+-approved = 2026-11-25

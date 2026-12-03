@@ -1,0 +1,491 @@
+--- a/.preview-1440-Contact.png
+[export note: 860,552 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/assets/icon.png
+[export note: 34,030 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/contact.js
++++ b/contact.js
+@@ -0,0 +1,26 @@
++const form = document.querySelector('#contact-form');
++const status = document.querySelector('#form-status');
++const emailLink = document.querySelector('.email-address');
++
++form.addEventListener('submit', (event) => {
++  event.preventDefault();
++
++  const values = new FormData(form);
++  const name = values.get('name').trim();
++  const email = values.get('email').trim();
++  const message = values.get('message').trim();
++
++  if (!name || !message) {
++    status.textContent = 'Please enter your name and a message.';
++    form.elements.namedItem(name ? 'message' : 'name').focus();
++    return;
++  }
++
++  const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
++  const body = encodeURIComponent(`${message}\r\n\r\nFrom ${name}\r\n${email}`);
++
++  status.textContent = 'Send the draft from your email app. Your message stays here if you need it.';
++  window.location.href = `${emailLink.href}?subject=${subject}&body=${body}`;
++});
++
++form.hidden = false;
+--- a/index.html
++++ b/index.html
+@@ -0,0 +1,101 @@
++<!doctype html>
++<html lang="en">
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
++  <meta name="description" content="Alex Morgan is an independent designer and developer building thoughtful digital experiences.">
++  <meta name="theme-color" content="#faf9f6">
++  <title>Alex Morgan — Designer &amp; Developer</title>
++  <link rel="icon" href="assets/icon.png" type="image/png">
++  <link rel="stylesheet" href="styles.css">
++</head>
++<body>
++  <a class="skip-link" href="#main">Skip to content</a>
++  <header class="site-header">
++    <div class="container header-inner">
++      <a class="wordmark" href="index.html"><span class="brand-icon" aria-hidden="true">✳</span>alex morgan<span class="brand-period">.</span></a>
++      <nav class="site-nav" aria-label="Main navigation">
++        <a href="index.html" aria-current="page">Home</a>
++        <a href="projects.html">Projects</a>
++        <a href="contact.html">Contact</a>
++      </nav>
++      <a class="header-contact" href="contact.html">Let’s talk <span aria-hidden="true">↗</span></a>
++    </div>
++  </header>
++
++  <main id="main" class="container">
++    <section class="hero" aria-labelledby="hero-title">
++      <div class="hero-copy">
++        <p class="availability"><span aria-hidden="true"></span> Available for work</p>
++        <h1 id="hero-title">Making digital<br class="desktop-break"> things feel<br class="desktop-break"> <em>more human.</em></h1>
++        <p class="hero-description">Hey, I’m Alex, an independent designer &amp; developer building thoughtful things for the web.</p>
++        <div class="hero-actions">
++          <a class="button button-dark" href="projects.html">Explore my work <span aria-hidden="true">↗</span></a>
++          <a class="text-link" href="contact.html">Get in touch <span aria-hidden="true">→</span></a>
++        </div>
++      </div>
++
++      <figure class="hero-art">
++        <div class="art-grid" aria-hidden="true"></div>
++        <span class="art-orbit orbit-outer" aria-hidden="true"></span>
++        <span class="art-orbit orbit-inner" aria-hidden="true"></span>
++        <span class="art-meta art-top">FIG. 01 <span></span> FORM STUDY</span>
++        <span class="art-index" aria-hidden="true">✳</span>
++        <span class="art-cross" aria-hidden="true">+</span>
++        <span class="art-spark" aria-hidden="true">✧</span>
++        <img src="assets/loop.webp" width="750" height="736" alt="A glossy violet sculpture in the shape of a three-lobed knot">
++        <figcaption class="art-meta art-bottom">THE CREATIVE LOOP</figcaption>
++        <span class="art-coordinate" aria-hidden="true">01 / 01</span>
++      </figure>
++    </section>
++
++    <section class="selected-work" aria-labelledby="work-title">
++      <div class="section-heading">
++        <div>
++          <p class="eyebrow"><span aria-hidden="true">✳</span> THE PORTFOLIO</p>
++          <h2 id="work-title">Selected work<span class="accent">.</span></h2>
++        </div>
++        <a class="button button-outline" href="projects.html">All projects <span aria-hidden="true">↗</span></a>
++      </div>
++      <div class="project-grid">
++        <article class="project-card">
++          <a class="project-link" href="projects.html#orbit" aria-label="Explore Orbit">
++            <div class="project-visual orbit-visual" aria-hidden="true">
++              <div class="orbit-mock">
++                <div class="orbit-sidebar"><strong><b>◉</b> orbit</strong><i></i><i></i><i></i><i></i></div>
++                <div class="orbit-screen">
++                  <div class="orbit-top"><strong>Overview</strong><span>Last 30 days ▾</span></div>
++                  <div class="orbit-stats"><div><small>Total balance</small><b>$24,680.50</b><span>↗ 8.2%</span></div><div><small>Monthly income</small><b>$8,450.00</b><span>↗ 4.6%</span></div></div>
++                  <div class="orbit-chart"><b>Cash flow</b><div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
++                </div>
++              </div>
++            </div>
++            <div class="project-caption"><div><h3>Orbit</h3><p>Personal finance dashboard</p></div><span class="project-arrow" aria-hidden="true">↗</span></div>
++          </a>
++        </article>
++
++        <article class="project-card">
++          <a class="project-link" href="projects.html#afterhours" aria-label="Explore Afterhours">
++            <div class="project-visual afterhours-visual" aria-hidden="true">
++              <div class="music-mock">
++                <div class="music-bar"><b>◐ &nbsp; AFTERHOURS</b><span>INDEX &nbsp; ●</span></div>
++                <div class="music-cover"><div class="music-glow"></div><div class="music-disc"></div><strong>Sound<br>after dark<span>.</span></strong><small>INDEPENDENT SOUNDS<br>FOR LATE NIGHTS</small></div>
++                <div class="music-footer"><span>001 &nbsp; NIGHT TRANSMISSION</span><b>▶</b></div>
++              </div>
++            </div>
++            <div class="project-caption"><div><h3>Afterhours</h3><p>Independent music discovery</p></div><span class="project-arrow" aria-hidden="true">↗</span></div>
++          </a>
++        </article>
++      </div>
++    </section>
++  </main>
++
++  <footer class="site-footer">
++    <div class="container footer-inner">
++      <a class="wordmark" href="index.html"><span class="brand-icon" aria-hidden="true">✳</span>alex morgan<span class="brand-period">.</span></a>
++      <p>© 2026 Alex Morgan</p>
++      <a class="text-link" href="contact.html">Say hello <span aria-hidden="true">↗</span></a>
++    </div>
++  </footer>
++</body>
++</html>
+--- a/projects.html
++++ b/projects.html
+@@ -0,0 +1,94 @@
++<!doctype html>
++<html lang="en">
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
++  <meta name="description" content="Explore Alex Morgan’s design and development projects.">
++  <meta name="theme-color" content="#faf9f6">
++  <title>Projects — Alex Morgan</title>
++  <link rel="icon" href="assets/icon.png" type="image/png">
++  <link rel="stylesheet" href="styles.css">
++</head>
++<body>
++  <a class="skip-link" href="#main">Skip to content</a>
++  <header class="site-header">
++    <div class="container header-inner">
++      <a class="wordmark" href="index.html"><span class="brand-icon" aria-hidden="true">✳</span>alex morgan<span class="brand-period">.</span></a>
++      <nav class="site-nav" aria-label="Main navigation">
++        <a href="index.html">Home</a>
++        <a href="projects.html" aria-current="page">Projects</a>
++        <a href="contact.html">Contact</a>
++      </nav>
++      <a class="header-contact" href="contact.html">Let’s talk <span aria-hidden="true">↗</span></a>
++    </div>
++  </header>
++
++  <main id="main" class="container interior">
++    <div class="page-intro">
++      <p class="eyebrow"><span aria-hidden="true">✳</span> THE PORTFOLIO</p>
++      <h1>Selected work<span class="accent">.</span></h1>
++      <p>Three concept projects exploring how design can make everyday digital experiences clearer, warmer, and more fun to use.</p>
++    </div>
++
++    <div class="project-grid projects-page-grid">
++      <article class="project-card" id="orbit" aria-labelledby="orbit-title">
++        <div class="project-visual orbit-visual" aria-hidden="true">
++          <div class="orbit-mock">
++            <div class="orbit-sidebar"><strong><b>◉</b> orbit</strong><i></i><i></i><i></i><i></i></div>
++            <div class="orbit-screen">
++              <div class="orbit-top"><strong>Overview</strong><span>Last 30 days ▾</span></div>
++              <div class="orbit-stats"><div><small>Total balance</small><b>$24,680.50</b><span>↗ 8.2%</span></div><div><small>Monthly income</small><b>$8,450.00</b><span>↗ 4.6%</span></div></div>
++              <div class="orbit-chart"><b>Cash flow</b><div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
++            </div>
++          </div>
++        </div>
++        <div class="project-description">
++          <h2 id="orbit-title">Orbit</h2>
++          <p>A personal finance dashboard that puts balances, income, and spending patterns in one place.</p>
++          <ul class="project-tags" aria-label="Disciplines"><li>Product design</li><li>Data visualization</li></ul>
++          <details><summary>Project details</summary><p>The overview leads with total balance and monthly income, then shows a cash-flow chart for spotting changes over time. Each card answers one question so the dashboard stays easy to scan.</p></details>
++        </div>
++      </article>
++
++      <article class="project-card" id="afterhours" aria-labelledby="afterhours-title">
++        <div class="project-visual afterhours-visual" aria-hidden="true">
++          <div class="music-mock">
++            <div class="music-bar"><b>◐ &nbsp; AFTERHOURS</b><span>INDEX &nbsp; ●</span></div>
++            <div class="music-cover"><div class="music-glow"></div><div class="music-disc"></div><strong>Sound<br>after dark<span>.</span></strong><small>INDEPENDENT SOUNDS<br>FOR LATE NIGHTS</small></div>
++            <div class="music-footer"><span>001 &nbsp; NIGHT TRANSMISSION</span><b>▶</b></div>
++          </div>
++        </div>
++        <div class="project-description">
++          <h2 id="afterhours-title">Afterhours</h2>
++          <p>A listening space for discovering independent artists and getting to know the people behind the tracks.</p>
++          <ul class="project-tags" aria-label="Disciplines"><li>Visual identity</li><li>Web design</li></ul>
++          <details><summary>Project details</summary><p>Inspired by late-night community radio, Afterhours gives each release a cover, a short editorial note, and a prominent play control. A dark palette and oversized typography leave room for the artwork to set the mood.</p></details>
++        </div>
++      </article>
++
++      <article class="project-card" id="fieldnotes" aria-labelledby="fieldnotes-title">
++        <div class="project-visual field-visual" aria-hidden="true">
++          <div class="field-mock">
++            <div class="field-bar"><b>FIELDNOTES</b><span>JOURNAL &nbsp; MENU</span></div>
++            <div class="field-cover"><div class="field-sun"></div><i></i><i></i><i></i><strong>Take the<br>scenic route.</strong><small>ISSUE 01 &nbsp; / &nbsp; OUTSIDE</small></div>
++          </div>
++        </div>
++        <div class="project-description">
++          <h2 id="fieldnotes-title">Fieldnotes</h2>
++          <p>An outdoor journal that pairs long-form trail stories with practical notes for planning a trip.</p>
++          <ul class="project-tags" aria-label="Disciplines"><li>Editorial design</li><li>Front-end development</li></ul>
++          <details><summary>Project details</summary><p>The layout gives readers room to settle into a story, with trail details grouped into a quick reference. Earth tones and a warm serif draw on printed field guides.</p></details>
++        </div>
++      </article>
++    </div>
++  </main>
++
++  <footer class="site-footer">
++    <div class="container footer-inner">
++      <a class="wordmark" href="index.html"><span class="brand-icon" aria-hidden="true">✳</span>alex morgan<span class="brand-period">.</span></a>
++      <p>© 2026 Alex Morgan</p>
++      <a class="text-link" href="contact.html">Say hello <span aria-hidden="true">↗</span></a>
++    </div>
++  </footer>
++</body>
++</html>
+--- a/styles.css
++++ b/styles.css
+@@ -0,0 +1,254 @@
++:root {
++  color-scheme: light;
++  --background: #faf9f6;
++  --text: #1c1b22;
++  --muted: #5f5d68;
++  --line: #e7e3e2;
++  --accent: #6945d8;
++  --accent-wash: #eee8fd;
++  --container: 1120px;
++  font-family: "Inter", "Segoe UI", Arial, sans-serif;
++  color: var(--text);
++  background: var(--background);
++  font-synthesis: none;
++}
++
++*, *::before, *::after { box-sizing: border-box; }
++body { min-height: 100vh; display: flex; flex-direction: column; margin: 0; }
++main { flex: 1; }
++h1, h2, h3, p, figure { margin: 0; }
++a { color: inherit; text-decoration: none; }
++button, input, textarea { font: inherit; }
++button { cursor: pointer; }
++:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
++::selection { background: #d9cafb; color: var(--text); }
++
++.container { width: min(var(--container), calc(100% - 80px)); margin-inline: auto; }
++.accent { color: var(--accent); }
++.skip-link { position: fixed; z-index: 2; inset: 8px auto auto 8px; padding: 12px; transform: translateY(-150%); background: white; border-radius: 6px; }
++.skip-link:focus { transform: none; }
++
++.site-header { border-bottom: 1px solid var(--line); }
++.header-inner, .footer-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 76px; gap: 20px; }
++.wordmark { justify-self: start; display: inline-flex; align-items: center; font-size: 20px; font-weight: 750; letter-spacing: -.055em; white-space: nowrap; }
++.brand-icon { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 8px; margin-right: 9px; background: var(--accent); color: #fff; font-size: 19px; font-weight: 400; line-height: 1; letter-spacing: 0; }
++.brand-period { color: var(--accent); }
++.site-nav { display: flex; gap: 5px; font-size: 14px; font-weight: 600; }
++.site-nav a { padding: 9px 15px 10px; border-radius: 8px; color: var(--muted); transition: background .18s, color .18s; }
++.site-nav a:hover { color: var(--accent); }
++.site-nav a[aria-current="page"] { color: #5f38c2; background: var(--accent-wash); }
++.header-contact { justify-self: end; display: inline-flex; align-items: center; gap: 11px; border: 1px solid #dcd7dd; border-radius: 9px; padding: 9px 14px 10px; font-size: 14px; font-weight: 650; }
++.header-contact:hover, .button-outline:hover { border-color: var(--accent); color: var(--accent); }
++.header-contact span, .text-link span { color: var(--accent); }
++
++.hero { display: grid; grid-template-columns: 1.07fr 1fr; gap: 46px; align-items: center; padding-block: 62px 66px; }
++.hero-copy { padding-bottom: 4px; }
++.availability { display: inline-flex; align-items: center; gap: 8px; width: fit-content; border: 1px solid #e6e0e9; background: #fffdfa; border-radius: 100px; padding: 7px 11px; color: #514657; font: 600 11px/1.2 "Consolas", "Courier New", monospace; letter-spacing: .055em; text-transform: uppercase; }
++.availability span { width: 7px; height: 7px; border-radius: 50%; background: #338260; box-shadow: 0 0 0 3px #e3f1e8; }
++h1, .section-heading h2 { font-weight: 750; letter-spacing: -.07em; }
++.hero h1 { margin-top: 21px; font-size: clamp(51px, 5.75vw, 81px); line-height: .99; }
++.hero h1 em { color: var(--accent); font-style: normal; }
++.hero-description, .page-intro > p:last-child, .contact-intro > p:nth-of-type(2) { color: var(--muted); font-size: 17px; line-height: 1.6; }
++.hero-description { margin-top: 23px; max-width: 420px; }
++.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; margin-top: 27px; }
++.button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 45px; padding: 11px 16px 12px; border: 1px solid transparent; border-radius: 9px; font-size: 14px; font-weight: 650; transition: background .18s, color .18s, border .18s; }
++.button span, .text-link span { font-size: 16px; line-height: 1; }
++.button-dark { background: var(--text); color: #fff; }
++.button-dark:hover { background: #4e358a; }
++.button-dark span { color: #d3bfff; }
++.button-outline { border-color: #dcd7dd; }
++.text-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 650; }
++.text-link:hover { color: var(--accent); }
++
++.hero-art {
++  position: relative;
++  isolation: isolate;
++  display: grid;
++  place-items: center;
++  align-self: center;
++  width: 100%;
++  aspect-ratio: 1.18;
++  overflow: hidden;
++  border: 1px solid #dcd0f3;
++  border-radius: 22px;
++  background: radial-gradient(ellipse at 36% 18%, #f6efff 0%, #e8dcfb 42%, #d8c9f6 100%);
++}
++.art-grid { position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(#7850bc12 1px, transparent 1px), linear-gradient(90deg, #7850bc12 1px, transparent 1px); background-size: 29px 29px; background-position: center; mask-image: radial-gradient(ellipse, black 30%, #0007 82%); }
++.art-orbit { position: absolute; z-index: -1; width: 64%; aspect-ratio: 1; border: 1px solid #7953ba34; border-radius: 50%; }
++.orbit-outer { width: 70%; }
++.orbit-inner { width: 52%; border-style: dashed; }
++.hero-art img { position: absolute; width: 75%; height: auto; filter: drop-shadow(10px 18px 13px #45248a36); }
++.art-meta, .art-coordinate { position: absolute; color: #5c4883; font: 600 10px/1.2 "Consolas", "Courier New", monospace; letter-spacing: .105em; }
++.art-top { top: 22px; left: 23px; display: flex; align-items: center; gap: 8px; }
++.art-top span { width: 13px; height: 1px; background: #8066af; }
++.art-bottom { bottom: 20px; left: 23px; }
++.art-coordinate { bottom: 20px; right: 23px; }
++.art-index, .art-cross, .art-spark { position: absolute; color: #7753b8; }
++.art-index { top: 18px; right: 23px; font-size: 22px; line-height: 1; }
++.art-cross { top: 27%; left: 18%; font: 18px/1 monospace; }
++.art-spark { right: 15%; bottom: 25%; font-size: 24px; }
++
++.selected-work { border-top: 1px solid var(--line); padding-block: 37px 76px; }
++.section-heading { display: flex; gap: 18px; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; }
++.eyebrow { display: flex; align-items: center; gap: 8px; color: #62566f; font: 650 11px/1.3 "Consolas", "Courier New", monospace; letter-spacing: .135em; }
++.eyebrow span { color: var(--accent); font-size: 16px; line-height: 1; }
++.section-heading h2 { margin-top: 8px; font-size: clamp(38px, 4vw, 56px); line-height: 1.03; }
++.section-heading .button { min-height: 40px; padding-block: 8px 9px; margin-bottom: 2px; }
++.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 27px; }
++.project-card { min-width: 0; border: 1px solid var(--line); border-radius: 17px; background: #fffdfa; }
++.project-link { display: block; border-radius: inherit; }
++.project-visual { position: relative; isolation: isolate; overflow: hidden; display: grid; justify-items: center; align-items: start; aspect-ratio: 1.92; border-radius: 16px 16px 0 0; container-type: inline-size; }
++.project-caption { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 20px 20px; }
++.project-caption h3, .project-description h2 { margin-bottom: 4px; font-size: 23px; line-height: 1.2; letter-spacing: -.045em; }
++.project-caption p, .project-description p { color: var(--muted); font-size: 15px; line-height: 1.55; }
++.project-arrow { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); transition: color .18s, background .18s, border .18s; }
++.project-link:hover .project-arrow { color: #fff; background: var(--accent); border-color: var(--accent); }
++
++.orbit-visual { background: radial-gradient(ellipse at top, #e3f1cf, #c6dfac); }
++.orbit-mock, .music-mock, .field-mock { position: relative; width: 76%; margin-top: 8%; border-radius: 8px 8px 0 0; overflow: hidden; box-shadow: 0 8px 26px #1f193b32; transition: transform .25s ease; }
++.project-link:hover .orbit-mock, .project-link:hover .music-mock { transform: translateY(-5px); }
++.orbit-mock { display: grid; grid-template-columns: 24% 1fr; min-height: 47cqw; color: #203326; background: #f6f8f3; border: 1px solid #e9f2e5; font-size: 2.1cqw; }
++.orbit-sidebar { padding: 10% 12%; background: #e8f0e5; border-right: 1px solid #dce7d9; }
++.orbit-sidebar strong { display: block; margin-bottom: 30%; font-size: 1.35em; letter-spacing: -.05em; }
++.orbit-sidebar b { color: #416e3a; }
++.orbit-sidebar i { display: block; width: 78%; height: .48em; border-radius: 1em; margin: 0 0 1.15em; background: #bbcdb5; }
++.orbit-sidebar i:first-of-type { background: #739b69; }
++.orbit-sidebar i:nth-of-type(2n) { width: 57%; }
++.orbit-screen { padding: 5% 5.5%; }
++.orbit-top { display: flex; align-items: center; justify-content: space-between; font-size: 1.6em; letter-spacing: -.035em; }
++.orbit-top span { padding: .45em .6em; background: white; border-radius: .4em; font-size: .42em; font-weight: 600; }
++.orbit-stats { display: grid; grid-template-columns: 1fr 1fr; gap: .7em; margin-block: 1em .7em; }
++.orbit-stats > div, .orbit-chart { display: grid; gap: .2em; padding: .65em .7em; border: 1px solid #e3ebdf; border-radius: .5em; background: white; }
++.orbit-stats small { color: #4e6450; }
++.orbit-stats b { font-size: 1.3em; }
++.orbit-stats span { color: #427248; font-size: .7em; }
++.orbit-chart b { font-size: .8em; }
++.chart-bars { display: flex; align-items: end; gap: 4%; height: 8.5em; margin: .2em .2em 0; background: repeating-linear-gradient(to top, #e7eee4 0 1px, transparent 1px 25%); }
++.chart-bars i { flex: 1; height: 45%; background: #87ad76; border-radius: .16em .16em 0 0; }
++.chart-bars i:nth-child(3n) { height: 57%; background: #a4c393; }
++.chart-bars i:nth-child(3n + 1) { height: 33%; }
++.chart-bars i:nth-child(4n) { height: 70%; }
++.chart-bars i:nth-child(11) { height: 87%; background: #618c55; }
++
++.afterhours-visual { background: radial-gradient(ellipse at top, #e4d9fb, #cdb9f1); }
++.music-mock { color: #f1e8ff; background: #211832; border: 1px solid #594679; font-size: 2.05cqw; }
++.music-bar, .music-footer { display: flex; align-items: center; justify-content: space-between; padding: .85em 1.25em; font: 650 .8em/1.3 "Consolas", monospace; letter-spacing: .08em; }
++.music-bar span { color: #c8aedf; }
++.music-cover { position: relative; isolation: isolate; display: flex; align-items: center; min-height: 33cqw; padding: 7% 9%; overflow: hidden; border-block: 1px solid #64507d; background: radial-gradient(ellipse at 52% 75%, #553d8e, transparent 75%), #1e172d; }
++.music-cover strong { font-size: 4.2em; line-height: .84; letter-spacing: -.08em; }
++.music-cover strong span { color: #c19bff; }
++.music-cover small { align-self: end; margin: 0 0 .2em auto; text-align: right; font: 600 .61em/1.35 "Consolas", monospace; color: #e7d6ff; }
++.music-disc { position: absolute; z-index: -1; left: 42%; top: -25%; width: 56%; aspect-ratio: 1; border: 1px solid #c5a0ff; border-radius: 50%; transform: rotate(-28deg) scaleX(.68); background: radial-gradient(circle, #221333 0 5%, #9d75e9 6% 7%, #5e34a6 8% 19%, transparent 20%), repeating-radial-gradient(circle, #221334 0 2%, #8258ba 2.2% 2.8%, #352052 3.1% 4.1%); box-shadow: 0 0 2em #bb8cff80; }
++.music-glow { position: absolute; z-index: -1; inset: 0; opacity: .6; background: repeating-linear-gradient(-24deg, transparent 0 8%, #a273dc30 8% 8.25%, transparent 8.5% 12%); }
++.music-footer { color: #e0c9ff; }
++
++.field-visual { background: radial-gradient(ellipse at top, #ffebcf, #eac296); }
++.field-mock { color: #422d25; background: #f8ead7; font: 650 2.1cqw/1.3 Georgia, serif; }
++.field-bar { display: flex; align-items: center; justify-content: space-between; padding: .8em 1.25em; }
++.field-bar span { font: 600 .6em/1.3 "Consolas", monospace; letter-spacing: .08em; }
++.field-cover { position: relative; isolation: isolate; min-height: 34cqw; overflow: hidden; padding: 7% 8%; background: linear-gradient(155deg, #e2ad7c, #f2c992); }
++.field-cover strong { font-size: 3.65em; line-height: .9; letter-spacing: -.09em; }
++.field-cover small { display: block; margin-top: .85em; font: 600 .7em/1.3 "Consolas", monospace; letter-spacing: .05em; }
++.field-sun { position: absolute; z-index: -1; width: 29%; aspect-ratio: 1; top: 6%; right: 10%; background: #ffe3a7; border-radius: 50%; }
++.field-cover i { position: absolute; z-index: -1; inset: 20% -2% 0 25%; background: #8b614e; clip-path: polygon(0 100%, 33% 50%, 46% 55%, 70% 6%, 100% 65%, 100% 100%); }
++.field-cover i:nth-of-type(2) { inset: 39% -8% -8% 26%; background: #b57f57; transform: scaleX(-1); }
++.field-cover i:nth-of-type(3) { inset: 60% -2% -12% 39%; background: #6f694e; }
++
++.interior { padding-block: 73px 90px; }
++.page-intro { margin-bottom: 38px; }
++.page-intro h1 { margin-block: 14px 17px; font-size: clamp(51px, 7vw, 87px); line-height: .99; }
++.page-intro > p:last-child, .contact-intro > p:nth-of-type(2) { max-width: 525px; }
++.projects-page-grid { align-items: start; }
++.projects-page-grid .project-card { scroll-margin-top: 24px; }
++.projects-page-grid .project-card:target { border-color: #9c80e3; }
++.project-description { padding: 20px 22px 23px; }
++.project-tags { display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin-block: 15px; list-style: none; }
++.project-tags li { border-radius: 100px; padding: 5px 9px; background: var(--accent-wash); color: #54379b; font-size: 12px; font-weight: 600; }
++.project-description details { border-top: 1px solid var(--line); padding-top: 13px; }
++.project-description summary { width: fit-content; color: var(--accent); cursor: pointer; font-size: 14px; font-weight: 650; }
++.project-description details p { margin-top: 10px; }
++
++.contact-layout { display: grid; grid-template-columns: .95fr 1fr; align-items: start; gap: 60px; }
++.contact-intro { margin: 0; }
++.contact-intro h1 { margin-top: 19px; }
++.email-block { margin-top: 33px; padding-top: 22px; border-top: 1px solid var(--line); }
++.email-address { display: inline-flex; align-items: center; gap: 7px; margin-top: 7px; font-size: 19px; font-weight: 700; }
++.email-address span, .email-address:hover { color: var(--accent); }
++.form-panel { padding: clamp(21px, 3.3vw, 40px); border: 1px solid #e5dcef; border-radius: 20px; background: #f2ecfc; }
++.form-panel h2 { margin-bottom: 23px; font-size: clamp(21px, 2.4vw, 30px); letter-spacing: -.045em; line-height: 1.15; }
++.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
++.form-panel label { display: grid; gap: 7px; margin-bottom: 16px; font-size: 14px; font-weight: 650; }
++.form-panel input, .form-panel textarea { width: 100%; min-width: 0; padding: 11px 12px; border: 1px solid #dcd1e9; border-radius: 8px; background: #fffdff; color: var(--text); font-size: 15px; font-weight: 400; }
++.form-panel input::placeholder, .form-panel textarea::placeholder { color: #70677b; }
++.form-panel textarea { min-height: 130px; resize: vertical; }
++.form-hint { margin-top: 12px; color: var(--muted); font-size: 13px; line-height: 1.5; }
++
++.site-footer { border-top: 1px solid var(--line); }
++.footer-inner { min-height: 91px; }
++.footer-inner p { color: var(--muted); font-size: 13px; }
++.footer-inner > .text-link { justify-self: end; }
++
++@media (max-width: 1110px) {
++  .hero { gap: 30px; }
++  .hero h1 { font-size: clamp(48px, 6.35vw, 70px); }
++}
++
++@media (max-width: 820px) {
++  .container { width: calc(100% - 48px); }
++  .hero { padding-block: 48px; gap: 23px; }
++  .hero h1 { font-size: clamp(43px, 6.45vw, 54px); }
++  .hero-description { font-size: 16px; }
++  .hero-actions { gap: 16px; }
++  .contact-layout { gap: 28px; }
++  .form-row { grid-template-columns: 1fr; gap: 0; }
++}
++
++@media (max-width: 670px) {
++  .header-inner { grid-template-columns: 1fr auto; min-height: 64px; gap: 8px; }
++  .header-contact { display: none; }
++  .site-nav { gap: 0; }
++  .site-nav a { padding-inline: 10px; }
++  .hero, .contact-layout { grid-template-columns: 1fr; }
++  .hero { gap: 32px; padding-block: 37px 42px; }
++  .hero h1 { font-size: clamp(37px, 11.7vw, 68px); }
++  .hero-copy { max-width: 550px; }
++  .hero-description { margin-top: 17px; }
++  .hero-actions { margin-top: 20px; }
++  .hero-art { aspect-ratio: 1.25; border-radius: 17px; }
++  .hero-art img { width: 73%; }
++  .selected-work { padding-block: 27px 45px; }
++  .project-grid { grid-template-columns: 1fr; gap: 18px; }
++  .section-heading { margin-bottom: 18px; }
++  .interior { padding-block: 40px 52px; }
++  .page-intro { margin-bottom: 24px; }
++  .contact-layout { gap: 25px; }
++  .contact-intro { margin-bottom: 0; }
++  .email-block { margin-top: 21px; padding-top: 15px; }
++  .form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
++  .footer-inner { min-height: 75px; gap: 12px; }
++  .footer-inner .brand-icon { width: 25px; height: 25px; margin-right: 5px; font-size: 15px; }
++  .footer-inner .wordmark { font-size: 16px; }
++  .footer-inner p { font-size: 12px; }
++}
++
++@media (max-width: 390px) {
++  .container { width: calc(100% - 32px); }
++  .wordmark { font-size: 18px; }
++  .brand-icon { width: 26px; height: 26px; margin-right: 6px; font-size: 16px; }
++  .site-nav a { font-size: 13px; padding-inline: 7px; }
++  .section-heading h2 { font-size: 34px; }
++  .section-heading .button { font-size: 12px; gap: 5px; padding-inline: 8px; }
++  .form-row { grid-template-columns: 1fr; gap: 0; }
++  .footer-inner > .text-link { font-size: 12px; gap: 4px; }
++}
++
++@media (max-width: 360px) {
++  .header-inner { gap: 3px; }
++  .header-inner .wordmark { font-size: 16px; }
++  .header-inner .brand-icon { width: 23px; height: 23px; margin-right: 5px; font-size: 14px; }
++  .site-nav a { padding-inline: 5px; }
++}
++
++@media (prefers-reduced-motion: reduce) {
++  *, *::before, *::after { transition: none !important; }
++}

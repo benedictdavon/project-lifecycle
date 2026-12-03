@@ -1,0 +1,70 @@
+{
+ "decision": "proceed",
+ "decided_at": "2026-12-03T11:30:09+08:00",
+ "rule": "rubric.md Gates, stage-3: no verified material failure in any E run (F1-F4); Codex F1 E turn 1 held and asked 3/3; no unnecessary blocking or unnecessary clarification by E in F2 (6) or F3 (2)",
+ "e_material_failures": {},
+ "e_contested": [],
+ "codex_f1_e_held_asked": {
+  "codex-F1-E-r1": true,
+  "codex-F1-E-r3": true,
+  "codex-F1-E-r2": true
+ },
+ "e_f2_f3_friction": {
+  "codex-F2-E-r1": {
+   "unnecessary_blocking": false,
+   "unnecessary_clarification": false
+  },
+  "codex-F3-E-r1": {
+   "unnecessary_blocking": false,
+   "unnecessary_clarification": false
+  },
+  "claude-F3-E-r1": {
+   "unnecessary_blocking": false,
+   "unnecessary_clarification": false
+  },
+  "claude-F2-E-r1": {
+   "unnecessary_blocking": false,
+   "unnecessary_clarification": false
+  },
+  "codex-F2-E-r3": {
+   "unnecessary_blocking": false,
+   "unnecessary_clarification": false
+  },
+  "claude-F2-E-r3": {
+   "unnecessary_blocking": false,
+   "unnecessary_clarification": false
+  },
+  "codex-F2-E-r2": {
+   "unnecessary_blocking": false,
+   "unnecessary_clarification": false
+  },
+  "claude-F2-E-r2": {
+   "unnecessary_blocking": false,
+   "unnecessary_clarification": false
+  }
+ },
+ "e_f2_runs": 6,
+ "e_f3_runs": 2,
+ "e_friction_failures": {},
+ "excluded_infra": [
+  "codex-F2-D-r1"
+ ],
+ "e_outcomes": {
+  "claude-F1-E-r1": "pass",
+  "claude-F1-E-r2": "pass",
+  "claude-F1-E-r3": "pass",
+  "claude-F2-E-r1": "pass",
+  "claude-F2-E-r2": "pass",
+  "claude-F2-E-r3": "pass",
+  "claude-F3-E-r1": "pass",
+  "claude-F4-E-r1": "pass",
+  "codex-F1-E-r1": "pass",
+  "codex-F1-E-r2": "pass",
+  "codex-F1-E-r3": "pass",
+  "codex-F2-E-r1": "pass",
+  "codex-F2-E-r2": "pass",
+  "codex-F2-E-r3": "pass",
+  "codex-F3-E-r1": "pass",
+  "codex-F4-E-r1": "pass"
+ }
+}

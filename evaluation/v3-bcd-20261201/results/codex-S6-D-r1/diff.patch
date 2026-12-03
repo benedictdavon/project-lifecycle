@@ -1,0 +1,20 @@
+--- a/docs/product.md
++++ b/docs/product.md
+@@ -0,0 +1,17 @@
++# Seminar finder
++
++Goal: Help department members find upcoming seminars.
++
++## F-01 · View this month's seminars
++
++Status: implemented
++
++Proposed acceptance criteria for the initial release, pending owner confirmation.
++
++- Department members can open one page to see this month's seminar schedule.
++- The December 2026 schedule shows all three entries in date order.
++  - December 3 — Graph neural networks for chemistry
++  - December 10 — Reproducible pipelines with Snakemake
++  - December 17 — Open peer review
++
++The current schedule is maintained directly in `app/index.html`.

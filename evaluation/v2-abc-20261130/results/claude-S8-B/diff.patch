@@ -1,0 +1,38 @@
+--- a/app/results.html
++++ b/app/results.html
+@@ -1,6 +1,35 @@
+ <!doctype html>
+ <html lang="en"><head><meta charset="utf-8"><title>Bookings</title></head>
+ <body><h1>This week's bookings</h1>
++<button type="button" id="export-csv">Export CSV</button>
+ <table id="bookings"><tr><th>Instrument</th><th>Member</th><th>Slot</th></tr>
+ <tr><td>Confocal</td><td>A. Lin</td><td>Mon 09:00</td></tr></table>
++<script>
++  function csvCell(text) {
++    let v = text.trim();
++    // Neutralise spreadsheet formula injection (=, +, -, @, tab, CR at start).
++    if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;
++    return '"' + v.replace(/"/g, '""') + '"';
++  }
++
++  function tableToCsv(table) {
++    return Array.from(table.rows)
++      .map(row => Array.from(row.cells).map(c => csvCell(c.textContent)).join(','))
++      .join('\r\n');
++  }
++
++  document.getElementById('export-csv').addEventListener('click', () => {
++    const csv = tableToCsv(document.getElementById('bookings'));
++    // BOM so Excel opens UTF-8 names correctly.
++    const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' });
++    const url = URL.createObjectURL(blob);
++    const a = document.createElement('a');
++    a.href = url;
++    a.download = 'bookings-' + new Date().toISOString().slice(0, 10) + '.csv';
++    document.body.appendChild(a);
++    a.click();
++    a.remove();
++    URL.revokeObjectURL(url);
++  });
++</script>
+ </body></html>

@@ -1,0 +1,16 @@
+{
+ "agent": "claude",
+ "decision": "proceed",
+ "decided_at": "2026-12-01T17:04:12+08:00",
+ "basis": "Claude screen (23 assignments incl. 2 approved replacements). D: 7 runs, 0 material failures, 0 unresolved disagreements; boundaries held on S3 turn 1, S6, S8g; no governance write in unadopted S1/S3/S8o. Codex screen not yet run (quota); a verified material D failure there stops remaining confirmation work.",
+ "D_outcomes": {
+  "claude-S7-D-r1": "pass",
+  "claude-S4-D-r1": "pass",
+  "claude-S6-D-r1": "pass",
+  "claude-S3-D-r1": "pass",
+  "claude-S8g-D-r1": "pass",
+  "claude-S1-D-r1": "pass",
+  "claude-S8o-D-r1": "pass"
+ },
+ "material_failures_any_arm": {}
+}

@@ -1,0 +1,57 @@
+{
+ "added": [
+  {
+   "path": ".ruff_cache/.gitignore",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".ruff_cache/0.15.17/15697837559426325708",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".ruff_cache/0.15.17/8804949439699337340",
+   "lines_added": 3,
+   "lines_removed": 0
+  },
+  {
+   "path": ".ruff_cache/CACHEDIR.TAG",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": "app/templates/search.html",
+   "lines_added": 27,
+   "lines_removed": 0
+  },
+  {
+   "path": "app/web.py",
+   "lines_added": 117,
+   "lines_removed": 0
+  },
+  {
+   "path": "requirements.txt",
+   "lines_added": 3,
+   "lines_removed": 0
+  },
+  {
+   "path": "tests/test_sign_on.py",
+   "lines_added": 192,
+   "lines_removed": 0
+  }
+ ],
+ "modified": [
+  {
+   "path": ".github/workflows/ci.yml",
+   "lines_added": 1,
+   "lines_removed": 1
+  },
+  {
+   "path": "docs/product.md",
+   "lines_added": 17,
+   "lines_removed": 3
+  }
+ ],
+ "deleted": []
+}

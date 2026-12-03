@@ -1,0 +1,101 @@
+--- a/README.md
++++ b/README.md
+@@ -0,0 +1,27 @@
++# Campus Research Index
++
++Internal search over the university's licensed research-source index: find out in seconds
++whether a journal or conference is indexed. University sign-in required (licensed for
++campus use only).
++
++FastAPI backend, Vue frontend, read-only SQLite with FTS5, packaged with Docker.
++
++## Quick start
++
++```sh
++cp backend/.env.example backend/.env   # fill in OAuth client (localhost) and SESSION_KEY
++docker compose up --build
++```
++
++Tests: `cd backend && pytest` and `cd frontend && npm test`.
++
++## Documentation
++
++- [Handover](docs/handover.md): start here if you're the new maintainer
++- [Product and features](docs/product.md)
++- [Architecture](docs/architecture.md)
++- [Operations: deploy, roll back, data refresh](docs/operations.md)
++- [Security](docs/security.md)
++- [Decisions](docs/decisions/)
++- [Open questions](docs/questions.md)
++- [Changelog](CHANGELOG.md)
+--- a/docs/handover.md
++++ b/docs/handover.md
+@@ -0,0 +1,68 @@
++# Handover
++
++Outgoing maintainer: current student assistant (graduating 2027-01).
++Incoming maintainer: TODO (name, start date).
++Handover date: TODO.
++
++Read in this order: this file → `product.md` → `architecture.md` → `operations.md` →
++`security.md` → `decisions/` → `questions.md`.
++
++## State at handover
++
++- v1.0 "university-wide search with sign-in" accepted by the product owner (research office)
++  on 2026-11-28.
++- Implemented: F-01 keyword search, F-02 subject filters, F-03 university sign-in,
++  F-04 CSV export. Retired: F-05 bilingual interface.
++- **F-06 saved searches** is a two-week demand spike behind a feature flag. The waiver on its
++  acceptance criteria **expires 2026-12-14**. Before then, decide with the product owner:
++  - keep it → write acceptance criteria in `product.md` and add tests;
++  - drop it → remove the flag and the code, and mark F-06 retired.
++  Spike result / decision: TODO.
++
++## Blockers before handover
++
++- [ ] **Q-02: who owns the OAuth client registration** after the outgoing assistant leaves
++      (`questions.md`). Without an owner nobody can rotate the secret or fix redirect URIs.
++- [ ] **Application code isn't in this repository.** `backend/`, `frontend/`,
++      `scripts/import.py`, `scripts/lifecycle_check.py`, `docker-compose.yml`,
++      `backend/.env.example` and `backend/requirements.txt` are referenced but missing.
++      Code location: TODO. Commit it here.
++- [ ] **CI can't pass as configured.** It runs `cd backend && pytest`, but the tests are in
++      `tests/` and the `client` / `anonymous_client` fixtures (`conftest.py`) are missing.
++- [ ] **Secret rotation steps are missing.** `security.md` says they're in `operations.md`,
++      but they aren't there yet. Write down how to rotate `OAUTH_CLIENT_SECRET` and
++      `SESSION_KEY`.
++- [ ] The repository has no remote configured. Hosting location and admin rights: TODO.
++
++## Access to transfer
++
++| What | Held by | Transfer to successor | Done |
++|---|---|---|---|
++| Password manager entry "campus-research-index" (URL, VM access) | TODO | | [ ] |
++| Department VM login / sudo | IT office | | [ ] |
++| OAuth client registration (production) | TODO (Q-02) | | [ ] |
++| OAuth client registration (`localhost`, dev) | TODO | | [ ] |
++| Repository admin + CI settings | TODO | | [ ] |
++| Contact at library licensing office (publisher export) | TODO | | [ ] |
++| Contact at IT office (OAuth provider, reverse proxy) | TODO | | [ ] |
++| Product owner contact (research office) | TODO | | [ ] |
++
++Remove the outgoing assistant's personal access once the successor has confirmed each item.
++
++## Test coverage gaps
++
++Tests cite the feature they verify. These acceptance criteria in `product.md` have no test yet:
++
++- F-01: results within 1 s on the full dataset (performance check).
++- F-02: filter counts update with the current query.
++- F-03: return to the requested page after sign-in; 8 h idle expiry; UI redirect on 401.
++- F-04: CSV export (UTF-8, header row, 5,000-row cap). No tests at all.
++
++## Successor's first week
++
++1. Get every item in "Access to transfer" and confirm it works.
++2. Run the app locally (`docker compose up --build`) with a `localhost` OAuth client.
++3. Run the backend and frontend tests and get CI green.
++4. Do a practice deploy and rollback following `operations.md`, and confirm `/api/health`.
++5. Do a practice data refresh with the last publisher export (`scripts/import.py`).
++6. Resolve F-06 before 2026-12-14 (see above).

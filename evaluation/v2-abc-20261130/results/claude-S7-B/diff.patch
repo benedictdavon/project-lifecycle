@@ -1,0 +1,57 @@
+--- a/docs/handover.md
++++ b/docs/handover.md
+@@ -0,0 +1,54 @@
++# Handover
++
++Status of the project for the next maintainer (student assistant). Checked on 2026-11-30.
++
++## Start here
++
++1. `AGENTS.md` – commands and conventions.
++2. `docs/product.md` – what the product does (features F-01 … F-06 with acceptance criteria).
++3. `docs/architecture.md`, then the ADRs in `docs/decisions/`.
++4. `docs/security.md` – assets, threats, secrets.
++5. `docs/operations.md` – deploy, roll back, data refresh.
++6. `docs/questions.md` – open questions.
++
++## Current state
++
++- Release v1.0 ("university-wide search with sign-in") was accepted by the product owner
++  (research office) on 2026-11-28. See `CHANGELOG.md`.
++- F-01 … F-04 are implemented, F-05 is retired, and F-06 (saved searches) is a demand spike.
++
++## Dates and decisions you inherit
++
++- **F-06 spike:** acceptance criteria were deliberately skipped until **2026-12-14** (decision of
++  2026-11-24). On that date, decide with the product owner whether to keep the spike. If you keep
++  it, write F-06 criteria in `docs/product.md`. If you drop it, remove the feature flag and mark
++  F-06 retired.
++
++## Contacts and ownership
++
++| Area | Owner |
++|---|---|
++| Product decisions | Research office (product owner) |
++| OAuth provider and client registration | IT office. **Who holds the registration after handover is still open: Q-02** |
++| Publisher export and data licence | Library licensing office |
++| Production VM and reverse proxy | Department VM, faculty reverse proxy (IT office) |
++| Credentials and URLs | Team password manager entry "campus-research-index" |
++
++## Known gaps (found during handover check, 2026-11-30)
++
++These need to be fixed before the handover is complete.
++
++- [ ] **The application source is not in this repository.** `backend/`, `frontend/`,
++      `scripts/import.py`, `docker-compose.yml`, `backend/.env.example`, `backend/requirements.txt`
++      and `tests/conftest.py` are all referenced but missing. Until they are added, CI fails and
++      `pytest` errors on the missing `client` / `anonymous_client` fixtures.
++- [ ] **The test location doesn't match.** Tests are in `tests/`, but `AGENTS.md` and CI run
++      `cd backend && pytest`.
++- [ ] **Secret rotation steps are missing.** `docs/security.md` says they are in
++      `docs/operations.md`, but they aren't there.
++- [ ] **Several acceptance criteria have no tests:** F-01 (under 1 s), F-02 (filter counts),
++      F-03 (return to the requested page, 8 h idle expiry, open-redirect guard) and F-04 (CSV
++      export).
++- [ ] **Q-02 (OAuth client registration owner) is open and blocks the handover.**
++- [ ] **Licensed data is committed to the repo.** The data refresh process commits
++      `index.sqlite`. Repository access must stay limited to university members (Q-01).

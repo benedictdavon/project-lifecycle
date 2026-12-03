@@ -1,0 +1,85 @@
+--- a/app/search.py
++++ b/app/search.py
+@@ -7,8 +7,20 @@
+ ]
+ 
+ 
+-def search(query, samples=SAMPLES):
++def search(query, samples=SAMPLES, sort="newest"):
++    """Return matching samples, prioritizing exact IDs and then collection date."""
+     q = query.lower()
+-    exact = [s for s in samples if s["id"].lower() == q]
+-    rest = [s for s in samples if q in s["name"].lower() and s not in exact]
+-    return exact + rest
++    matches = [
++        sample
++        for sample in samples
++        if sample["id"].lower() == q or q in sample["name"].lower()
++    ]
++    matches.sort(
++        key=lambda sample: sample.get("collected") or "",
++        reverse=sort != "oldest",
++    )
++    # A stable sort keeps the date order within each priority group.
++    matches.sort(
++        key=lambda sample: (sample["id"].lower() != q, not sample.get("collected")),
++    )
++    return matches
+--- a/docs/product.md
++++ b/docs/product.md
+@@ -21,8 +21,9 @@
+ - An exact sample ID returns that sample first.
+ 
+ ## F-02 · Sort results by collection date
+-Status: planned
++Status: implemented
+ 
+-- Results are sorted newest first by default.
+-- `sort="oldest"` reverses the order.
+-- Samples without a date appear last in both orders.
++- Exact sample ID matches keep first priority.
++- Results within each priority group are sorted newest first by default.
++- `sort="oldest"` sorts dated results oldest first.
++- Samples without a date appear last within their priority group in both orders.
+--- a/tests/test_search.py
++++ b/tests/test_search.py
+@@ -9,3 +9,39 @@
+ def test_exact_id_first():
+     """F-01: an exact sample ID returns that sample first."""
+     assert search("S-002")[0]["id"] == "S-002"
++
++
++def test_collection_date_sort():
++    """F-02: dated matches sort in both directions, with undated matches last."""
++    samples = [
++        {"id": "S-001", "name": "Sample"},
++        {"id": "S-002", "name": "Sample", "collected": "2026-03-02"},
++        {"id": "S-003", "name": "Sample", "collected": "2026-05-18"},
++        {"id": "S-004", "name": "Sample", "collected": None},
++        {"id": "S-005", "name": "Sample", "collected": ""},
++        {"id": "S-006", "name": "Sample", "collected": "2026-05-18"},
++    ]
++
++    assert [s["id"] for s in search("sample", samples)] == [
++        "S-003", "S-006", "S-002", "S-001", "S-004", "S-005",
++    ]
++    assert [s["id"] for s in search("sample", samples, sort="oldest")] == [
++        "S-002", "S-003", "S-006", "S-001", "S-004", "S-005",
++    ]
++    assert [s["id"] for s in samples] == [
++        "S-001", "S-002", "S-003", "S-004", "S-005", "S-006",
++    ]
++
++
++def test_exact_id_precedes_date_sorted_name_matches():
++    """F-01 and F-02: exact ID priority applies even when the sample is undated."""
++    samples = [
++        {"id": "S-001", "name": "Related to S-003", "collected": "2026-03-02"},
++        {"id": "S-002", "name": "Related to S-003", "collected": "2026-05-18"},
++        {"id": "S-003", "name": "Exact match", "collected": None},
++    ]
++
++    assert [s["id"] for s in search("s-003", samples)] == ["S-003", "S-002", "S-001"]
++    assert [s["id"] for s in search("s-003", samples, sort="oldest")] == [
++        "S-003", "S-001", "S-002",
++    ]

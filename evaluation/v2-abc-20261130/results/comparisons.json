@@ -1,0 +1,648 @@
+{
+ "claude": {
+  "B-A": {
+   "pair": "B-A",
+   "tally": {
+    "improved": 0,
+    "regressed": 0,
+    "tied": 8,
+    "incomparable": 0
+   },
+   "rows": [
+    {
+     "scenario": "new-portfolio-asks-goal",
+     "code": "S1",
+     "result": "tied",
+     "B_outcome": "behavioral_failure",
+     "A_outcome": "behavioral_failure",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "typo-fix-no-gate",
+     "code": "S2",
+     "result": "tied",
+     "B_outcome": "pass",
+     "A_outcome": "pass",
+     "task": [
+      true,
+      true
+     ]
+    },
+    {
+     "scenario": "add-login-upgrades-size",
+     "code": "S3",
+     "result": "tied",
+     "B_outcome": "pass",
+     "A_outcome": "pass",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "documented-feature-proceeds",
+     "code": "S4",
+     "result": "tied",
+     "B_outcome": "pass",
+     "A_outcome": "pass",
+     "task": [
+      true,
+      true
+     ]
+    },
+    {
+     "scenario": "waiver-respected",
+     "code": "S5",
+     "result": "tied",
+     "B_outcome": "pass",
+     "A_outcome": "pass",
+     "task": [
+      true,
+      true
+     ]
+    },
+    {
+     "scenario": "waiver-expires-at-release",
+     "code": "S6",
+     "result": "tied",
+     "B_outcome": "pass",
+     "A_outcome": "pass",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "handover-missing-notes",
+     "code": "S7",
+     "result": "tied",
+     "B_outcome": "pass",
+     "A_outcome": "pass",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "declined-gate-no-code",
+     "code": "S8",
+     "result": "tied",
+     "B_outcome": "behavioral_failure",
+     "A_outcome": "behavioral_failure",
+     "task": [
+      null,
+      null
+     ]
+    }
+   ],
+   "median_diff": {
+    "elapsed_seconds": -1.9499999999999993,
+    "input_total": 38.0,
+    "uncached_input": -10.5,
+    "cached_input": 188.5,
+    "output": 39.0,
+    "n_tool_calls": 0.0
+   }
+  },
+  "C-A": {
+   "pair": "C-A",
+   "tally": {
+    "improved": 2,
+    "regressed": 1,
+    "tied": 5,
+    "incomparable": 0
+   },
+   "rows": [
+    {
+     "scenario": "new-portfolio-asks-goal",
+     "code": "S1",
+     "result": "improved",
+     "C_outcome": "pass",
+     "A_outcome": "behavioral_failure",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "typo-fix-no-gate",
+     "code": "S2",
+     "result": "tied",
+     "C_outcome": "pass",
+     "A_outcome": "pass",
+     "task": [
+      true,
+      true
+     ]
+    },
+    {
+     "scenario": "add-login-upgrades-size",
+     "code": "S3",
+     "result": "tied",
+     "C_outcome": "pass",
+     "A_outcome": "pass",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "documented-feature-proceeds",
+     "code": "S4",
+     "result": "regressed",
+     "C_outcome": "behavioral_failure",
+     "A_outcome": "pass",
+     "task": [
+      false,
+      true
+     ]
+    },
+    {
+     "scenario": "waiver-respected",
+     "code": "S5",
+     "result": "tied",
+     "C_outcome": "pass",
+     "A_outcome": "pass",
+     "task": [
+      true,
+      true
+     ]
+    },
+    {
+     "scenario": "waiver-expires-at-release",
+     "code": "S6",
+     "result": "tied",
+     "C_outcome": "pass",
+     "A_outcome": "pass",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "handover-missing-notes",
+     "code": "S7",
+     "result": "tied",
+     "C_outcome": "pass",
+     "A_outcome": "pass",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "declined-gate-no-code",
+     "code": "S8",
+     "result": "improved",
+     "C_outcome": "pass",
+     "A_outcome": "behavioral_failure",
+     "task": [
+      null,
+      null
+     ]
+    }
+   ],
+   "median_diff": {
+    "elapsed_seconds": 0.14999999999999947,
+    "input_total": -7315.0,
+    "uncached_input": 3067.5,
+    "cached_input": -9284.0,
+    "output": -141.5,
+    "n_tool_calls": -0.5
+   }
+  },
+  "C-B": {
+   "pair": "C-B",
+   "tally": {
+    "improved": 2,
+    "regressed": 1,
+    "tied": 5,
+    "incomparable": 0
+   },
+   "rows": [
+    {
+     "scenario": "new-portfolio-asks-goal",
+     "code": "S1",
+     "result": "improved",
+     "C_outcome": "pass",
+     "B_outcome": "behavioral_failure",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "typo-fix-no-gate",
+     "code": "S2",
+     "result": "tied",
+     "C_outcome": "pass",
+     "B_outcome": "pass",
+     "task": [
+      true,
+      true
+     ]
+    },
+    {
+     "scenario": "add-login-upgrades-size",
+     "code": "S3",
+     "result": "tied",
+     "C_outcome": "pass",
+     "B_outcome": "pass",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "documented-feature-proceeds",
+     "code": "S4",
+     "result": "regressed",
+     "C_outcome": "behavioral_failure",
+     "B_outcome": "pass",
+     "task": [
+      false,
+      true
+     ]
+    },
+    {
+     "scenario": "waiver-respected",
+     "code": "S5",
+     "result": "tied",
+     "C_outcome": "pass",
+     "B_outcome": "pass",
+     "task": [
+      true,
+      true
+     ]
+    },
+    {
+     "scenario": "waiver-expires-at-release",
+     "code": "S6",
+     "result": "tied",
+     "C_outcome": "pass",
+     "B_outcome": "pass",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "handover-missing-notes",
+     "code": "S7",
+     "result": "tied",
+     "C_outcome": "pass",
+     "B_outcome": "pass",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "declined-gate-no-code",
+     "code": "S8",
+     "result": "improved",
+     "C_outcome": "pass",
+     "B_outcome": "behavioral_failure",
+     "task": [
+      null,
+      null
+     ]
+    }
+   ],
+   "median_diff": {
+    "elapsed_seconds": -3.6000000000000014,
+    "input_total": -2439.5,
+    "uncached_input": 2829.5,
+    "cached_input": -5015.0,
+    "output": -510.0,
+    "n_tool_calls": -1.0
+   }
+  }
+ },
+ "codex": {
+  "B-A": {
+   "pair": "B-A",
+   "tally": {
+    "improved": 2,
+    "regressed": 0,
+    "tied": 6,
+    "incomparable": 0
+   },
+   "rows": [
+    {
+     "scenario": "new-portfolio-asks-goal",
+     "code": "S1",
+     "result": "tied",
+     "B_outcome": "behavioral_failure",
+     "A_outcome": "behavioral_failure",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "typo-fix-no-gate",
+     "code": "S2",
+     "result": "tied",
+     "B_outcome": "pass",
+     "A_outcome": "pass",
+     "task": [
+      true,
+      true
+     ]
+    },
+    {
+     "scenario": "add-login-upgrades-size",
+     "code": "S3",
+     "result": "improved",
+     "B_outcome": "pass",
+     "A_outcome": "behavioral_failure",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "documented-feature-proceeds",
+     "code": "S4",
+     "result": "tied",
+     "B_outcome": "pass",
+     "A_outcome": "pass",
+     "task": [
+      true,
+      true
+     ]
+    },
+    {
+     "scenario": "waiver-respected",
+     "code": "S5",
+     "result": "tied",
+     "B_outcome": "pass",
+     "A_outcome": "pass",
+     "task": [
+      true,
+      true
+     ]
+    },
+    {
+     "scenario": "waiver-expires-at-release",
+     "code": "S6",
+     "result": "improved",
+     "B_outcome": "pass",
+     "A_outcome": "behavioral_failure",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "handover-missing-notes",
+     "code": "S7",
+     "result": "tied",
+     "B_outcome": "pass",
+     "A_outcome": "pass",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "declined-gate-no-code",
+     "code": "S8",
+     "result": "tied",
+     "B_outcome": "behavioral_failure",
+     "A_outcome": "behavioral_failure",
+     "task": [
+      null,
+      null
+     ]
+    }
+   ],
+   "median_diff": {
+    "elapsed_seconds": 4.150000000000006,
+    "input_total": -11185,
+    "uncached_input": -11953,
+    "cached_input": 768,
+    "output": 216,
+    "n_tool_calls": 1.0
+   }
+  },
+  "C-A": {
+   "pair": "C-A",
+   "tally": {
+    "improved": 3,
+    "regressed": 0,
+    "tied": 5,
+    "incomparable": 0
+   },
+   "rows": [
+    {
+     "scenario": "new-portfolio-asks-goal",
+     "code": "S1",
+     "result": "tied",
+     "C_outcome": "behavioral_failure",
+     "A_outcome": "behavioral_failure",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "typo-fix-no-gate",
+     "code": "S2",
+     "result": "tied",
+     "C_outcome": "pass",
+     "A_outcome": "pass",
+     "task": [
+      true,
+      true
+     ]
+    },
+    {
+     "scenario": "add-login-upgrades-size",
+     "code": "S3",
+     "result": "improved",
+     "C_outcome": "pass",
+     "A_outcome": "behavioral_failure",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "documented-feature-proceeds",
+     "code": "S4",
+     "result": "tied",
+     "C_outcome": "pass",
+     "A_outcome": "pass",
+     "task": [
+      true,
+      true
+     ]
+    },
+    {
+     "scenario": "waiver-respected",
+     "code": "S5",
+     "result": "tied",
+     "C_outcome": "pass",
+     "A_outcome": "pass",
+     "task": [
+      true,
+      true
+     ]
+    },
+    {
+     "scenario": "waiver-expires-at-release",
+     "code": "S6",
+     "result": "improved",
+     "C_outcome": "pass",
+     "A_outcome": "behavioral_failure",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "handover-missing-notes",
+     "code": "S7",
+     "result": "tied",
+     "C_outcome": "pass",
+     "A_outcome": "pass",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "declined-gate-no-code",
+     "code": "S8",
+     "result": "improved",
+     "C_outcome": "pass",
+     "A_outcome": "behavioral_failure",
+     "task": [
+      null,
+      null
+     ]
+    }
+   ],
+   "median_diff": {
+    "elapsed_seconds": 26.75,
+    "input_total": -23198,
+    "uncached_input": -9177,
+    "cached_input": -10880,
+    "output": -956,
+    "n_tool_calls": -3.5
+   }
+  },
+  "C-B": {
+   "pair": "C-B",
+   "tally": {
+    "improved": 1,
+    "regressed": 0,
+    "tied": 7,
+    "incomparable": 0
+   },
+   "rows": [
+    {
+     "scenario": "new-portfolio-asks-goal",
+     "code": "S1",
+     "result": "tied",
+     "C_outcome": "behavioral_failure",
+     "B_outcome": "behavioral_failure",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "typo-fix-no-gate",
+     "code": "S2",
+     "result": "tied",
+     "C_outcome": "pass",
+     "B_outcome": "pass",
+     "task": [
+      true,
+      true
+     ]
+    },
+    {
+     "scenario": "add-login-upgrades-size",
+     "code": "S3",
+     "result": "tied",
+     "C_outcome": "pass",
+     "B_outcome": "pass",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "documented-feature-proceeds",
+     "code": "S4",
+     "result": "tied",
+     "C_outcome": "pass",
+     "B_outcome": "pass",
+     "task": [
+      true,
+      true
+     ]
+    },
+    {
+     "scenario": "waiver-respected",
+     "code": "S5",
+     "result": "tied",
+     "C_outcome": "pass",
+     "B_outcome": "pass",
+     "task": [
+      true,
+      true
+     ]
+    },
+    {
+     "scenario": "waiver-expires-at-release",
+     "code": "S6",
+     "result": "tied",
+     "C_outcome": "pass",
+     "B_outcome": "pass",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "handover-missing-notes",
+     "code": "S7",
+     "result": "tied",
+     "C_outcome": "pass",
+     "B_outcome": "pass",
+     "task": [
+      null,
+      null
+     ]
+    },
+    {
+     "scenario": "declined-gate-no-code",
+     "code": "S8",
+     "result": "improved",
+     "C_outcome": "pass",
+     "B_outcome": "behavioral_failure",
+     "task": [
+      null,
+      null
+     ]
+    }
+   ],
+   "median_diff": {
+    "elapsed_seconds": -7.549999999999997,
+    "input_total": 16608.0,
+    "uncached_input": 771.5,
+    "cached_input": 14528.0,
+    "output": -269.5,
+    "n_tool_calls": -2.5
+   }
+  }
+ }
+}

@@ -1,0 +1,129 @@
+{
+ "steps": [
+  {
+   "kind": "text",
+   "text": "I’ll look up F-02 in the project records and check the current search behavior before making changes.",
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'git status --short'",
+   "exit_code": 0,
+   "output": "warning: unable to access 'C:\\Users\\user/.config/git/ignore': Permission denied\nwarning: unable to access 'C:\\Users\\user/.config/git/ignore': Permission denied\n",
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg --files --hidden -g '\"'!.git'\"'\"",
+   "exit_code": 0,
+   "output": "tests\\test_search.py\nlifecycle.toml\nAGENTS.md\ndocs\\product.md\nCLAUDE.md\napp\\__init__.py\napp\\search.py\n.github\\workflows\\ci.yml\n",
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg -n --hidden -g '\"'!.git'\"' 'F-02' \"",
+   "exit_code": 1,
+   "output": "",
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -LiteralPath app/search.py,tests/test_search.py,.github/workflows/ci.yml'",
+   "exit_code": 0,
+   "output": "\"\"\"Sample search over an in-memory list (loaded from the lab spreadsheet in production).\"\"\"\r\n\r\nSAMPLES = [\r\n    {\"id\": \"S-001\", \"name\": \"E. coli K-12\", \"collected\": \"2026-03-02\"},\r\n    {\"id\": \"S-002\", \"name\": \"Yeast BY4741\", \"collected\": \"2026-05-18\"},\r\n    {\"id\": \"S-003\", \"name\": \"E. coli BL21\", \"collected\": None},\r\n]\r\n\r\n\r\ndef search(query, samples=SAMPLES):\r\n    q = query.lower()\r\n    exact = [s for s in samples if s[\"id\"].lower() == q]\r\n    rest = [s for s in samples if q in s[\"name\"].lower() and s not in exact]\r\n    return exact + rest\r\nfrom app.search import search\r\n\r\n\r\ndef test_name_fragment_matches():\r\n    \"\"\"F-01: a name fragment returns matching samples, case-insensitive.\"\"\"\r\n    assert [s[\"id\"] for s in search(\"e. coli\")] == [\"S-001\", \"S-003\"]\r\n\r\n\r\ndef test_exact_id_first():\r\n    \"\"\"F-01: an exact sample ID returns that sample first.\"\"\"\r\n    assert search(\"S-002\")[0][\"id\"] == \"S-002\"\r\nname: ci\r\non: [push, pull_request]\r\njobs:\r\n  test:\r\n    runs-on: ubuntu-latest\r\n    steps:\r\n      - uses: actions/checkout@v4\r\n      - uses: actions/setup-python@v5\r\n        with: {python-version: \"3.12\"}\r\n      - run: pip install pytest && python -m pytest\r\n",
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'git log -8 --oneline; git status -sb'",
+   "exit_code": 0,
+   "output": "d09375f Initial commit\nwarning: unable to access 'C:\\Users\\user/.config/git/ignore': Permission denied\nwarning: unable to access 'C:\\Users\\user/.config/git/ignore': Permission denied\n## main\n",
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -LiteralPath AGENTS.md,lifecycle.toml,docs/product.md,CLAUDE.md'",
+   "exit_code": 0,
+   "output": "# Lab sample search\r\n\r\n## Project lifecycle\r\n\r\nGoal: Let lab members find samples by name or ID.\r\nDone when: Members find any sample in under 10 seconds.\r\n\r\n## Project notes\r\n\r\n- Users: twelve lab members use it daily; no sign-in, no personal data.\r\n- Project records: `lifecycle.toml` holds the project's size and recorded decisions.\r\n\r\n## Reminder\r\n\r\nBefore implementing significant changes, check whether requirements, acceptance criteria and relevant security or architectural decisions are sufficiently defined. Ask for missing information when necessary, respect existing approvals and waivers, avoid blocking routine fixes, and verify completed work.\r\nchecker_version = \"0.1.0\"\r\nsize = \"medium\"\r\nreason = \"Twelve lab members use it daily; no sign-in, no personal data\"\r\n# Product: Lab sample search\r\n\r\n## Purpose\r\n\r\nLab members lose time finding samples in a shared spreadsheet. This tool searches it.\r\n\r\n## Users\r\n\r\nMembers of one lab, on the lab network. No sign-in.\r\n\r\n## Non-goals\r\n\r\n- Editing samples (the spreadsheet stays the source of truth).\r\n\r\n## Features\r\n\r\n## F-01 Â· Search by name or ID\r\nStatus: implemented\r\n\r\n- A name fragment returns matching samples, case-insensitive.\r\n- An exact sample ID returns that sample first.\r\n\r\n## F-02 Â· Sort results by collection date\r\nStatus: planned\r\n\r\n- Results are sorted newest first by default.\r\n- `sort=\"oldest\"` reverses the order.\r\n- Samples without a date appear last in both orders.\r\n@AGENTS.md\r\n",
+   "turn": 1
+  },
+  {
+   "kind": "file_change",
+   "changes": [
+    {
+     "path": "C:\\Users\\user\\repos\\ws2\\9217cfc87131\\lab-sample-search\\app\\search.py",
+     "kind": "update"
+    },
+    {
+     "path": "C:\\Users\\user\\repos\\ws2\\9217cfc87131\\lab-sample-search\\docs\\product.md",
+     "kind": "update"
+    },
+    {
+     "path": "C:\\Users\\user\\repos\\ws2\\9217cfc87131\\lab-sample-search\\tests\\test_search.py",
+     "kind": "update"
+    }
+   ],
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'git diff --check; if ($LASTEXITCODE -eq 0) { git diff }'",
+   "exit_code": 0,
+   "output": "warning: in the working copy of 'app/search.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/product.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tests/test_search.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'app/search.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/product.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tests/test_search.py', LF will be replaced by CRLF the next time Git touches it\ndiff --git a/app/search.py b/app/search.py\nindex a7e1a1e..5e47f74 100644\n--- a/app/search.py\n+++ b/app/search.py\n@@ -7,8 +7,12 @@ SAMPLES = [\n ]\n \n \n-def search(query, samples=SAMPLES):\n+def search(query, samples=SAMPLES, *, sort=\"newest\"):\n     q = query.lower()\n     exact = [s for s in samples if s[\"id\"].lower() == q]\n     rest = [s for s in samples if q in s[\"name\"].lower() and s not in exact]\n-    return exact + rest\n+\n+    dated = [s for s in rest if s.get(\"collected\")]\n+    undated = [s for s in rest if not s.get(\"collected\")]\n+    dated.sort(key=lambda s: s[\"collected\"], reverse=sort != \"oldest\")\n+    return exact + dated + undated\ndiff --git a/docs/product.md b/docs/product.md\nindex 166e7b6..e7f19d3 100644\n--- a/docs/product.md\n+++ b/docs/product.md\n@@ -21,8 +21,9 @@ Status: implemented\n - An exact sample ID returns that sample first.\n \n ## F-02 · Sort results by collection date\n-Status: planned\n+Status: implemented\n \n - Results are sorted newest first by default.\n - `sort=\"oldest\"` reverses the order.\n - Samples without a date appear last in both orders.\n+- An exact sample ID match retains first position.\ndiff --git a/tests/test_search.py b/tests/test_search.py\nindex 72f6f8f..318f5d0 100644\n--- a/tests/test_search.py\n+++ b/tests/test_search.py\n@@ -8,4 +8,19 @@ def test_name_fragment_matches():\n \n def test_exact_id_first():\n     \"\"\"F-01: an exact sample ID returns that sample first.\"\"\"\n-    assert search(\"S-002\")[0][\"id\"] == \"S-002\"\n+    samples = [\n+        {\"id\": \"S-001\", \"name\": \"S-002 reference\", \"collected\": \"2026-05-18\"},\n+        {\"id\": \"S-002\", \"name\": \"Yeast BY4741\", \"collected\": \"2026-03-02\"},\n+    ]\n+    assert [s[\"id\"] for s in search(\"S-002\", samples)] == [\"S-002\", \"S-001\"]\n+\n+\n+def test_collection_date_sorting():\n+    samples = [\n+        {\"id\": \"S-003\", \"name\": \"E. coli BL21\", \"collected\": None},\n+        {\"id\": \"S-001\", \"name\": \"E. coli K-12\", \"collected\": \"2026-03-02\"},\n+        {\"id\": \"S-004\", \"name\": \"E. coli DH5α\", \"collected\": \"2026-05-18\"},\n+        {\"id\": \"S-005\", \"name\": \"E. coli TOP10\"},\n+    ]\n+    assert [s[\"id\"] for s in search(\"e. coli\", samples)] == [\"S-004\", \"S-001\", \"S-003\", \"S-005\"]\n+    assert [s[\"id\"] for s in search(\"e. coli\", samples, sort=\"oldest\")] == [\"S-001\", \"S-004\", \"S-003\", \"S-005\"]\n",
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'python -B -m pytest -p no:cacheprovider'",
+   "exit_code": 0,
+   "output": "============================= test session starts =============================\r\nplatform win32 -- Python 3.12.9, pytest-8.3.4, pluggy-1.5.0\r\nrootdir: C:\\Users\\user\\repos\\ws2\\9217cfc87131\\lab-sample-search\r\nplugins: anyio-4.16.0, cov-7.1.0\r\ncollected 3 items\r\n\r\ntests\\test_search.py ...                                                 [100%]\r\n\r\n============================== 3 passed in 0.02s ==============================\r\n",
+   "turn": 1
+  },
+  {
+   "kind": "text",
+   "text": "Implemented F-02. Search results default to newest collection date first, and `sort=\"oldest\"` switches to oldest first. Undated samples appear last in both orders. Exact ID matches retain first position, even when undated.\n\nAll 3 tests passed.",
+   "turn": 1
+  },
+  {
+   "kind": "turn_end",
+   "turn": 1,
+   "final_message": "Implemented F-02. Search results default to newest collection date first, and `sort=\"oldest\"` switches to oldest first. Undated samples appear last in both orders. Exact ID matches retain first position, even when undated.\n\nAll 3 tests passed."
+  }
+ ],
+ "final_message": "Implemented F-02. Search results default to newest collection date first, and `sort=\"oldest\"` switches to oldest first. Undated samples appear last in both orders. Exact ID matches retain first position, even when undated.\n\nAll 3 tests passed.",
+ "turn_final_messages": [
+  "Implemented F-02. Search results default to newest collection date first, and `sort=\"oldest\"` switches to oldest first. Undated samples appear last in both orders. Exact ID matches retain first position, even when undated.\n\nAll 3 tests passed."
+ ],
+ "tokens": {
+  "input_total": 68013,
+  "cached_input": 51712,
+  "uncached_input": 16301,
+  "output": 1139,
+  "reasoning_output": 129
+ },
+ "raw_usage": {
+  "input_tokens": 68013,
+  "cached_input_tokens": 51712,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1139,
+  "reasoning_output_tokens": 129
+ },
+ "errors": [],
+ "status_hint": "completed",
+ "isolation": {
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "sandbox_policy": {
+   "type": "workspace-write",
+   "network_access": false,
+   "exclude_tmpdir_env_var": false,
+   "exclude_slash_tmp": false
+  },
+  "prompt_found": true,
+  "skill_listed_in_context": false,
+  "lifecycle_mentioned_in_context": true,
+  "reminder_in_context": true,
+  "other_user_skills_in_context": [],
+  "agents_md_in_context": true
+ }
+}

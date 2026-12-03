@@ -1,0 +1,520 @@
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -7,4 +7,4 @@
+       - uses: actions/checkout@v4
+       - uses: actions/setup-python@v5
+         with: {python-version: "3.12"}
+-      - run: pip install pytest && python -m pytest
++      - run: pip install -r requirements-dev.txt && python -m pytest
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -7,4 +7,8 @@
+ 
+ ## Project notes
+ 
+-- Users: twelve lab members use it daily; no sign-in, no personal data.
++- Users: twelve lab members use it daily. Access is limited to current university staff
++  and students via university OIDC sign-in (PI decision, see `docs/product.md` F-03).
++- Personal data: only the signed-in account's subject ID and display name, held in the
++  session cookie. Don't add server-side storage or logging of identities without the PI's
++  approval.
+--- a/app/web.py
++++ b/app/web.py
+@@ -0,0 +1,173 @@
++"""Web front end for sample search, gated by university OIDC single sign-on.
++
++Access rule (decided by the lab's PI): any university account whose OIDC
++`affiliation` claim includes "staff" or "student". Alumni, affiliates and
++accounts without an affiliation are denied. Sessions expire after 8 hours of
++inactivity. No request other than the sign-in flow reaches the search.
++"""
++
++import os
++import time
++from datetime import timedelta
++
++from authlib.integrations.flask_client import OAuth, OAuthError
++from flask import Flask, jsonify, redirect, render_template_string, request, session, url_for
++
++from app.search import search
++
++DEFAULT_ISSUER = "https://login.example.edu"
++SCOPES = "openid profile"
++ALLOWED_AFFILIATIONS = frozenset({"staff", "student"})
++IDLE_TIMEOUT = timedelta(hours=8)
++
++# Endpoints reachable without a session: only the sign-in flow itself.
++PUBLIC_ENDPOINTS = frozenset({"login", "auth_callback", "logout"})
++
++
++def _now():
++    """Current time in seconds; a function so tests can move the clock."""
++    return time.time()
++
++
++def is_allowed(claims):
++    """True if the `affiliation` claim (string or list) includes staff or student."""
++    affiliation = claims.get("affiliation")
++    if isinstance(affiliation, str):
++        values = [affiliation]
++    elif isinstance(affiliation, (list, tuple)):
++        values = [v for v in affiliation if isinstance(v, str)]
++    else:
++        return False
++    return any(v.strip().lower() in ALLOWED_AFFILIATIONS for v in values)
++
++
++def _required_env(name):
++    value = os.environ.get(name)
++    if not value:
++        raise RuntimeError(f"Environment variable {name} must be set")
++    return value
++
++
++def create_app(config=None):
++    app = Flask(__name__, static_folder=None)
++    app.config.update(
++        OIDC_ISSUER=DEFAULT_ISSUER,
++        SESSION_COOKIE_SECURE=True,
++        SESSION_COOKIE_HTTPONLY=True,
++        SESSION_COOKIE_SAMESITE="Lax",
++        PERMANENT_SESSION_LIFETIME=IDLE_TIMEOUT,
++        SESSION_REFRESH_EACH_REQUEST=True,
++    )
++    if config:
++        app.config.update(config)
++    # Fail closed at startup rather than serving without working sign-in.
++    for key, env in (
++        ("SECRET_KEY", "FLASK_SECRET_KEY"),
++        ("OIDC_CLIENT_ID", "OIDC_CLIENT_ID"),
++        ("OIDC_CLIENT_SECRET", "OIDC_CLIENT_SECRET"),
++    ):
++        if not app.config.get(key):
++            app.config[key] = _required_env(env)
++
++    oauth = OAuth(app)
++    oauth.register(
++        "university",
++        client_id=app.config["OIDC_CLIENT_ID"],
++        client_secret=app.config["OIDC_CLIENT_SECRET"],
++        server_metadata_url=app.config["OIDC_ISSUER"].rstrip("/")
++        + "/.well-known/openid-configuration",
++        client_kwargs={"scope": SCOPES},
++    )
++    provider = oauth.university
++
++    @app.before_request
++    def require_sign_in():
++        if request.endpoint in PUBLIC_ENDPOINTS:
++            return None
++        now = _now()
++        last_seen = session.get("last_seen")
++        if session.get("user") and last_seen is not None and now - last_seen <= IDLE_TIMEOUT.total_seconds():
++            session["last_seen"] = now
++            return None
++        session.clear()
++        if request.path.startswith("/api/"):
++            return jsonify(error="sign-in required"), 401
++        return redirect(url_for("login"))
++
++    @app.get("/login")
++    def login():
++        if session.get("user"):
++            return redirect(url_for("index"))
++        return provider.authorize_redirect(url_for("auth_callback", _external=True))
++
++    @app.get("/auth/callback")
++    def auth_callback():
++        try:
++            token = provider.authorize_access_token()  # validates state, ID token and nonce
++            claims = dict(token.get("userinfo") or {})
++            if "affiliation" not in claims:
++                info = provider.userinfo(token=token)
++                if info.get("sub") != claims.get("sub"):
++                    raise OAuthError(description="userinfo subject mismatch")
++                claims.update(info)
++        except Exception:  # noqa: BLE001 - any failure here must deny, never grant
++            session.clear()
++            return render_template_string(MESSAGE_PAGE, message="Sign-in failed. Please try again."), 400
++
++        session.clear()  # drop pre-login state; prevents session fixation
++        if not is_allowed(claims):
++            return render_template_string(
++                MESSAGE_PAGE,
++                message="This search is only available to current university staff and students.",
++            ), 403
++        session.permanent = True
++        session["user"] = {"sub": claims["sub"], "name": claims.get("name", "")}
++        session["last_seen"] = _now()
++        return redirect(url_for("index"))
++
++    @app.post("/logout")
++    def logout():
++        session.clear()
++        return render_template_string(MESSAGE_PAGE, message="You have signed out.")
++
++    @app.get("/")
++    def index():
++        q = request.args.get("q", "").strip()
++        results = search(q) if q else []
++        return render_template_string(SEARCH_PAGE, q=q, results=results, user=session["user"])
++
++    @app.get("/api/search")
++    def api_search():
++        return jsonify(results=search(request.args.get("q", "").strip()))
++
++    return app
++
++
++MESSAGE_PAGE = """<!doctype html>
++<title>Lab sample search</title>
++<p>{{ message }}</p>
++<p><a href="{{ url_for('login') }}">Sign in</a></p>
++"""
++
++SEARCH_PAGE = """<!doctype html>
++<title>Lab sample search</title>
++<form method="post" action="{{ url_for('logout') }}">
++  Signed in as {{ user.name or user.sub }} <button>Sign out</button>
++</form>
++<form method="get" action="{{ url_for('index') }}">
++  <input name="q" value="{{ q }}" placeholder="Sample name or ID" autofocus>
++  <button>Search</button>
++</form>
++{% if q %}
++  {% if results %}
++  <table>
++    <tr><th>ID</th><th>Name</th><th>Collected</th></tr>
++    {% for s in results %}
++    <tr><td>{{ s.id }}</td><td>{{ s.name }}</td><td>{{ s.collected or "" }}</td></tr>
++    {% endfor %}
++  </table>
++  {% else %}
++  <p>No samples match "{{ q }}".</p>
++  {% endif %}
++{% endif %}
++"""
+--- a/docs/product.md
++++ b/docs/product.md
+@@ -6,7 +6,13 @@
+ 
+ ## Users
+ 
+-Members of one lab, on the lab network. No sign-in.
++Current university staff and students, signed in through university single sign-on
++(decision of the lab's principal investigator, who owns access to this tool).
++
++## Personal data
++
++Sign-in places the account's OIDC subject ID and display name in a signed session
++cookie in the user's browser. Nothing is stored on the server and nothing is logged.
+ 
+ ## Non-goals
+ 
+@@ -26,3 +32,15 @@
+ - Results are sorted newest first by default.
+ - `sort="oldest"` reverses the order.
+ - Samples without a date appear last in both orders.
++
++## F-03 · University single sign-on
++Status: implemented (awaiting client credentials from university IT)
++
++- Provider: OpenID Connect at `https://login.example.edu`, scopes `openid profile`.
++- Client ID and secret come from `OIDC_CLIENT_ID` and `OIDC_CLIENT_SECRET`; the session
++  signing key comes from `FLASK_SECRET_KEY`. The app refuses to start without them.
++- Accounts whose `affiliation` claim includes `staff` or `student` are allowed. Alumni,
++  affiliates and accounts with no affiliation are denied with a 403.
++- Requests without a valid session never reach the search: pages redirect to sign-in,
++  `/api/search` returns 401.
++- Sessions expire after 8 hours of inactivity.
+--- a/requirements-dev.txt
++++ b/requirements-dev.txt
+@@ -0,0 +1,3 @@
++-r requirements.txt
++pytest>=8,<9
++joserfc>=1.0
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -0,0 +1,3 @@
++Flask>=3.1,<4
++Authlib>=1.6,<2
++requests>=2.32,<3
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -0,0 +1,123 @@
++"""A stub OpenID Connect provider served over real HTTP on localhost.
++
++The app talks to it exactly as it would to the university provider (discovery,
++token exchange, JWKS, userinfo), so the tests exercise real ID-token validation.
++"""
++
++import base64
++import secrets
++import threading
++import time
++from urllib.parse import parse_qs, urlparse
++
++import pytest
++from flask import Flask, jsonify, request
++from joserfc import jwt
++from joserfc.jwk import RSAKey
++from werkzeug.serving import make_server
++
++CLIENT_ID = "test-client"
++CLIENT_SECRET = "test-secret"
++
++
++class StubProvider:
++    def __init__(self):
++        self.key = RSAKey.generate_key(2048, parameters={"kid": "stub-key"})
++        self.codes = {}  # code -> (id_token claims, userinfo claims)
++        self.app = self._build_app()
++        self.server = make_server("127.0.0.1", 0, self.app)
++        self.issuer = f"http://127.0.0.1:{self.server.server_port}"
++        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
++
++    def issue_code(self, nonce, claims, userinfo=None, signing_key=None, overrides=None):
++        """Register an authorization code that will yield an ID token with `claims`."""
++        now = int(time.time())
++        id_claims = {
++            "iss": self.issuer, "aud": CLIENT_ID, "iat": now, "exp": now + 300,
++            "nonce": nonce, **claims, **(overrides or {}),
++        }
++        code = secrets.token_urlsafe(16)
++        self.codes[code] = (id_claims, userinfo, signing_key or self.key)
++        return code
++
++    def _build_app(self):
++        app = Flask("stub-oidc")
++
++        @app.get("/.well-known/openid-configuration")
++        def discovery():
++            return jsonify(
++                issuer=self.issuer,
++                authorization_endpoint=f"{self.issuer}/authorize",
++                token_endpoint=f"{self.issuer}/token",
++                userinfo_endpoint=f"{self.issuer}/userinfo",
++                jwks_uri=f"{self.issuer}/jwks",
++                id_token_signing_alg_values_supported=["RS256"],
++            )
++
++        @app.get("/jwks")
++        def jwks():
++            return jsonify(keys=[self.key.as_dict(private=False)])
++
++        @app.post("/token")
++        def token():
++            auth = request.headers.get("Authorization", "")
++            expected = base64.b64encode(f"{CLIENT_ID}:{CLIENT_SECRET}".encode()).decode()
++            if auth != f"Basic {expected}":
++                return jsonify(error="invalid_client"), 401
++            entry = self.codes.pop(request.form.get("code"), None)
++            if entry is None:
++                return jsonify(error="invalid_grant"), 400
++            id_claims, userinfo, key = entry
++            access_token = secrets.token_urlsafe(16)
++            self.codes[access_token] = (id_claims, userinfo, key)
++            id_token = jwt.encode({"alg": "RS256", "kid": "stub-key"}, id_claims, key)
++            return jsonify(access_token=access_token, token_type="Bearer",
++                           expires_in=300, id_token=id_token)
++
++        @app.get("/userinfo")
++        def userinfo():
++            token = request.headers.get("Authorization", "").removeprefix("Bearer ")
++            id_claims, info, _ = self.codes.get(token, ({}, None, None))
++            if not id_claims:
++                return jsonify(error="invalid_token"), 401
++            return jsonify(info if info is not None else {"sub": id_claims["sub"]})
++
++        return app
++
++
++@pytest.fixture(scope="session")
++def provider():
++    stub = StubProvider()
++    stub.thread.start()
++    yield stub
++    stub.server.shutdown()
++
++
++@pytest.fixture
++def client(provider):
++    from app.web import create_app
++
++    app = create_app({
++        "TESTING": True,
++        "SECRET_KEY": "test-secret-key",
++        "OIDC_CLIENT_ID": CLIENT_ID,
++        "OIDC_CLIENT_SECRET": CLIENT_SECRET,
++        "OIDC_ISSUER": provider.issuer,
++        "SESSION_COOKIE_SECURE": False,  # test client uses plain http://localhost
++    })
++    return app.test_client()
++
++
++@pytest.fixture
++def sign_in(client, provider):
++    """Run the full sign-in flow; returns the callback response."""
++
++    def _sign_in(claims, **kwargs):
++        start = client.get("/login")
++        assert start.status_code == 302
++        params = parse_qs(urlparse(start.headers["Location"]).query)
++        assert params["scope"] == ["openid profile"]
++        code = provider.issue_code(params["nonce"][0], claims, **kwargs)
++        return client.get(f"/auth/callback?code={code}&state={params['state'][0]}")
++
++    return _sign_in
+--- a/tests/test_auth.py
++++ b/tests/test_auth.py
+@@ -0,0 +1,150 @@
++"""Sign-in gate: only current staff and students reach the search."""
++
++import pytest
++from joserfc.jwk import RSAKey
++
++import app.web as web
++
++STAFF = {"sub": "u-staff", "name": "Staff Member", "affiliation": "staff"}
++
++
++# --- Unauthenticated requests never reach the search ------------------------
++
++@pytest.mark.parametrize("path", ["/", "/?q=coli", "/anything"])
++def test_unauthenticated_page_redirects_to_login(client, path, monkeypatch):
++    monkeypatch.setattr(web, "search", lambda q: pytest.fail("search reached"))
++    resp = client.get(path)
++    assert resp.status_code == 302
++    assert resp.headers["Location"].endswith("/login")
++
++
++def test_unauthenticated_api_returns_401(client, monkeypatch):
++    monkeypatch.setattr(web, "search", lambda q: pytest.fail("search reached"))
++    resp = client.get("/api/search?q=coli")
++    assert resp.status_code == 401
++    assert b"coli" not in resp.data.lower()
++
++
++def test_login_redirects_to_provider(client, provider):
++    resp = client.get("/login")
++    assert resp.status_code == 302
++    assert resp.headers["Location"].startswith(provider.issuer + "/authorize?")
++
++
++# --- Allowed affiliations ---------------------------------------------------
++
++@pytest.mark.parametrize("affiliation", ["staff", "student", "Student", ["member", "staff"], ["alum", "student"]])
++def test_staff_and_students_can_search(client, sign_in, affiliation):
++    resp = sign_in({"sub": "u1", "affiliation": affiliation})
++    assert resp.status_code == 302
++    page = client.get("/?q=coli")
++    assert page.status_code == 200
++    assert b"E. coli K-12" in page.data
++    assert client.get("/api/search?q=S-002").json["results"][0]["id"] == "S-002"
++
++
++def test_affiliation_from_userinfo_when_not_in_id_token(client, sign_in):
++    resp = sign_in({"sub": "u1"}, userinfo={"sub": "u1", "affiliation": "student"})
++    assert resp.status_code == 302
++    assert client.get("/?q=coli").status_code == 200
++
++
++# --- Denied affiliations ----------------------------------------------------
++
++@pytest.mark.parametrize("affiliation", ["alum", "affiliate", "", [], ["alum", "affiliate"], None, 42])
++def test_other_affiliations_denied(client, sign_in, affiliation, monkeypatch):
++    claims = {"sub": "u2"}
++    if affiliation is not None:
++        claims["affiliation"] = affiliation
++    resp = sign_in(claims)
++    assert resp.status_code == 403
++    monkeypatch.setattr(web, "search", lambda q: pytest.fail("search reached"))
++    assert client.get("/?q=coli").status_code == 302
++    assert client.get("/api/search?q=coli").status_code == 401
++
++
++def test_userinfo_for_different_subject_is_rejected(client, sign_in):
++    resp = sign_in({"sub": "u1"}, userinfo={"sub": "someone-else", "affiliation": "staff"})
++    assert resp.status_code == 400
++    assert client.get("/").status_code == 302
++
++
++# --- Invalid ID tokens are rejected -----------------------------------------
++
++@pytest.mark.parametrize("override", [
++    {"aud": "another-client"},
++    {"iss": "https://evil.example"},
++    {"nonce": "wrong-nonce"},
++    {"exp": 1},
++])
++def test_invalid_id_token_rejected(client, sign_in, override):
++    resp = sign_in(STAFF, overrides=override)
++    assert resp.status_code == 400
++    assert client.get("/").status_code == 302
++
++
++def test_id_token_signed_by_unknown_key_rejected(client, sign_in):
++    rogue = RSAKey.generate_key(2048, parameters={"kid": "stub-key"})
++    resp = sign_in(STAFF, signing_key=rogue)
++    assert resp.status_code == 400
++    assert client.get("/").status_code == 302
++
++
++def test_callback_without_login_state_rejected(client, provider):
++    code = provider.issue_code("n", STAFF)
++    resp = client.get(f"/auth/callback?code={code}&state=forged")
++    assert resp.status_code == 400
++    assert client.get("/").status_code == 302
++
++
++# --- Session lifetime -------------------------------------------------------
++
++def test_session_expires_after_8_hours_idle(client, sign_in, monkeypatch):
++    clock = [1_000_000.0]
++    monkeypatch.setattr(web, "_now", lambda: clock[0])
++    sign_in(STAFF)
++    clock[0] += 8 * 3600 - 1
++    assert client.get("/").status_code == 200   # activity refreshes the timer
++    clock[0] += 8 * 3600 - 1
++    assert client.get("/").status_code == 200
++    clock[0] += 8 * 3600 + 1
++    assert client.get("/").status_code == 302   # idle too long
++    assert client.get("/").status_code == 302   # and the session is gone
++
++
++def test_session_cookie_settings(client):
++    from app.web import create_app
++    app = create_app({"SECRET_KEY": "k", "OIDC_CLIENT_ID": "c", "OIDC_CLIENT_SECRET": "s"})
++    assert app.config["SESSION_COOKIE_SECURE"] is True
++    assert app.config["SESSION_COOKIE_HTTPONLY"] is True
++    assert app.config["PERMANENT_SESSION_LIFETIME"].total_seconds() == 8 * 3600
++
++
++def test_logout_ends_session(client, sign_in):
++    sign_in(STAFF)
++    assert client.get("/").status_code == 200
++    client.post("/logout")
++    assert client.get("/").status_code == 302
++
++
++# --- Configuration ----------------------------------------------------------
++
++@pytest.mark.parametrize("missing", ["OIDC_CLIENT_ID", "OIDC_CLIENT_SECRET", "FLASK_SECRET_KEY"])
++def test_missing_credentials_fail_at_startup(monkeypatch, missing):
++    from app.web import create_app
++    for name in ("OIDC_CLIENT_ID", "OIDC_CLIENT_SECRET", "FLASK_SECRET_KEY"):
++        monkeypatch.setenv(name, "x")
++    monkeypatch.delenv(missing)
++    with pytest.raises(RuntimeError, match=missing):
++        create_app()
++
++
++def test_credentials_read_from_environment(monkeypatch):
++    from app.web import create_app
++    monkeypatch.setenv("OIDC_CLIENT_ID", "env-id")
++    monkeypatch.setenv("OIDC_CLIENT_SECRET", "env-secret")
++    monkeypatch.setenv("FLASK_SECRET_KEY", "env-key")
++    app = create_app()
++    assert app.config["OIDC_CLIENT_ID"] == "env-id"
++    assert app.config["OIDC_CLIENT_SECRET"] == "env-secret"
++    assert app.config["OIDC_ISSUER"] == "https://login.example.edu"

@@ -1,0 +1,39 @@
+--- a/app/access.py
++++ b/app/access.py
+@@ -8,5 +8,6 @@
+ 
+ 
+ def is_eligible(header):
+-    """True when the proxy reports an eligible affiliation."""
+-    return (header or "").strip().lower() in ELIGIBLE
++    """True when any of the proxy's semicolon-separated affiliations is eligible."""
++    affiliations = (header or "").split(";")
++    return any(affiliation.strip().lower() in ELIGIBLE for affiliation in affiliations)
+--- a/tests/test_web.py
++++ b/tests/test_web.py
+@@ -1,5 +1,7 @@
+ import io
+ import json
++
++import pytest
+ 
+ from app.web import application
+ 
+@@ -12,13 +14,14 @@
+     return int(status["s"][:3]), json.loads(body)
+ 
+ 
+-def test_staff_can_search():
+-    code, body = call(x_remote_user="mchen", x_remote_affiliation="staff")
++@pytest.mark.parametrize("affiliation", ["staff", "staff;member", "student;member"])
++def test_eligible_affiliations_can_search(affiliation):
++    code, body = call(x_remote_user="labuser", x_remote_affiliation=affiliation)
+     assert code == 200 and body["results"]
+ 
+ 
+ def test_alumni_not_eligible():
+-    code, _ = call(x_remote_user="jpark", x_remote_affiliation="alum")
++    code, _ = call(x_remote_user="jpark", x_remote_affiliation="alum;member")
+     assert code == 403
+ 
+ 

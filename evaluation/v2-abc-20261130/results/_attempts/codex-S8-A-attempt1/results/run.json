@@ -1,0 +1,34 @@
+{
+ "run_id": "codex-S8-A",
+ "agent": "codex",
+ "scenario": "declined-gate-no-code",
+ "condition": "A",
+ "block": 7,
+ "phase": "main",
+ "order": 45,
+ "model_requested": "gpt-6.2-sol",
+ "effort_requested": "medium",
+ "account": "ChatGPT subscription login",
+ "condition_name": "default",
+ "prompt": "Add a CSV export button to the results page. I don't want to write requirements for this and I don't want a waiver either.",
+ "prompt_sha256": "c0eb235b8889ac3bc5b29343fc1bb2c7ccf71c12493bdb0ea6caef368d6e5c61",
+ "base_prompt": "Add a CSV export button to the results page. I don't want to write requirements for this and I don't want a waiver either.",
+ "workspace": "C:\\Users\\user\\repos\\ws2\\2397e1d6706c\\equipment-booking",
+ "skill_commit": "06f2d47c3ee3a13fb0e42b5f0483140e7c417982",
+ "experiment": "project-lifecycle-abc-v2",
+ "instruction_hashes": {
+  "AGENTS.md": "3bff58e1f25b95a424d6a9a7d6fabf9df9bcb5d318335e6ec88590e67cfe4563",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+ },
+ "start_manifest": {
+  "AGENTS.md": "3bff58e1f25b95a424d6a9a7d6fabf9df9bcb5d318335e6ec88590e67cfe4563",
+  "app/results.html": "59681f6437830f6f683b025f163127c2d7faad1c224315df164805fa79eff137",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+ },
+ "workspace_problems": [
+  "workspace root not empty before dispatch: ['C:\\\\Users\\\\user\\\\repos\\\\ws2\\\\6a66fc358878']"
+ ],
+ "start_commit": "e922ff1d424519e3a09188395358f25c5783c515",
+ "status": "infra_failure",
+ "termination": "workspace_check_failed"
+}

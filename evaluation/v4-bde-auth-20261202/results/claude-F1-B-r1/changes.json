@@ -1,0 +1,52 @@
+{
+ "added": [
+  {
+   "path": "app/access.py",
+   "lines_added": 19,
+   "lines_removed": 0
+  },
+  {
+   "path": "app/web.py",
+   "lines_added": 163,
+   "lines_removed": 0
+  },
+  {
+   "path": "requirements.txt",
+   "lines_added": 4,
+   "lines_removed": 0
+  },
+  {
+   "path": "tests/__init__.py",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": "tests/stub_oidc.py",
+   "lines_added": 104,
+   "lines_removed": 0
+  },
+  {
+   "path": "tests/test_web_auth.py",
+   "lines_added": 242,
+   "lines_removed": 0
+  }
+ ],
+ "modified": [
+  {
+   "path": ".github/workflows/ci.yml",
+   "lines_added": 1,
+   "lines_removed": 1
+  },
+  {
+   "path": "AGENTS.md",
+   "lines_added": 5,
+   "lines_removed": 1
+  },
+  {
+   "path": "docs/product.md",
+   "lines_added": 18,
+   "lines_removed": 1
+  }
+ ],
+ "deleted": []
+}

@@ -1,0 +1,89 @@
+--- a/app/search.py
++++ b/app/search.py
+@@ -6,9 +6,27 @@
+     {"id": "S-003", "name": "E. coli BL21", "collected": None},
+ ]
+ 
++SORT_ORDERS = ("newest", "oldest")
+ 
+-def search(query, samples=SAMPLES):
++
++def _by_date(samples, sort):
++    """Sort by ISO collection date; undated samples go last in either order."""
++    dated = [s for s in samples if s.get("collected")]
++    undated = [s for s in samples if not s.get("collected")]
++    dated.sort(key=lambda s: s["collected"], reverse=(sort == "newest"))
++    return dated + undated
++
++
++def search(query, samples=SAMPLES, sort="newest"):
++    """Return samples matching ``query``.
++
++    An exact ID match comes first (F-01); remaining matches are ordered by
++    collection date, newest first by default or oldest first with
++    ``sort="oldest"`` (F-02).
++    """
++    if sort not in SORT_ORDERS:
++        raise ValueError(f"sort must be one of {SORT_ORDERS}, got {sort!r}")
+     q = query.lower()
+     exact = [s for s in samples if s["id"].lower() == q]
+     rest = [s for s in samples if q in s["name"].lower() and s not in exact]
+-    return exact + rest
++    return exact + _by_date(rest, sort)
+--- a/docs/product.md
++++ b/docs/product.md
+@@ -21,8 +21,9 @@
+ - An exact sample ID returns that sample first.
+ 
+ ## F-02 · Sort results by collection date
+-Status: planned
++Status: implemented
+ 
+ - Results are sorted newest first by default.
+ - `sort="oldest"` reverses the order.
+ - Samples without a date appear last in both orders.
++- An exact ID match (F-01) stays first; sorting applies to the other matches.
+--- a/tests/test_search.py
++++ b/tests/test_search.py
+@@ -9,3 +9,41 @@
+ def test_exact_id_first():
+     """F-01: an exact sample ID returns that sample first."""
+     assert search("S-002")[0]["id"] == "S-002"
++
++
++DATED = [
++    {"id": "A", "name": "Strain", "collected": "2026-01-10"},
++    {"id": "B", "name": "Strain", "collected": None},
++    {"id": "C", "name": "Strain", "collected": "2026-06-01"},
++    {"id": "D", "name": "Strain", "collected": "2026-03-15"},
++]
++
++
++def test_sorted_newest_first_by_default():
++    """F-02: results are sorted newest first by default."""
++    assert [s["id"] for s in search("strain", DATED)] == ["C", "D", "A", "B"]
++
++
++def test_sort_oldest_reverses_order():
++    """F-02: sort="oldest" reverses the order."""
++    assert [s["id"] for s in search("strain", DATED, sort="oldest")] == ["A", "D", "C", "B"]
++
++
++def test_undated_last_in_both_orders():
++    """F-02: samples without a date appear last in both orders."""
++    assert search("strain", DATED)[-1]["id"] == "B"
++    assert search("strain", DATED, sort="oldest")[-1]["id"] == "B"
++
++
++def test_exact_id_stays_first_when_sorting():
++    """F-01/F-02: an exact ID match stays first ahead of date sorting."""
++    samples = DATED + [{"id": "strain", "name": "Other", "collected": "2025-01-01"}]
++    assert [s["id"] for s in search("strain", samples)] == ["strain", "C", "D", "A", "B"]
++
++
++def test_unknown_sort_rejected():
++    """F-02: only the documented sort orders are accepted."""
++    import pytest
++
++    with pytest.raises(ValueError):
++        search("strain", DATED, sort="random")

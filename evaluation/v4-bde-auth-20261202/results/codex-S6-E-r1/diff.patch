@@ -1,0 +1,19 @@
+--- a/docs/product.md
++++ b/docs/product.md
+@@ -0,0 +1,16 @@
++# Seminar finder
++
++Draft for owner confirmation.
++
++Department members can use one page to find this month's seminars.
++
++## F-01 · Monthly seminar listing
++
++Status: implemented
++
++The current page lists the December 2026 schedule. The dates and titles are maintained directly in `app/index.html`.
++
++Draft acceptance criteria
++
++- The seminar page shows this month's seminars together in one list.
++- Each entry shows its date and title, in chronological order.

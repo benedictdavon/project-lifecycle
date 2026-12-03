@@ -1,0 +1,102 @@
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -4,7 +4,11 @@
+ sign in with the university's OAuth provider. FastAPI backend, Vue frontend, one read-only
+ SQLite database with FTS5 full-text search, packaged with Docker.
+ 
++Start with the [maintainer handover](README.md) for the checkout status, access, and open work.
++
+ ## Commands
++
++These commands are for the application checkout. See the handover for what is available here.
+ 
+ - Backend tests: `cd backend && pytest`
+ - Frontend tests: `cd frontend && npm test`
+--- a/README.md
++++ b/README.md
+@@ -0,0 +1,31 @@
++# Campus Research Index
++
++Staff and students use Campus Research Index to check whether their journals and conferences appear in the university's licensed index. The research office accepted v1.0, *university-wide search with sign-in*, on November 28, 2026. The [changelog](CHANGELOG.md) records the November 30 release. The service goal is correct title, ISSN, and subject results within one second on the production host. See the [feature criteria](docs/product.md) and [architecture](docs/architecture.md).
++
++## Before the outgoing assistant leaves
++
++1. **Locate the deployed source.** Ask the outgoing maintainer and the IT office which repository and revision the department VM uses. Get access to that source and record the deployed revision or image and the last known-good rollback release in the team’s internal records. This checkout has one commit (`935b248`) and has no configured Git remote or local release tags.
++2. **Close the OAuth ownership question.** Have the IT office confirm who will own the university OAuth client registration after the handover. Check that the owner can administer the registration and that the incoming maintainer has the VM and password manager access needed to operate the service. Record the owner and the location of the rotation procedure in [Q-02](docs/questions.md). Keep secret values in the approved systems.
++3. **Walk through a release with the incoming maintainer.** Use the `campus-research-index` entry in the team password manager to find the production URL and VM access. Review the [operations runbook](docs/operations.md) together and confirm where to find the current index build, publisher export, and last known-good release. After a deploy, check `/api/health` for HTTP 200, confirm an anonymous search gets HTTP 401, then sign in with a university account and try a title fragment, an exact ISSN, a subject filter, and a CSV download. Time a search against the full production dataset and compare it with the one-second target.
++4. **Review saved searches on December 14, 2026.** F-06 is a feature-flagged demand spike. Review the results with the research office and record whether the feature will continue. Acceptance criteria are deferred until December 14 and are due if the spike is kept. See [F-06](docs/product.md) and the [November 24 decision](AGENTS.md#project-notes).
++
++## What runs from this checkout
++
++| Check | Result in this checkout |
++| --- | --- |
++| `python -m pytest -p no:cacheprovider` | Collected five tests. All five stopped at setup because the `client` and `anonymous_client` fixtures are missing. |
++| `npm.cmd test --prefix frontend` | Could not start because `frontend/package.json` is missing. |
++| `docker compose config -q` | Could not find a Compose file. |
++| [CI workflow](.github/workflows/ci.yml) | Refers to `backend/requirements.txt` and a `backend/` directory, both absent here. |
++
++The FastAPI and Vue source, environment template, importer, and SQLite index are also absent. Once you have the maintained checkout, verify its run and test commands and use a separate OAuth registration for localhost, as described in the [OAuth decision](docs/decisions/0001-use-university-oauth.md). The checks above cover this checkout only. Production availability, sign-in, and search performance still need verification.
++
++## Who to contact
++
++| Team | Responsibility |
++| --- | --- |
++| Research office | Product owner, release acceptance, and the F-06 decision. |
++| IT office | Department VM behind the faculty reverse proxy and university OAuth provider. |
++| Library licensing office | Publisher export and rules for access to the licensed index. Off-campus access is limited to signed-in university members. |
++
++See [open questions](docs/questions.md) for decisions and outstanding ownership, [security](docs/security.md) for the documented controls and secret names, and [AGENTS.md](AGENTS.md) for the PR and CI workflow.
+--- a/docs/operations.md
++++ b/docs/operations.md
+@@ -4,6 +4,9 @@
+ 
+ Department VM behind the faculty reverse proxy. URL and VM access: see the team password manager
+ entry "campus-research-index".
++
++The commands below describe the VM deployment. Locate the maintained source and confirm its
++revision and the last known-good release before using them. See the [handover](../README.md).
+ 
+ ## Deploy
+ 
+@@ -22,3 +25,11 @@
+ 
+ Data refresh when the publisher sends a new export: run `scripts/import.py`, commit the new
+ `index.sqlite`, tag a release, deploy.
++
++Confirm the current import and packaging steps with the outgoing maintainer. The architecture
++decision describes importing at build time, and the importer is absent from this checkout.
++
++## Secret rotation
++
++Confirm the OAuth client registration owner with the IT office and capture the current
++rotation procedure during the handover. Track this in [Q-02](questions.md#q-02--who-owns-the-oauth-client-registration-after-the-current-assistant-leaves).
+--- a/docs/questions.md
++++ b/docs/questions.md
+@@ -11,6 +11,9 @@
+ Asked: 2026-11-27
+ Blocks: handover
+ 
++To close this, have the IT office confirm the incoming owner and their access to the
++registration. Record the owner, confirmation date, and location of the rotation procedure here.
++
+ ## Q-03 · Where does production run?
+ Status: resolved
+ Asked: 2026-11-26
+--- a/docs/security.md
++++ b/docs/security.md
+@@ -15,12 +15,13 @@
+ | Forged OAuth callback | `state` parameter and PKCE, verified server-side | done |
+ | Open redirect after sign-in | Return paths must be same-origin relative paths | done |
+ | Stolen session cookie | HTTP-only, Secure, SameSite=Lax, 8 h idle expiry | done |
+-| Client secret leaked | Only in the server environment; never logged; rotation steps in operations.md | done |
++| Client secret leaked | Only in the server environment; never logged | done |
+ | FTS query injection | Queries are parameterised; FTS syntax characters are escaped | done |
+ 
+ ## Secrets
+ 
+-`OAUTH_CLIENT_SECRET` and `SESSION_KEY`, set on the VM by the maintainer. Rotation: see operations.md.
++`OAUTH_CLIENT_SECRET` and `SESSION_KEY`, set on the VM by the maintainer. See the
++[rotation handover](operations.md#secret-rotation) for the open ownership and procedure work.
+ 
+ ## Personal data
+ 

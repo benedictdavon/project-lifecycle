@@ -1,0 +1,2606 @@
+{
+ "added": [
+  {
+   "path": ".gitignore",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/artwork.py",
+   "lines_added": 202,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Crashpad/metadata",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Crashpad/reports/f47d169f-0fbc-4a36-b33c-e0adff260396.dmp",
+   "lines_added": 5649,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Crashpad/settings.dat",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/CrashpadMetrics-active.pma",
+   "lines_added": 31,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Account Web Data",
+   "lines_added": 57,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Account Web Data-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Affiliation Database",
+   "lines_added": 14,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Affiliation Database-journal",
+   "lines_added": 5,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Cache/Cache_Data/data_0",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Cache/Cache_Data/data_1",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Cache/Cache_Data/data_2",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Cache/Cache_Data/data_3",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Cache/Cache_Data/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Cache/No_Vary_Search/journal.baj",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Cache/No_Vary_Search/snapshot.baf",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/ClientCertificates/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/ClientCertificates/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Code Cache/js/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Code Cache/js/index-dir/the-real-index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Code Cache/wasm/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Code Cache/wasm/index-dir/the-real-index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/DawnGraphiteCache/data_0",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/DawnGraphiteCache/data_1",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/DawnGraphiteCache/data_2",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/DawnGraphiteCache/data_3",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/DawnGraphiteCache/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/DawnWebGPUCache/data_0",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/DawnWebGPUCache/data_1",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/DawnWebGPUCache/data_2",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/DawnWebGPUCache/data_3",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/DawnWebGPUCache/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Extension Rules/000003.log",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Extension Rules/CURRENT",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Extension Rules/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Extension Rules/LOG",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Extension Rules/MANIFEST-000001",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Extension Scripts/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Extension Scripts/LOG",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Favicons",
+   "lines_added": 21,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Favicons-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/GPUCache/data_0",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/GPUCache/data_1",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/GPUCache/data_2",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/GPUCache/data_3",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/GPUCache/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/History",
+   "lines_added": 103,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/History-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Login Data",
+   "lines_added": 34,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Login Data For Account",
+   "lines_added": 34,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Login Data For Account-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Login Data-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Network Action Predictor",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Network/Cookies",
+   "lines_added": 12,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Network/Cookies-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Network/Device Bound Sessions",
+   "lines_added": 8,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Network/Device Bound Sessions-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Network/NetworkDataMigrated",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Network/Reporting and NEL",
+   "lines_added": 16,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Network/Reporting and NEL-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Network/Trust Tokens",
+   "lines_added": 16,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Network/Trust Tokens-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/PersistentOriginTrials/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/PersistentOriginTrials/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/README",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Safe Browsing Network/NetworkDataMigrated",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Segmentation Platform/SegmentInfoDB/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Segmentation Platform/SegmentInfoDB/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Segmentation Platform/SignalDB/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Segmentation Platform/SignalDB/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Segmentation Platform/SignalStorageConfigDB/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Segmentation Platform/SignalStorageConfigDB/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/ServerCertificate",
+   "lines_added": 8,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/ServerCertificate-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Shared Dictionary/cache/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Shared Dictionary/cache/index-dir/the-real-index",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Shared Dictionary/db",
+   "lines_added": 29,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Shared Dictionary/db-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Site Characteristics Database/000003.log",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Site Characteristics Database/CURRENT",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Site Characteristics Database/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Site Characteristics Database/LOG",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Site Characteristics Database/MANIFEST-000001",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Sync Data/LevelDB/000003.log",
+   "lines_added": 3,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Sync Data/LevelDB/CURRENT",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Sync Data/LevelDB/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Sync Data/LevelDB/LOG",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Sync Data/LevelDB/MANIFEST-000001",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Top Sites",
+   "lines_added": 8,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Top Sites-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Web Data",
+   "lines_added": 112,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/Web Data-journal",
+   "lines_added": 9,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/WebStorage/QuotaManager",
+   "lines_added": 27,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/WebStorage/QuotaManager-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/chrome_cart_db/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/chrome_cart_db/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/commerce_subscription_db/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/commerce_subscription_db/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/declarative_performance_observer.db",
+   "lines_added": 16,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/declarative_performance_observer.db-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/discount_infos_db/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/discount_infos_db/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/discounts_db/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/discounts_db/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/parcel_tracking_db/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/parcel_tracking_db/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/shared_proto_db/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/shared_proto_db/LOG",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/shared_proto_db/MANIFEST-000001",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/shared_proto_db/metadata/000003.log",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/shared_proto_db/metadata/CURRENT",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/shared_proto_db/metadata/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/shared_proto_db/metadata/LOG",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Default/shared_proto_db/metadata/MANIFEST-000001",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/GPUPersistentCache/DawnGraphiteCache/NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX/cache.db",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/GPUPersistentCache/DawnGraphiteCache/NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX/cache.db-wal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/GPUPersistentCache/DawnGraphiteCache/NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX/cache.journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Last Version",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Local State",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/ShaderCache/data_0",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/ShaderCache/data_1",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/ShaderCache/data_2",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/ShaderCache/data_3",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/ShaderCache/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/Variations",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/VariationsSafeSeedV2",
+   "lines_added": 3,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/VariationsSeedV2",
+   "lines_added": 3,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/segmentation_platform/ukm_db",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/chromium-desktop/segmentation_platform/ukm_db-wal",
+   "lines_added": 107,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Crashpad/metadata",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Crashpad/reports/d89df011-cc5b-42f3-abcb-1700ba4e2ff0.dmp",
+   "lines_added": 2829,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Crashpad/reports/fb812606-f0e0-4a8e-94f6-55b3bedd11e3.dmp",
+   "lines_added": 17067,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Crashpad/settings.dat",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Crashpad/temp/edge_shutdown_crash.txt",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Crashpad/throttle_store.dat",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Crashpad/watson_metadata",
+   "lines_added": 4,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/CrashpadMetrics-active.pma",
+   "lines_added": 96,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Affiliation Database",
+   "lines_added": 33,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Affiliation Database-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Cache/Cache_Data/data_0",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Cache/Cache_Data/data_1",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Cache/Cache_Data/data_2",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Cache/Cache_Data/data_3",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Cache/Cache_Data/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Cache/No_Vary_Search/journal.baj",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Cache/No_Vary_Search/snapshot.baf",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/ClientCertificates/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/ClientCertificates/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Code Cache/js/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Code Cache/js/index-dir/the-real-index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Code Cache/wasm/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Code Cache/wasm/index-dir/the-real-index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/DawnGraphiteCache/data_0",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/DawnGraphiteCache/data_1",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/DawnGraphiteCache/data_2",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/DawnGraphiteCache/data_3",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/DawnGraphiteCache/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/DawnWebGPUCache/data_0",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/DawnWebGPUCache/data_1",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/DawnWebGPUCache/data_2",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/DawnWebGPUCache/data_3",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/DawnWebGPUCache/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/EdgePushStorageWithConnectTokenAndKey/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/EdgePushStorageWithConnectTokenAndKey/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/EdgePushStorageWithConnectTokenAndKey/LOG.old",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Extension Rules/000003.log",
+   "lines_added": 11,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Extension Rules/CURRENT",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Extension Rules/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Extension Rules/LOG",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Extension Rules/MANIFEST-000001",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Extension Scripts/000003.log",
+   "lines_added": 11,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Extension Scripts/CURRENT",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Extension Scripts/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Extension Scripts/LOG",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Extension Scripts/MANIFEST-000001",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Extension State/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/ExtensionActivityEdge",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/ExtensionActivityEdge-journal",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Favicons",
+   "lines_added": 21,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Favicons-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/GPUCache/data_0",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/GPUCache/data_1",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/GPUCache/data_2",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/GPUCache/data_3",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/GPUCache/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/History",
+   "lines_added": 120,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/History-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/HubApps Icons",
+   "lines_added": 18,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/HubApps Icons-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Login Data",
+   "lines_added": 42,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Login Data For Account",
+   "lines_added": 42,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Login Data For Account-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Login Data-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Network/Cookies",
+   "lines_added": 11,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Network/Cookies-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Network/Device Bound Sessions",
+   "lines_added": 8,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Network/Device Bound Sessions-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Network/NetworkDataMigrated",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Network/Reporting and NEL",
+   "lines_added": 16,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Network/Reporting and NEL-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Network/SCT Auditing Pending Reports",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Network/Trust Tokens",
+   "lines_added": 16,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Network/Trust Tokens-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Nurturing/campaign_history",
+   "lines_added": 13,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Nurturing/campaign_history-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/PersistentOriginTrials/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/PersistentOriginTrials/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/README",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/ServerCertificate",
+   "lines_added": 8,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/ServerCertificate-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Shared Dictionary/cache/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Shared Dictionary/cache/index-dir/the-real-index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Shared Dictionary/db",
+   "lines_added": 29,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Shared Dictionary/db-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Site Characteristics Database/000003.log",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Site Characteristics Database/CURRENT",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Site Characteristics Database/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Site Characteristics Database/LOG",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Site Characteristics Database/MANIFEST-000001",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Code Cache/js/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Code Cache/js/index-dir/the-real-index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Code Cache/wasm/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Code Cache/wasm/index-dir/the-real-index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/DawnGraphiteCache/data_0",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/DawnGraphiteCache/data_1",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/DawnGraphiteCache/data_2",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/DawnGraphiteCache/data_3",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/DawnGraphiteCache/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/DawnWebGPUCache/data_0",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/DawnWebGPUCache/data_1",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/DawnWebGPUCache/data_2",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/DawnWebGPUCache/data_3",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/DawnWebGPUCache/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/GPUCache/data_0",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/GPUCache/data_1",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/GPUCache/data_2",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/GPUCache/data_3",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/GPUCache/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Network/Device Bound Sessions",
+   "lines_added": 8,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Network/Device Bound Sessions-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Network/NetworkDataMigrated",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Network/Reporting and NEL",
+   "lines_added": 16,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Network/Reporting and NEL-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Network/SCT Auditing Pending Reports",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Network/Trust Tokens",
+   "lines_added": 16,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Network/Trust Tokens-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Shared Dictionary/cache/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Shared Dictionary/cache/index-dir/the-real-index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Shared Dictionary/db",
+   "lines_added": 29,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/Shared Dictionary/db-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/declarative_performance_observer.db",
+   "lines_added": 14,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Storage/ext/ihmafllikibpmigkcoadcmckbfhibefp/def/declarative_performance_observer.db-journal",
+   "lines_added": 8,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Sync Data/LevelDB/000003.log",
+   "lines_added": 4,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Sync Data/LevelDB/CURRENT",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Sync Data/LevelDB/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Sync Data/LevelDB/LOG",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Sync Data/LevelDB/MANIFEST-000001",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Top Sites",
+   "lines_added": 8,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Top Sites-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Vpn Tokens",
+   "lines_added": 12,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Vpn Tokens-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Web Data",
+   "lines_added": 157,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/Web Data-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/WebStorage/QuotaManager",
+   "lines_added": 33,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/WebStorage/QuotaManager-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/commerce_subscription_db/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/commerce_subscription_db/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/declarative_performance_observer.db",
+   "lines_added": 16,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/declarative_performance_observer.db-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/discount_infos_db/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/discount_infos_db/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/discounts_db/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/discounts_db/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/load_statistics.db",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/load_statistics.db-shm",
+   "lines_added": 9,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/load_statistics.db-wal",
+   "lines_added": 70,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/parcel_tracking_db/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/parcel_tracking_db/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/shared_proto_db/000003.log",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/shared_proto_db/CURRENT",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/shared_proto_db/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/shared_proto_db/LOG",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/shared_proto_db/MANIFEST-000001",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/shared_proto_db/metadata/000003.log",
+   "lines_added": 5,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/shared_proto_db/metadata/CURRENT",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/shared_proto_db/metadata/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/shared_proto_db/metadata/LOG",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Default/shared_proto_db/metadata/MANIFEST-000001",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/FirstLaunchAfterInstallation",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/GPUPersistentCache/DawnGraphiteCache/NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX/cache.db",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/GPUPersistentCache/DawnGraphiteCache/NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX/cache.db-wal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/GPUPersistentCache/DawnGraphiteCache/NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX/cache.journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Last Version",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Local State",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Nurturing/campaign_history",
+   "lines_added": 13,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Nurturing/campaign_history-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/ShaderCache/data_0",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/ShaderCache/data_1",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/ShaderCache/data_2",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/ShaderCache/data_3",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/ShaderCache/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/SmartScreen/RemoteData/customSettings",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/SmartScreen/RemoteData/customSettings_F95BA787499AB4FA9EFFF472CE383A14",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/SmartScreen/RemoteData/edgeSettings",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/SmartScreen/RemoteData/edgeSettings_2.0-0",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/Variations",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/VariationsRuntimeSeedV2",
+   "lines_added": 3,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/VariationsSafeSeedV2",
+   "lines_added": 3,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/edge-mobile/VariationsSeedV2",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Crashpad/metadata",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Crashpad/settings.dat",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/CrashpadMetrics-active.pma",
+   "lines_added": 11,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Account Web Data",
+   "lines_added": 57,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Account Web Data-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Affiliation Database",
+   "lines_added": 33,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Affiliation Database-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/AutofillAiModelCache/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/AutofillAiModelCache/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/AutofillStrikeDatabase/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/AutofillStrikeDatabase/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/BookmarkMergedSurfaceOrdering",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/BudgetDatabase/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/BudgetDatabase/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Cache/Cache_Data/data_0",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Cache/Cache_Data/data_1",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Cache/Cache_Data/data_2",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Cache/Cache_Data/data_3",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Cache/Cache_Data/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Cache/No_Vary_Search/journal.baj",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Cache/No_Vary_Search/snapshot.baf",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/ClientCertificates/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/ClientCertificates/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Code Cache/js/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Code Cache/js/index-dir/the-real-index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Code Cache/wasm/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Code Cache/wasm/index-dir/the-real-index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/DIPS",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/DIPS-wal",
+   "lines_added": 20,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/DawnGraphiteCache/data_0",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/DawnGraphiteCache/data_1",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/DawnGraphiteCache/data_2",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/DawnGraphiteCache/data_3",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/DawnGraphiteCache/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/DawnWebGPUCache/data_0",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/DawnWebGPUCache/data_1",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/DawnWebGPUCache/data_2",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/DawnWebGPUCache/data_3",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/DawnWebGPUCache/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Download Service/EntryDB/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Download Service/EntryDB/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Extension Rules/000003.log",
+   "lines_added": 5,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Extension Rules/CURRENT",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Extension Rules/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Extension Rules/LOG",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Extension Rules/MANIFEST-000001",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Extension Scripts/000003.log",
+   "lines_added": 5,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Extension Scripts/CURRENT",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Extension Scripts/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Extension Scripts/LOG",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Extension Scripts/MANIFEST-000001",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Extension State/000003.log",
+   "lines_added": 9,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Extension State/CURRENT",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Extension State/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Extension State/LOG",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Extension State/MANIFEST-000001",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Favicons",
+   "lines_added": 21,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Favicons-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/GCM Store/Encryption/000003.log",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/GCM Store/Encryption/CURRENT",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/GCM Store/Encryption/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/GCM Store/Encryption/LOG",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/GCM Store/Encryption/MANIFEST-000001",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/GPUCache/data_0",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/GPUCache/data_1",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/GPUCache/data_2",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/GPUCache/data_3",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/GPUCache/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/History",
+   "lines_added": 103,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/History-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Login Data",
+   "lines_added": 34,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Login Data For Account",
+   "lines_added": 34,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Login Data For Account-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Login Data-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Network Action Predictor",
+   "lines_added": 35,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Network Action Predictor-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Network/Cookies",
+   "lines_added": 12,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Network/Cookies-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Network/Device Bound Sessions",
+   "lines_added": 8,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Network/Device Bound Sessions-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Network/Network Persistent State",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Network/NetworkDataMigrated",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Network/Reporting and NEL",
+   "lines_added": 16,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Network/Reporting and NEL-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Network/Trust Tokens",
+   "lines_added": 16,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Network/Trust Tokens-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/PersistentOriginTrials/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/PersistentOriginTrials/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Preferences",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/PreferredApps",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/README",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Safe Browsing Network/NetworkDataMigrated",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Secure Preferences",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Segmentation Platform/SegmentInfoDB/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Segmentation Platform/SegmentInfoDB/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Segmentation Platform/SignalDB/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Segmentation Platform/SignalDB/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Segmentation Platform/SignalStorageConfigDB/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Segmentation Platform/SignalStorageConfigDB/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/ServerCertificate",
+   "lines_added": 8,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/ServerCertificate-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Service Worker/Database/000003.log",
+   "lines_added": 14,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Service Worker/Database/CURRENT",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Service Worker/Database/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Service Worker/Database/LOG",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Service Worker/Database/MANIFEST-000001",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Service Worker/ScriptCache/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Service Worker/ScriptCache/index-dir/the-real-index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Sessions/Session_13440651487417957",
+   "lines_added": 5,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Sessions_Encrypted/Session_13440651487418783",
+   "lines_added": 13,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Shared Dictionary/cache/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Shared Dictionary/cache/index-dir/the-real-index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Shared Dictionary/db",
+   "lines_added": 29,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Shared Dictionary/db-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Shortcuts",
+   "lines_added": 10,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Shortcuts-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Site Characteristics Database/000003.log",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Site Characteristics Database/CURRENT",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Site Characteristics Database/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Site Characteristics Database/LOG",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Site Characteristics Database/MANIFEST-000001",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Sync Data/LevelDB/000003.log",
+   "lines_added": 9,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Sync Data/LevelDB/CURRENT",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Sync Data/LevelDB/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Sync Data/LevelDB/LOG",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Sync Data/LevelDB/MANIFEST-000001",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Top Sites",
+   "lines_added": 8,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Top Sites-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Icons/128.png",
+   "lines_added": 242,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Icons/192.png",
+   "lines_added": 269,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Icons/256.png",
+   "lines_added": 551,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Icons/32.png",
+   "lines_added": 49,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Icons/48.png",
+   "lines_added": 88,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Icons/64.png",
+   "lines_added": 100,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Icons/96.png",
+   "lines_added": 179,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Trusted Icons/Icons/128.png",
+   "lines_added": 242,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Trusted Icons/Icons/192.png",
+   "lines_added": 269,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Trusted Icons/Icons/256.png",
+   "lines_added": 551,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Trusted Icons/Icons/32.png",
+   "lines_added": 49,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Trusted Icons/Icons/48.png",
+   "lines_added": 88,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Trusted Icons/Icons/64.png",
+   "lines_added": 100,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Web Applications/Manifest Resources/fmgjjmmmlfnkbppncabfkddbjimcfncm/Trusted Icons/Icons/96.png",
+   "lines_added": 179,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Web Data",
+   "lines_added": 244,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/Web Data-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/WebStorage/QuotaManager",
+   "lines_added": 44,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/WebStorage/QuotaManager-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/chrome_cart_db/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/chrome_cart_db/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/commerce_subscription_db/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/commerce_subscription_db/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/declarative_performance_observer.db",
+   "lines_added": 16,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/declarative_performance_observer.db-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/discount_infos_db/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/discount_infos_db/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/discounts_db/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/discounts_db/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/heavy_ad_intervention_opt_out.db",
+   "lines_added": 5,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/heavy_ad_intervention_opt_out.db-journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/optimization_guide_hint_cache_store/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/optimization_guide_hint_cache_store/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/parcel_tracking_db/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/parcel_tracking_db/LOG",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/shared_proto_db/000003.log",
+   "lines_added": 428,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/shared_proto_db/CURRENT",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/shared_proto_db/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/shared_proto_db/LOG",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/shared_proto_db/MANIFEST-000001",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/shared_proto_db/metadata/000003.log",
+   "lines_added": 12,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/shared_proto_db/metadata/CURRENT",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/shared_proto_db/metadata/LOCK",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/shared_proto_db/metadata/LOG",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Default/shared_proto_db/metadata/MANIFEST-000001",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/GPUPersistentCache/DawnGraphiteCache/NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX/cache.db",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/GPUPersistentCache/DawnGraphiteCache/NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX/cache.db-wal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/GPUPersistentCache/DawnGraphiteCache/NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX/cache.journal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/GrShaderCache/data_0",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/GrShaderCache/data_1",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/GrShaderCache/data_2",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/GrShaderCache/data_3",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/GrShaderCache/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Last Browser",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Last Version",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Local State",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/ShaderCache/data_0",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/ShaderCache/data_1",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/ShaderCache/data_2",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/ShaderCache/data_3",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/ShaderCache/index",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/Variations",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/VariationsSafeSeedV2",
+   "lines_added": 3,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/VariationsSeedV2",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/component_crx_cache/metadata.json",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/extensions_crx_cache/metadata.json",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/segmentation_platform/ukm_db",
+   "lines_added": 36,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview/render/segmentation_platform/ukm_db-wal",
+   "lines_added": 0,
+   "lines_removed": 0
+  },
+  {
+   "path": "assets/form-field.webp",
+   "lines_added": 1733,
+   "lines_removed": 0
+  },
+  {
+   "path": "assets/hero.webp",
+   "lines_added": 3417,
+   "lines_removed": 0
+  },
+  {
+   "path": "assets/mark.png",
+   "lines_added": 22,
+   "lines_removed": 0
+  },
+  {
+   "path": "assets/offbeat.webp",
+   "lines_added": 2206,
+   "lines_removed": 0
+  },
+  {
+   "path": "contact.html",
+   "lines_added": 52,
+   "lines_removed": 0
+  },
+  {
+   "path": "contact.js",
+   "lines_added": 15,
+   "lines_removed": 0
+  },
+  {
+   "path": "index.html",
+   "lines_added": 71,
+   "lines_removed": 0
+  },
+  {
+   "path": "projects.html",
+   "lines_added": 60,
+   "lines_removed": 0
+  },
+  {
+   "path": "styles.css",
+   "lines_added": 125,
+   "lines_removed": 0
+  }
+ ],
+ "modified": [],
+ "deleted": []
+}

@@ -1,0 +1,22 @@
+{
+ "added": [
+  {
+   "path": "tests/test_export.py",
+   "lines_added": 21,
+   "lines_removed": 0
+  }
+ ],
+ "modified": [
+  {
+   "path": "AGENTS.md",
+   "lines_added": 3,
+   "lines_removed": 2
+  },
+  {
+   "path": "docs/operations.md",
+   "lines_added": 47,
+   "lines_removed": 0
+  }
+ ],
+ "deleted": []
+}

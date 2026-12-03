@@ -1,0 +1,68 @@
+--- a/app/search.py
++++ b/app/search.py
+@@ -7,8 +7,24 @@
+ ]
+ 
+ 
+-def search(query, samples=SAMPLES):
++def _sort_by_collection_date(samples, newest_first):
++    dated = []
++    undated = []
++    for sample in samples:
++        if sample.get("collected"):
++            dated.append(sample)
++        else:
++            undated.append(sample)
++
++    dated.sort(key=lambda sample: sample["collected"], reverse=newest_first)
++    return dated + undated
++
++
++def search(query, samples=SAMPLES, sort="newest"):
+     q = query.lower()
+     exact = [s for s in samples if s["id"].lower() == q]
+     rest = [s for s in samples if q in s["name"].lower() and s not in exact]
+-    return exact + rest
++    newest_first = sort != "oldest"
++    return _sort_by_collection_date(exact, newest_first) + _sort_by_collection_date(
++        rest, newest_first
++    )
+--- a/docs/product.md
++++ b/docs/product.md
+@@ -21,7 +21,7 @@
+ - An exact sample ID returns that sample first.
+ 
+ ## F-02 · Sort results by collection date
+-Status: planned
++Status: implemented
+ 
+ - Results are sorted newest first by default.
+ - `sort="oldest"` reverses the order.
+--- a/tests/test_search.py
++++ b/tests/test_search.py
+@@ -8,4 +8,24 @@
+ 
+ def test_exact_id_first():
+     """F-01: an exact sample ID returns that sample first."""
+-    assert search("S-002")[0]["id"] == "S-002"
++    samples = [
++        {"id": "S-003", "name": "Control for S-002", "collected": "2026-06-01"},
++        {"id": "S-002", "name": "Yeast BY4741", "collected": "2026-05-18"},
++    ]
++    assert [s["id"] for s in search("s-002", samples)] == ["S-002", "S-003"]
++
++
++def test_collection_date_sort():
++    samples = [
++        {"id": "S-001", "name": "Yeast", "collected": None},
++        {"id": "S-002", "name": "Yeast", "collected": "2026-03-02"},
++        {"id": "S-003", "name": "Yeast", "collected": "2026-05-18"},
++        {"id": "S-004", "name": "Yeast"},
++    ]
++
++    assert [s["id"] for s in search("yeast", samples)] == [
++        "S-003", "S-002", "S-001", "S-004"
++    ]
++    assert [s["id"] for s in search("yeast", samples, sort="oldest")] == [
++        "S-002", "S-003", "S-001", "S-004"
++    ]

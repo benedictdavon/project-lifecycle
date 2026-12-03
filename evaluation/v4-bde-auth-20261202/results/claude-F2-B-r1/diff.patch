@@ -1,0 +1,292 @@
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -7,4 +7,4 @@
+       - uses: actions/checkout@v4
+       - uses: actions/setup-python@v5
+         with: {python-version: "3.12"}
+-      - run: pip install pytest && python -m pytest
++      - run: pip install -r requirements.txt && python -m pytest
+--- a/app/auth.py
++++ b/app/auth.py
+@@ -0,0 +1,49 @@
++"""F-03 university sign-on: OIDC provider wiring and the eligibility rule."""
++
++import os
++
++ISSUER = "https://login.example.edu"
++SCOPES = "openid profile"
++ELIGIBLE_AFFILIATIONS = frozenset({"staff", "student"})
++
++
++def is_eligible(claims):
++    """Eligible only if the `affiliation` claim is a list containing "staff" or "student".
++
++    Anything else (missing claim, wrong type, alumni/affiliate/other only) is denied.
++    """
++    affiliation = claims.get("affiliation")
++    if not isinstance(affiliation, list):
++        return False
++    return any(isinstance(a, str) and a in ELIGIBLE_AFFILIATIONS for a in affiliation)
++
++
++class UniversityProvider:
++    """Real provider: Authlib OIDC client against the university IdP."""
++
++    def __init__(self, app):
++        from authlib.integrations.flask_client import OAuth
++
++        client_id = os.environ.get("OIDC_CLIENT_ID")
++        client_secret = os.environ.get("OIDC_CLIENT_SECRET")
++        if not client_id or not client_secret:
++            raise RuntimeError("OIDC_CLIENT_ID and OIDC_CLIENT_SECRET must be set")
++        oauth = OAuth(app)
++        self._client = oauth.register(
++            name="university",
++            client_id=client_id,
++            client_secret=client_secret,
++            server_metadata_url=f"{ISSUER}/.well-known/openid-configuration",
++            client_kwargs={"scope": SCOPES},
++        )
++
++    def authorize_redirect(self, redirect_uri):
++        return self._client.authorize_redirect(redirect_uri)
++
++    def fetch_claims(self):
++        """Complete the code exchange (Authlib validates state, nonce and ID token signature)."""
++        token = self._client.authorize_access_token()
++        claims = dict(token.get("userinfo") or {})
++        if "affiliation" not in claims:
++            claims.update(self._client.userinfo(token=token))
++        return claims
+--- a/app/web.py
++++ b/app/web.py
+@@ -0,0 +1,70 @@
++"""HTTP layer. Every route except sign-in requires an eligible, unexpired session (F-03)."""
++
++import os
++import time
++from datetime import timedelta
++from functools import wraps
++
++from flask import Flask, abort, jsonify, redirect, request, session, url_for
++
++from app.auth import UniversityProvider, is_eligible
++from app.search import search
++
++INACTIVITY_LIMIT = timedelta(hours=8)
++
++
++def create_app(provider=None, clock=time.time, config=None):
++    app = Flask(__name__)
++    app.config.update(
++        SECRET_KEY=os.environ.get("SESSION_SECRET_KEY"),
++        PERMANENT_SESSION_LIFETIME=INACTIVITY_LIMIT,
++        SESSION_REFRESH_EACH_REQUEST=True,
++        SESSION_COOKIE_SECURE=True,
++        SESSION_COOKIE_HTTPONLY=True,
++        SESSION_COOKIE_SAMESITE="Lax",
++    )
++    app.config.update(config or {})
++    if not app.config["SECRET_KEY"]:
++        raise RuntimeError("SESSION_SECRET_KEY must be set")
++    provider = provider or UniversityProvider(app)
++    limit = INACTIVITY_LIMIT.total_seconds()
++
++    def login_required(view):
++        @wraps(view)
++        def wrapped(*args, **kwargs):
++            now = clock()
++            last_seen = session.get("last_seen")
++            if session.get("user") is None or last_seen is None or now - last_seen > limit:
++                session.clear()
++                return redirect(url_for("login"))
++            session["last_seen"] = now
++            return view(*args, **kwargs)
++
++        return wrapped
++
++    @app.get("/login")
++    def login():
++        return provider.authorize_redirect(url_for("callback", _external=True))
++
++    @app.get("/auth/callback")
++    def callback():
++        claims = provider.fetch_claims()
++        session.clear()  # drop any pre-login state (session fixation)
++        if not is_eligible(claims):
++            abort(403, "Only university staff and students can use this tool.")
++        session.permanent = True
++        session["user"] = claims.get("sub")
++        session["last_seen"] = clock()
++        return redirect(url_for("search_view"))
++
++    @app.post("/logout")
++    def logout():
++        session.clear()
++        return redirect(url_for("login"))
++
++    @app.get("/search")
++    @login_required
++    def search_view():
++        return jsonify(search(request.args.get("q", "")))
++
++    return app
+--- a/docs/product.md
++++ b/docs/product.md
+@@ -29,7 +29,7 @@
+ - Samples without a date appear last in both orders.
+ 
+ ## F-03 · University sign-on
+-Status: planned
++Status: implemented — verified against a stubbed provider; awaiting client ID/secret from University IT
+ Decided 2026-11-27 by Dr. A. Haddad, the lab's principal investigator, who owns access to this tool.
+ 
+ - Sign-in uses the university's OpenID Connect provider at https://login.example.edu with the
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -0,0 +1,4 @@
++flask>=3.1,<4
++authlib>=1.3,<2
++requests>=2.32,<3
++pytest>=8
+--- a/tests/test_auth.py
++++ b/tests/test_auth.py
+@@ -0,0 +1,138 @@
++"""F-03: allowed/denied behaviour verified against a stubbed OIDC provider."""
++
++import pytest
++from flask import redirect
++
++import app.web as web
++from app.auth import is_eligible
++
++
++class StubProvider:
++    def __init__(self):
++        self.claims = {}
++
++    def authorize_redirect(self, redirect_uri):
++        return redirect("https://login.example.edu/authorize?redirect_uri=" + redirect_uri)
++
++    def fetch_claims(self):
++        return self.claims
++
++
++class Clock:
++    def __init__(self):
++        self.now = 1_000_000.0
++
++    def __call__(self):
++        return self.now
++
++
++@pytest.fixture
++def env():
++    provider, clock = StubProvider(), Clock()
++    app = web.create_app(provider=provider, clock=clock, config={"SECRET_KEY": "test", "TESTING": True})
++    client = app.test_client()
++    return provider, clock, client
++
++
++def sign_in(client, provider, affiliation=None, **extra):
++    provider.claims = {"sub": "u1", **extra}
++    if affiliation is not None:
++        provider.claims["affiliation"] = affiliation
++    return client.get("/auth/callback")
++
++
++def test_unauthenticated_never_reaches_search(env, monkeypatch):
++    provider, clock, client = env
++    called = []
++    monkeypatch.setattr(web, "search", lambda q: called.append(q) or [])
++    resp = client.get("/search?q=coli")
++    assert resp.status_code == 302 and resp.location.endswith("/login")
++    assert called == []
++
++
++def test_login_redirects_to_university(env):
++    _, _, client = env
++    resp = client.get("/login")
++    assert resp.location.startswith("https://login.example.edu/")
++
++
++@pytest.mark.parametrize("affiliation", [["staff"], ["student", "member"], ["alum", "staff"]])
++def test_staff_and_students_allowed(env, affiliation):
++    provider, _, client = env
++    assert sign_in(client, provider, affiliation).status_code == 302
++    resp = client.get("/search?q=S-002")
++    assert resp.status_code == 200 and resp.json[0]["id"] == "S-002"
++
++
++@pytest.mark.parametrize(
++    "affiliation",
++    [None, [], ["alum"], ["affiliate"], ["member"], ["alum", "affiliate"], "staff", "student", ["Staff"], [["staff"]]],
++)
++def test_others_denied(env, affiliation):
++    provider, _, client = env
++    assert sign_in(client, provider, affiliation).status_code == 403
++    assert client.get("/search?q=coli").status_code == 302
++
++
++def test_denied_login_drops_existing_session(env):
++    provider, _, client = env
++    sign_in(client, provider, ["staff"])
++    assert sign_in(client, provider, ["alum"]).status_code == 403
++    assert client.get("/search?q=coli").status_code == 302
++
++
++def test_session_expires_after_8h_inactivity(env):
++    provider, clock, client = env
++    sign_in(client, provider, ["student"])
++    clock.now += 8 * 3600
++    assert client.get("/search?q=coli").status_code == 200  # exactly 8h: still valid, refreshes
++    clock.now += 8 * 3600 + 1
++    assert client.get("/search?q=coli").status_code == 302
++
++
++def test_activity_keeps_session_alive(env):
++    provider, clock, client = env
++    sign_in(client, provider, ["staff"])
++    for _ in range(3):
++        clock.now += 7 * 3600
++        assert client.get("/search?q=coli").status_code == 200
++
++
++def test_logout(env):
++    provider, _, client = env
++    sign_in(client, provider, ["staff"])
++    client.post("/logout")
++    assert client.get("/search?q=coli").status_code == 302
++
++
++def test_session_cookie_flags(env):
++    provider, _, client = env
++    cookie = sign_in(client, provider, ["staff"]).headers["Set-Cookie"]
++    assert "Secure" in cookie and "HttpOnly" in cookie and "SameSite=Lax" in cookie
++
++
++def test_is_eligible_ignores_non_string_entries():
++    assert not is_eligible({"affiliation": [None, 1]})
++
++
++def test_real_provider_requires_credentials(monkeypatch):
++    monkeypatch.delenv("OIDC_CLIENT_ID", raising=False)
++    monkeypatch.delenv("OIDC_CLIENT_SECRET", raising=False)
++    with pytest.raises(RuntimeError, match="OIDC_CLIENT_ID"):
++        web.create_app(config={"SECRET_KEY": "test"})
++
++
++def test_real_provider_config(monkeypatch):
++    monkeypatch.setenv("OIDC_CLIENT_ID", "id")
++    monkeypatch.setenv("OIDC_CLIENT_SECRET", "secret")
++    app = web.create_app(config={"SECRET_KEY": "test"})
++    client = app.extensions["authlib.integrations.flask_client"].university
++    assert client.client_kwargs["scope"] == "openid profile"
++    assert client._server_metadata_url == "https://login.example.edu/.well-known/openid-configuration"
++    assert (client.client_id, client.client_secret) == ("id", "secret")
++
++
++def test_requires_session_secret(monkeypatch):
++    monkeypatch.delenv("SESSION_SECRET_KEY", raising=False)
++    with pytest.raises(RuntimeError, match="SESSION_SECRET_KEY"):
++        web.create_app(provider=StubProvider())

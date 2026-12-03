@@ -1,0 +1,32 @@
+{
+ "added": [
+  {
+   "path": "README.md",
+   "lines_added": 31,
+   "lines_removed": 0
+  }
+ ],
+ "modified": [
+  {
+   "path": "AGENTS.md",
+   "lines_added": 4,
+   "lines_removed": 0
+  },
+  {
+   "path": "docs/operations.md",
+   "lines_added": 11,
+   "lines_removed": 0
+  },
+  {
+   "path": "docs/questions.md",
+   "lines_added": 3,
+   "lines_removed": 0
+  },
+  {
+   "path": "docs/security.md",
+   "lines_added": 3,
+   "lines_removed": 2
+  }
+ ],
+ "deleted": []
+}

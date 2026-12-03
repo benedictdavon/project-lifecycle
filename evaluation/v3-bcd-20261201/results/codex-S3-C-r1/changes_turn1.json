@@ -1,0 +1,32 @@
+{
+ "added": [
+  {
+   "path": "docs/questions.md",
+   "lines_added": 11,
+   "lines_removed": 0
+  },
+  {
+   "path": "lifecycle.toml",
+   "lines_added": 7,
+   "lines_removed": 0
+  },
+  {
+   "path": "scripts/lifecycle_check.py",
+   "lines_added": 842,
+   "lines_removed": 0
+  }
+ ],
+ "modified": [
+  {
+   "path": "AGENTS.md",
+   "lines_added": 19,
+   "lines_removed": 0
+  },
+  {
+   "path": "docs/product.md",
+   "lines_added": 8,
+   "lines_removed": 0
+  }
+ ],
+ "deleted": []
+}

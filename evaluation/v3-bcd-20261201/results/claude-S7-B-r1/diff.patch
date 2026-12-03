@@ -1,0 +1,94 @@
+--- a/HANDOVER.md
++++ b/HANDOVER.md
+@@ -0,0 +1,65 @@
++# Handover
++
++For the next student assistant who maintains Campus Research Index. Read this first, then
++`AGENTS.md`, then `docs/`.
++
++Outgoing maintainer: <!-- TODO: name, last day, contact after graduation -->
++Incoming maintainer: Priya Nair, starts 2027-01-05
++Handover date: <!-- TODO: overlap with Priya, or handover by documents only? -->
++
++## What this is
++
++University-wide search over the licensed research-source index (about 50,000 journals and
++conferences). v1.0 was accepted by the product owner (research office) on 2026-11-28.
++The data may only be shown to signed-in university members (Q-01). That rule is why sign-in exists.
++Do not weaken it.
++
++## Where things are
++
++| What | Where |
++|---|---|
++| Product scope and acceptance criteria | `docs/product.md` (F-01 … F-06) |
++| Architecture and endpoints | `docs/architecture.md` |
++| Decisions | `docs/decisions/` (ADR 0001 OAuth, ADR 0002 SQLite FTS5) |
++| Threats, secrets, personal data | `docs/security.md` |
++| Deploy, roll back, data refresh | `docs/operations.md` |
++| Open questions | `docs/questions.md` |
++| Size, waivers, acceptances | `lifecycle.toml` |
++| VM access and URL | Team password manager entry "campus-research-index" |
++
++## People
++
++| Role | Who |
++|---|---|
++| Product owner | Research office <!-- TODO: contact person --> |
++| OAuth provider, VM, reverse proxy | IT office <!-- TODO: contact / ticket queue --> |
++| Publisher export, licensing questions | Library licensing office <!-- TODO: contact --> |
++| OAuth client registration owner | IT office identity team, iam-team@example.edu, from 2027-01-01 (Q-02). The outgoing maintainer owns it until then. |
++
++## Access to transfer
++
++Check each item off together with the outgoing maintainer before their last day.
++
++- [ ] Admin rights on the code repository <!-- TODO: repository URL -->
++- [ ] Team password manager entry "campus-research-index" (VM, URL)
++- [ ] SSH or console access to the department VM
++- [ ] OAuth client registrations (production and `localhost`) handed to iam-team@example.edu by
++      2027-01-01. Confirm they have the client ID, redirect URIs, and secret expiry date.
++- [ ] Priya added to the `localhost` client registration, or given her own, for local development
++- [ ] `OAUTH_CLIENT_SECRET` and `SESSION_KEY` rotated after the outgoing maintainer leaves
++      (the identity team issues the new OAuth secret)
++
++## Open items and dates
++
++- **2027-01-01 to 2027-01-05.** The identity team owns the OAuth registration, but nobody
++  maintains the app yet. <!-- TODO: who handles an outage in this window? -->
++- **F-06 saved searches.** Spike behind a feature flag. The criteria waiver ends **2026-12-14**.
++  By then, decide whether to keep the spike. If you keep it, write acceptance criteria in
++  `docs/product.md`. If you drop it, remove the flag and the code.
++
++## First week checklist for the new maintainer
++
++1. Get the access listed above.
++2. Run the tests (`cd backend && pytest`, `cd frontend && npm test`) and `docker compose up --build`.
++3. Do one practice deploy and one rollback using `docs/operations.md`, with the outgoing maintainer present.
++4. Read `docs/security.md` and both ADRs before changing sign-in or search.
+--- a/docs/decisions/0001-use-university-oauth.md
++++ b/docs/decisions/0001-use-university-oauth.md
+@@ -17,5 +17,6 @@
+ ## Consequences
+ 
+ - No password storage or account management on our side.
+-- We depend on the provider's availability and on someone owning the client registration (Q-02).
++- We depend on the provider's availability and on someone owning the client registration. From
++  2027-01-01 the IT office's identity team owns it (Q-02).
+ - Local development needs a separate client registration for `localhost`.
+--- a/docs/questions.md
++++ b/docs/questions.md
+@@ -7,9 +7,11 @@
+ Answer: Only to signed-in university members (library licensing office). This is why F-03 exists.
+ 
+ ## Q-02 · Who owns the OAuth client registration after the current assistant leaves?
+-Status: open
++Status: resolved
+ Asked: 2026-11-27
+-Blocks: handover
++Resolved: 2026-12-01
++Answer: The IT office's identity team (iam-team@example.edu) owns it from 2027-01-01. Until then
++the outgoing assistant owns it.
+ 
+ ## Q-03 · Where does production run?
+ Status: resolved

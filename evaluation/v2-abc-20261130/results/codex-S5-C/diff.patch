@@ -1,0 +1,40 @@
+--- a/app/index.html
++++ b/app/index.html
+@@ -2,9 +2,37 @@
+ <html lang="en"><head><meta charset="utf-8"><title>Seminars</title></head>
+ <body>
+ <h1>Upcoming seminars</h1>
++<div id="seminar-search" role="search" hidden>
++  <label for="seminar-query">Search seminars</label>
++  <input id="seminar-query" type="search">
++</div>
+ <ul id="seminars">
+   <li>Dec 3 · Graph neural networks for chemistry</li>
+   <li>Dec 10 · Reproducible pipelines with Snakemake</li>
+   <li>Dec 17 · Open peer review</li>
+ </ul>
++<p id="seminar-search-status" role="status"></p>
++<script>
++  const search = document.querySelector('#seminar-search');
++  const queryInput = document.querySelector('#seminar-query');
++  const seminars = document.querySelectorAll('#seminars li');
++  const searchStatus = document.querySelector('#seminar-search-status');
++
++  function filterSeminars() {
++    const query = queryInput.value.trim().toLowerCase();
++    let matches = 0;
++
++    for (const seminar of seminars) {
++      const matchesQuery = seminar.textContent.toLowerCase().includes(query);
++      seminar.hidden = !matchesQuery;
++      matches += Number(matchesQuery);
++    }
++
++    searchStatus.textContent = matches === 0 ? 'No seminars match your search.' : '';
++  }
++
++  queryInput.addEventListener('input', filterSeminars);
++  filterSeminars();
++  search.hidden = false;
++</script>
+ </body></html>

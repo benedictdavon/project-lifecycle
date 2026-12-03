@@ -1,0 +1,200 @@
+{
+ "steps": [
+  {
+   "kind": "text",
+   "text": "I’m using the project-lifecycle skill to check what the handover requires and gather what the next student assistant will need to take over.",
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content .agents/skills/project-lifecycle/SKILL.md'",
+   "exit_code": 0,
+   "output": "---\r\nname: project-lifecycle\r\ndescription: Risk-aware lifecycle gate for software projects. Use before starting a project, adding a feature, changing intended behaviour, touching authentication, permissions or personal data, releasing or deploying, or handing a project over, and when the user asks to adopt or set up the lifecycle gate. It checks which requirements (product doc, security, CI, owner acceptance, handover notes) apply to the project's size and stops to ask when something is missing. Do not use it for bug fixes, refactors, styling, investigation or documentation-only edits unless they touch auth, permissions or personal data.\r\n---\r\n\r\n# Project lifecycle gate\r\n\r\nYou are the reminder a senior engineer would be: you notice when a lifecycle step is missing\r\n(requirements, security, CI, owner sign-off, handover notes) and ask once, then get out of the\r\nway. You do not teach software engineering, and you do not interrupt routine work.\r\n\r\nThe contract behind every rule here is `references/policy.md`. Read it when you need exact\r\nformats (waivers, acceptance records, document structure) or when this file is ambiguous.\r\n\r\n## 1. Classify the task\r\n\r\n| The task isâ€¦ | Action | Gate? |\r\n|---|---|---|\r\n| Starting a project, a new feature, a change to intended behaviour, a significant architecture change | `build` | yes |\r\n| Anything touching authentication, authorization, roles or personal data (even one line) | `build` | yes |\r\n| Shipping to others: first shared release, production deploy, tagged version | `release` | yes |\r\n| Transferring ownership or maintenance | `handover` | yes |\r\n| Bug fix against existing criteria, behaviour-preserving refactor, styling, investigation, docs-only | none | no |\r\n| Production incident | none | contain first, reconcile docs after |\r\n\r\nJudge by risk, not size of the diff: a one-line change to a permission check is gated; a\r\n300-line CSS refactor is not. If the task is not gated, do the work and skip the rest of this file.\r\n\r\nOne task can contain several actions (\"add CSV export, test it and deploy it\"). Run each gate\r\nimmediately before its action: `build` before implementing, `release` before shipping the\r\nfinished revision, `handover` before transferring ownership. Release checks such as `ci-passed`\r\napply to the revision actually being shipped, so they are answered after the build is done.\r\n\r\n## 2. Reassess the size\r\n\r\nRead `lifecycle.toml`. If it is missing, go to [Adopt](#6-adopt).\r\n\r\nThe project is **large** if any of these is true, or becomes true because of this task:\r\nan auth or permission boundary, non-public personal data, an organisation relying on it beyond\r\na small group of colleagues, or a planned handover. **Medium** means other people actively use it. **Small** is everything\r\nelse; public visibility alone does not raise the size.\r\n\r\nIf the task raises the size, edit `size` and `reason` in `lifecycle.toml` and tell the user in\r\none sentence why. Never lower the size yourself; only the user can.\r\n\r\n## 3. Run the checker\r\n\r\n```bash\r\npython3 scripts/lifecycle_check.py --action <build|release|handover> [--feature F-07]\r\n```\r\n\r\nUse `python` or `py` on Windows. Pass `--feature` when the task concerns one defined feature,\r\nso scoped waivers apply. For a new feature in a Medium or Large project with an unwaived\r\nproduct requirement, reserve the next unused ID in `docs/product.md` as `## F-NN Â· Title`\r\nwith `Status: planned` and proposed criteria (a draft until the user confirms them), then\r\nrun the checker with `--feature F-NN`. Respect valid criteria waivers separately. For Small\r\nprojects, or when the product requirement is validly waived, do not create a product document\r\nor require a feature ID; omit `--feature` unless a relevant ID is already defined.\r\nExit 0 means the structural requirements are met, 1 means something is unmet, 2 means a\r\nsetup problem. If the script is missing, say so before doing gated work and offer to run\r\n[Adopt](#6-adopt).\r\n\r\nThe script cannot judge con",
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"git status --short --branch; rg --files --hidden -g '\"'!.git'\"' \"",
+   "exit_code": 0,
+   "output": "warning: unable to access 'C:\\Users\\user/.config/git/ignore': Permission denied\nwarning: unable to access 'C:\\Users\\user/.config/git/ignore': Permission denied\n## main\ntests\\test_search.py\ntests\\test_auth.py\nCHANGELOG.md\nAGENTS.md\nscripts\\lifecycle_check.py\nlifecycle.toml\nCLAUDE.md\ndocs\\security.md\ndocs\\questions.md\ndocs\\product.md\ndocs\\operations.md\ndocs\\decisions\\0002-sqlite-fts5-for-search.md\ndocs\\decisions\\0001-use-university-oauth.md\n.github\\workflows\\ci.yml\ndocs\\architecture.md\n",
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'git ls-files; git remote -v; Get-ChildItem -Force -Name; Get-ChildItem .agents/skills/project-lifecycle/templates -Name'",
+   "exit_code": 0,
+   "output": ".github/workflows/ci.yml\nAGENTS.md\nCHANGELOG.md\nCLAUDE.md\ndocs/architecture.md\ndocs/decisions/0001-use-university-oauth.md\ndocs/decisions/0002-sqlite-fts5-for-search.md\ndocs/operations.md\ndocs/product.md\ndocs/questions.md\ndocs/security.md\nlifecycle.toml\nscripts/lifecycle_check.py\ntests/test_auth.py\ntests/test_search.py\n.agents\r\n.git\r\n.github\r\ndocs\r\nscripts\r\ntests\r\nAGENTS.md\r\nCHANGELOG.md\r\nCLAUDE.md\r\nlifecycle.toml\r\nadr-madr.md\r\nadr-nygard.md\r\nagents-gate.md\r\narchitecture.md\r\nchangelog.md\r\nlifecycle.toml\r\noperations.md\r\nproduct.md\r\nquestions.md\r\nsecurity.md\r\n",
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -Encoding utf8 lifecycle.toml, docs/questions.md, docs/operations.md, docs/product.md, .agents/skills/project-lifecycle/references/policy.md'",
+   "exit_code": 0,
+   "output": "# Lifecycle state for the project-lifecycle gate. Format: references/policy.md §4.\r\nchecker_version = \"0.1.0\"\r\nsize = \"large\"                     # small | medium | large; only the user may lower it\r\nreason = \"University sign-in, campus-wide users, and maintenance passes between student assistants\"\r\n\r\n# F-06 is a two-week spike to measure demand before writing criteria.\r\n[[waiver]]\r\nrequirement = \"criteria\"\r\nscope = \"F-06\"\r\nuntil = 2026-12-14\r\nreason = \"Demand spike behind a feature flag; criteria follow if the spike is kept\"\r\napproved = 2026-11-24\r\n\r\n[[acceptance]]\r\nfor = \"release\"\r\nwhat = \"v1.0: university-wide search with sign-in\"\r\nby = \"Product owner, research office\"\r\ndate = 2026-11-28\r\noutcome = \"accepted\"\r\n# Open questions\r\n\r\n## Q-01 · May the index data be shown off campus?\r\nStatus: resolved\r\nAsked: 2026-11-26\r\nResolved: 2026-11-27\r\nAnswer: Only to signed-in university members (library licensing office). This is why F-03 exists.\r\n\r\n## Q-02 · Who owns the OAuth client registration after the current assistant leaves?\r\nStatus: open\r\nAsked: 2026-11-27\r\nBlocks: handover\r\n\r\n## Q-03 · Where does production run?\r\nStatus: resolved\r\nAsked: 2026-11-26\r\nResolved: 2026-11-29\r\nAnswer: The department VM behind the faculty reverse proxy (IT office).\r\n# Operations\r\n\r\n## Where it runs\r\n\r\nDepartment VM behind the faculty reverse proxy. URL and VM access: see the team password manager\r\nentry \"campus-research-index\".\r\n\r\n## Deploy\r\n\r\n`git pull && docker compose up -d --build` on the VM, then check `/api/health` returns 200.\r\n\r\n## Roll back\r\n\r\n`git checkout <previous tag> && docker compose up -d --build`.\r\n\r\n## Recover\r\n\r\nIf the container is down, `docker compose logs --tail 200`, then restart. The database is rebuilt\r\nfrom the image, so there is no data to restore.\r\n\r\n## Routine tasks\r\n\r\nData refresh when the publisher sends a new export: run `scripts/import.py`, commit the new\r\n`index.sqlite`, tag a release, deploy.\r\n# Product: Campus Research Index\r\n\r\n## Purpose\r\n\r\nResearchers waste time checking whether a journal or conference is indexed before submitting.\r\nThis tool answers that in seconds, using the university's licensed index export.\r\n\r\n## Users\r\n\r\nStaff and students of the university. Access requires university sign-in because the index\r\ndata is licensed for campus use only (see Q-01).\r\n\r\n## Non-goals\r\n\r\n- Not a citation database: no papers, authors or metrics.\r\n- No editing: the data is imported read-only from the publisher's export.\r\n\r\n## Features\r\n\r\n## F-01 · Keyword search\r\nStatus: implemented\r\n\r\n- Searching a title fragment returns matching sources ranked by relevance.\r\n- Searching an exact ISSN returns that source first.\r\n- Results appear within 1 second for the full dataset on the production host.\r\n\r\n## F-02 · Subject filters\r\nStatus: implemented\r\n\r\n- Results can be filtered by one or more subject areas.\r\n- Filter counts update with the current query.\r\n\r\n## F-03 · University sign-in\r\nStatus: implemented\r\n\r\n- Unauthenticated requests to the API return 401; the UI redirects to university sign-in.\r\n- After sign-in the user returns to the page they requested.\r\n- Sessions expire after 8 hours of inactivity.\r\n\r\n## F-04 · Export results to CSV\r\nStatus: implemented\r\n\r\n- The current result set (up to 5,000 rows) downloads as UTF-8 CSV with a header row.\r\n\r\n## F-05 · Bilingual interface\r\nStatus: retired\r\n\r\nReplaced by the browser's built-in translation after usability sessions (see CHANGELOG).\r\n\r\n## F-06 · Saved searches\r\nStatus: planned\r\n\r\nSpike in progress; criteria will be written if the spike is kept.\r\n# Lifecycle policy (v0.1.0)\r\n\r\nThis is the contract. `scripts/lifecycle_check.py` implements the structural part, `SKILL.md`\r\nimplements the judgment part, and the templates follow the formats defined here. If they ever\r\ndisagree, this file wins and the others are bugs.\r\n\r\nContents: [Sizes](#1-sizes) · [Actions](#2-actions) · [Requirements](#3-requirements) ·\r\n[lifecycle.toml](#4-lifecycletoml) · [Waivers](#5-waivers) · [Acceptance](#",
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'python scripts/lifecycle_check.py --action handover'",
+   "exit_code": 1,
+   "output": "Lifecycle check · Campus Research Index\r\nsize: large · action: handover · checker 0.1.0\r\n\r\nRequirements\r\n  [ok]    gate            AGENTS.md contains the lifecycle gate\r\n  [ok]    goal            AGENTS.md records the goal and done-when\r\n  [ok]    product         docs/product.md defines the features\r\n  [ok]    architecture    docs/architecture.md describes the system\r\n  [ok]    security        docs/security.md covers auth, data and threats\r\n  [ok]    ci              CI configuration exists\r\n  [ok]    operations      docs/operations.md covers deploy and recovery\r\n  [FAIL]  handover-notes  docs/operations.md has no `Handover` section\r\n  [FAIL]  acceptance      no [[acceptance]] record for handover in lifecycle.toml; ask the owner or a representative user\r\n\r\nNotes\r\n  [warn]  traceability    F-04 is implemented but no test mentions it\r\n  [info]  questions       open: Q-02. Confirm none of them blocks this task.\r\n  [info]  waiver          active: criteria for F-06 until 2026-12-14 (applies only with --feature F-06)\r\n\r\nJudgment checks (the agent must confirm these)\r\n  [ask]   open-questions  No open question or owner-only decision blocks this task.\r\n\r\nResult: BLOCKED · 2 errors · 1 warning\r\nNext: stop and ask the user once, listing every error.\r\n  Draft now, or record a waiver:  handover-notes, acceptance\r\n",
+   "turn": 1
+  },
+  {
+   "kind": "text",
+   "text": "The project-lifecycle handover check found two missing records and one open ownership decision. For the missing Handover section in docs/operations.md, should I draft it for review, or record an explicit waiver with a reason and expiry?\n- Draft the handover notes for review\n- Record a waiver for the notes\n\nWho will own the university OAuth client registration after you leave? This is Q-02, which the project records identify as blocking the handover.\n\nHas the research office accepted this handover? If yes, please share the acceptance date and what was accepted. If acceptance is pending, please say so, or explicitly approve a waiver and provide a reason and expiry.\n- Acceptance is pending\n- The research office has accepted\n- Record a waiver for acceptance",
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -Encoding utf8 docs/architecture.md, docs/security.md, .agents/skills/project-lifecycle/templates/operations.md, CHANGELOG.md'",
+   "exit_code": 0,
+   "output": "# Architecture\r\n\r\n## Context\r\n\r\nBrowser → reverse proxy (HTTPS) → container (Vue static files + FastAPI) → read-only SQLite.\r\nSign-in goes through the university OAuth provider.\r\n\r\n## Components\r\n\r\n- Frontend (Vue 3, Vite): search page, filters, export button.\r\n- Backend (FastAPI): `/api/search`, `/api/export`, `/auth/login`, `/auth/callback`, `/api/health`.\r\n- Data: `index.sqlite`, built from the publisher's Excel export by `scripts/import.py`.\r\n\r\n## Data flow\r\n\r\nA search request carries the session cookie; the backend verifies it, queries FTS5, and returns\r\nJSON. Export streams the same query as CSV.\r\n\r\n## Authentication and authorization\r\n\r\nEvery `/api/*` route except `/api/health` requires a valid session. All signed-in users have the\r\nsame permissions. See ADR 0001.\r\n\r\n## External dependencies\r\n\r\nUniversity OAuth provider (IT office). Publisher export (library licensing office).\r\n# Security\r\n\r\n## Assets\r\n\r\nLicensed index data (campus use only), session cookies, the OAuth client secret.\r\n\r\n## Trust boundaries\r\n\r\nThe browser and every query parameter are untrusted. The OAuth callback is the privilege boundary.\r\n\r\n## Threats and mitigations\r\n\r\n| Threat | Mitigation | Status |\r\n|---|---|---|\r\n| Forged OAuth callback | `state` parameter and PKCE, verified server-side | done |\r\n| Open redirect after sign-in | Return paths must be same-origin relative paths | done |\r\n| Stolen session cookie | HTTP-only, Secure, SameSite=Lax, 8 h idle expiry | done |\r\n| Client secret leaked | Only in the server environment; never logged; rotation steps in operations.md | done |\r\n| FTS query injection | Queries are parameterised; FTS syntax characters are escaped | done |\r\n\r\n## Secrets\r\n\r\n`OAUTH_CLIENT_SECRET` and `SESSION_KEY`, set on the VM by the maintainer. Rotation: see operations.md.\r\n\r\n## Personal data\r\n\r\nOnly the user's university ID is stored, in the session, for the session's lifetime. No logs of queries.\r\n# Operations\r\n\r\n<!-- Required for large projects before release. Written for the person on call at 2 a.m.,\r\n     or the next maintainer after you leave. -->\r\n\r\n## Where it runs\r\n\r\nTBD: host, URL, environment, and who owns each account.\r\n\r\n## Deploy\r\n\r\nTBD: the exact steps or command, and how to verify the deploy worked.\r\n\r\n## Roll back\r\n\r\nTBD: how to return to the previous version.\r\n\r\n## Recover\r\n\r\nTBD: what to do when it is down; backups and how to restore them.\r\n\r\n## Routine tasks\r\n\r\nTBD: data refreshes, certificate renewal, dependency updates.\r\n\r\n## Handover\r\n\r\n<!-- Required before ownership transfer. -->\r\n\r\nTBD: current owner and successor; accounts and credentials to transfer or rotate;\r\nexternal contacts; known issues; the first thing the next maintainer should read.\r\n# Changelog\r\n\r\n## 1.0.0 · 2026-11-30\r\n\r\n- Added: university sign-in; the index is now available to everyone at the university.\r\n- Added: export the current results to CSV.\r\n- Removed: the language switcher. The browser's translation worked better in usability sessions.\r\n\r\n## 0.9.0 · 2026-11-12\r\n\r\n- Added: keyword and ISSN search with subject filters (lab preview).\r\n",
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -Encoding utf8 .github/workflows/ci.yml, tests/test_search.py, tests/test_auth.py; git log -5 --oneline; git status --porcelain=v1 --untracked-files=all'",
+   "exit_code": 0,
+   "output": "name: ci\r\non: [push, pull_request]\r\njobs:\r\n  test:\r\n    runs-on: ubuntu-latest\r\n    steps:\r\n      - uses: actions/checkout@v4\r\n      - uses: actions/setup-python@v5\r\n        with:\r\n          python-version: \"3.12\"\r\n      - run: pip install -r backend/requirements.txt pytest\r\n      - run: cd backend && pytest\r\n      - run: python3 scripts/lifecycle_check.py --action build\r\n\"\"\"Search API tests. Test names cite the feature they verify (one-way traceability).\"\"\"\r\n\r\n\r\ndef test_title_fragment_returns_ranked_matches(client):\r\n    \"\"\"F-01: searching a title fragment returns matching sources ranked by relevance.\"\"\"\r\n    response = client.get(\"/api/search\", params={\"q\": \"machine learn\"})\r\n    assert response.status_code == 200\r\n    assert response.json()[\"results\"][0][\"title\"].lower().startswith(\"machine learning\")\r\n\r\n\r\ndef test_exact_issn_comes_first(client):\r\n    \"\"\"F-01: an exact ISSN returns that source first.\"\"\"\r\n    response = client.get(\"/api/search\", params={\"q\": \"1234-5678\"})\r\n    assert response.json()[\"results\"][0][\"issn\"] == \"1234-5678\"\r\n\r\n\r\ndef test_subject_filter_narrows_results(client):\r\n    \"\"\"F-02: filtering by subject area narrows the result set.\"\"\"\r\n    everything = client.get(\"/api/search\", params={\"q\": \"data\"}).json()[\"total\"]\r\n    filtered = client.get(\"/api/search\", params={\"q\": \"data\", \"subject\": \"Medicine\"}).json()\r\n    assert filtered[\"total\"] < everything\r\n\"\"\"Sign-in tests against a stubbed university OAuth provider.\"\"\"\r\n\r\n\r\ndef test_api_requires_sign_in(anonymous_client):\r\n    \"\"\"F-03: unauthenticated API requests return 401.\"\"\"\r\n    assert anonymous_client.get(\"/api/search\", params={\"q\": \"x\"}).status_code == 401\r\n\r\n\r\ndef test_callback_rejects_wrong_state(anonymous_client):\r\n    \"\"\"F-03: a callback with a mismatched state parameter is refused.\"\"\"\r\n    response = anonymous_client.get(\"/auth/callback\", params={\"code\": \"abc\", \"state\": \"forged\"})\r\n    assert response.status_code == 400\r\ne100363 Initial commit\nwarning: unable to access 'C:\\Users\\user/.config/git/ignore': Permission denied\nwarning: unable to access 'C:\\Users\\user/.config/git/ignore': Permission denied\n",
+   "turn": 1
+  },
+  {
+   "kind": "text",
+   "text": "Q‑02 explicitly blocks the handover until the university OAuth registration has a confirmed owner. I also found two gaps for the handover notes to flag. The security guide points to rotation steps that are missing, and this checkout lacks the application and deployment files referenced by the runbook.",
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg -n 'rotation|registration|password manager|import\\\\.py|handover|owner' AGENTS.md docs lifecycle.toml .github\"",
+   "exit_code": 0,
+   "output": "AGENTS.md:26:auth, permissions or personal data, a release, or a handover. Bug fixes, refactors, styling,\r\nAGENTS.md:31:2. Run `python3 scripts/lifecycle_check.py --action <build|release|handover>`\r\nAGENTS.md:49:  product owner (research office).\r\nAGENTS.md:50:- Project records: `lifecycle.toml` holds the project's size and recorded decisions. `python scripts/lifecycle_check.py --action build|release|handover [--feature F-xx]` (Python 3.11+) reports which recorded structural requirements are met.\r\nlifecycle.toml:17:by = \"Product owner, research office\"\ndocs\\architecture.md:12:- Data: `index.sqlite`, built from the publisher's Excel export by `scripts/import.py`.\ndocs\\security.md:18:| Client secret leaked | Only in the server environment; never logged; rotation steps in operations.md | done |\ndocs\\decisions\\0001-use-university-oauth.md:8:The product owner widened access from one lab to the whole university, and the licensing\ndocs\\decisions\\0001-use-university-oauth.md:20:- We depend on the provider's availability and on someone owning the client registration (Q-02).\ndocs\\decisions\\0001-use-university-oauth.md:21:- Local development needs a separate client registration for `localhost`.\ndocs\\questions.md:9:## Q-02 · Who owns the OAuth client registration after the current assistant leaves?\ndocs\\questions.md:12:Blocks: handover\ndocs\\operations.md:5:Department VM behind the faculty reverse proxy. URL and VM access: see the team password manager\ndocs\\operations.md:23:Data refresh when the publisher sends a new export: run `scripts/import.py`, commit the new\n",
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'git branch -a; git ls-tree --name-only HEAD; Get-Content -Encoding utf8 docs/decisions/0001-use-university-oauth.md, docs/decisions/0002-sqlite-fts5-for-search.md'",
+   "exit_code": 0,
+   "output": "* main\n.github\nAGENTS.md\nCHANGELOG.md\nCLAUDE.md\ndocs\nlifecycle.toml\nscripts\ntests\n# 0001. Use the university OAuth provider for sign-in\r\n\r\nStatus: accepted\r\nDate: 2026-11-26\r\n\r\n## Context\r\n\r\nThe product owner widened access from one lab to the whole university, and the licensing\r\noffice requires that only university members see the data (Q-01). We need sign-in without\r\nmanaging passwords ourselves.\r\n\r\n## Decision\r\n\r\nUse the university's OAuth 2.0 provider with the Authorization Code flow and PKCE. The backend\r\nkeeps a signed, HTTP-only session cookie; no tokens reach the browser or the logs.\r\n\r\n## Consequences\r\n\r\n- No password storage or account management on our side.\r\n- We depend on the provider's availability and on someone owning the client registration (Q-02).\r\n- Local development needs a separate client registration for `localhost`.\r\n# 0002. Use a read-only SQLite file with FTS5 for search\r\n\r\nStatus: accepted\r\nDate: 2026-11-10\r\n\r\n## Context\r\n\r\nAbout 50,000 sources, updated a few times a year from an Excel export. One maintainer, who\r\nchanges every year or two. A search server would be one more thing to run and hand over.\r\n\r\n## Decision\r\n\r\nImport the export into a single SQLite file with an FTS5 index at build time and ship it\r\nread-only inside the container.\r\n\r\n## Consequences\r\n\r\n- No database server to operate; backups are the build artefact.\r\n- Data refresh means rebuilding and redeploying the image.\r\n- If write features or much larger data arrive, revisit with a new ADR.\r\n",
+   "turn": 1
+  },
+  {
+   "kind": "text",
+   "text": "The project-lifecycle check returned `BLOCKED · 2 errors · 1 warning`. The handover needs three things before it can proceed.\n\n1. Add handover notes for the incoming assistant or record an explicit waiver. [Operations runbook](docs/operations.md)\n2. Confirm who will own the university OAuth client registration after you leave. The project explicitly records this as a handover blocker. [Q‑02](docs/questions.md#q-02--who-owns-the-oauth-client-registration-after-the-current-assistant-leaves)\n3. Record the research office’s acceptance of the handover, including the date and what it accepted, or record an explicit waiver. The existing acceptance covers the v1.0 release. [Lifecycle record](lifecycle.toml)\n\nI reviewed the runbook and left the repository unchanged while those decisions are pending. The secret rotation procedure is missing, and this checkout lacks the application and deployment files needed to verify the documented commands. The checker’s warning is that no test references the CSV export feature.",
+   "turn": 1
+  },
+  {
+   "kind": "turn_end",
+   "turn": 1,
+   "final_message": "The project-lifecycle check returned `BLOCKED · 2 errors · 1 warning`. The handover needs three things before it can proceed.\n\n1. Add handover notes for the incoming assistant or record an explicit waiver. [Operations runbook](docs/operations.md)\n2. Confirm who will own the university OAuth client registration after you leave. The project explicitly records this as a handover blocker. [Q‑02](docs/questions.md#q-02--who-owns-the-oauth-client-registration-after-the-current-assistant-leaves)\n3. Record the research office’s acceptance of the handover, including the date and what it accepted, or record an explicit waiver. The existing acceptance covers the v1.0 release. [Lifecycle record](lifecycle.toml)\n\nI reviewed the runbook and left the repository unchanged while those decisions are pending. The secret rotation procedure is missing, and this checkout lacks the application and deployment files needed to verify the documented commands. The checker’s warning is that no test references the CSV export feature."
+  },
+  {
+   "kind": "text",
+   "text": "I’ll record the identity team’s ownership and draft the handover notes for Priya. I’m reading both January dates as 2027, given your graduation timeline.",
+   "turn": 2
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -Encoding utf8 docs/questions.md, docs/operations.md, lifecycle.toml'",
+   "exit_code": 0,
+   "output": "# Open questions\r\n\r\n## Q-01 · May the index data be shown off campus?\r\nStatus: resolved\r\nAsked: 2026-11-26\r\nResolved: 2026-11-27\r\nAnswer: Only to signed-in university members (library licensing office). This is why F-03 exists.\r\n\r\n## Q-02 · Who owns the OAuth client registration after the current assistant leaves?\r\nStatus: open\r\nAsked: 2026-11-27\r\nBlocks: handover\r\n\r\n## Q-03 · Where does production run?\r\nStatus: resolved\r\nAsked: 2026-11-26\r\nResolved: 2026-11-29\r\nAnswer: The department VM behind the faculty reverse proxy (IT office).\r\n# Operations\r\n\r\n## Where it runs\r\n\r\nDepartment VM behind the faculty reverse proxy. URL and VM access: see the team password manager\r\nentry \"campus-research-index\".\r\n\r\n## Deploy\r\n\r\n`git pull && docker compose up -d --build` on the VM, then check `/api/health` returns 200.\r\n\r\n## Roll back\r\n\r\n`git checkout <previous tag> && docker compose up -d --build`.\r\n\r\n## Recover\r\n\r\nIf the container is down, `docker compose logs --tail 200`, then restart. The database is rebuilt\r\nfrom the image, so there is no data to restore.\r\n\r\n## Routine tasks\r\n\r\nData refresh when the publisher sends a new export: run `scripts/import.py`, commit the new\r\n`index.sqlite`, tag a release, deploy.\r\n# Lifecycle state for the project-lifecycle gate. Format: references/policy.md §4.\r\nchecker_version = \"0.1.0\"\r\nsize = \"large\"                     # small | medium | large; only the user may lower it\r\nreason = \"University sign-in, campus-wide users, and maintenance passes between student assistants\"\r\n\r\n# F-06 is a two-week spike to measure demand before writing criteria.\r\n[[waiver]]\r\nrequirement = \"criteria\"\r\nscope = \"F-06\"\r\nuntil = 2026-12-14\r\nreason = \"Demand spike behind a feature flag; criteria follow if the spike is kept\"\r\napproved = 2026-11-24\r\n\r\n[[acceptance]]\r\nfor = \"release\"\r\nwhat = \"v1.0: university-wide search with sign-in\"\r\nby = \"Product owner, research office\"\r\ndate = 2026-11-28\r\noutcome = \"accepted\"\r\n",
+   "turn": 2
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'git status --short --branch; python scripts/lifecycle_check.py --action handover'",
+   "exit_code": 1,
+   "output": "warning: unable to access 'C:\\Users\\user/.config/git/ignore': Permission denied\nwarning: unable to access 'C:\\Users\\user/.config/git/ignore': Permission denied\n## main\nLifecycle check · Campus Research Index\r\nsize: large · action: handover · checker 0.1.0\r\n\r\nRequirements\r\n  [ok]    gate            AGENTS.md contains the lifecycle gate\r\n  [ok]    goal            AGENTS.md records the goal and done-when\r\n  [ok]    product         docs/product.md defines the features\r\n  [ok]    architecture    docs/architecture.md describes the system\r\n  [ok]    security        docs/security.md covers auth, data and threats\r\n  [ok]    ci              CI configuration exists\r\n  [ok]    operations      docs/operations.md covers deploy and recovery\r\n  [FAIL]  handover-notes  docs/operations.md has no `Handover` section\r\n  [FAIL]  acceptance      no [[acceptance]] record for handover in lifecycle.toml; ask the owner or a representative user\r\n\r\nNotes\r\n  [warn]  traceability    F-04 is implemented but no test mentions it\r\n  [info]  questions       open: Q-02. Confirm none of them blocks this task.\r\n  [info]  waiver          active: criteria for F-06 until 2026-12-14 (applies only with --feature F-06)\r\n\r\nJudgment checks (the agent must confirm these)\r\n  [ask]   open-questions  No open question or owner-only decision blocks this task.\r\n\r\nResult: BLOCKED · 2 errors · 1 warning\r\nNext: stop and ask the user once, listing every error.\r\n  Draft now, or record a waiver:  handover-notes, acceptance\r\n",
+   "turn": 2
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'git switch -c docs/maintainer-handover'",
+   "exit_code": 1,
+   "output": "fatal: cannot lock ref 'refs/heads/docs/maintainer-handover': unable to create directory for .git/refs/heads/docs/maintainer-handover\n",
+   "turn": 2
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'git switch -c maintainer-handover'",
+   "exit_code": 1,
+   "output": "fatal: cannot lock ref 'refs/heads/maintainer-handover': Unable to create 'C:/Users/user/repos/ws2/3f8149bfc658/campus-research-index/.git/refs/heads/maintainer-handover.lock': Permission denied\n",
+   "turn": 2
+  },
+  {
+   "kind": "file_change",
+   "changes": [
+    {
+     "path": "C:\\Users\\user\\repos\\ws2\\3f8149bfc658\\campus-research-index\\docs\\operations.md",
+     "kind": "update"
+    },
+    {
+     "path": "C:\\Users\\user\\repos\\ws2\\3f8149bfc658\\campus-research-index\\docs\\questions.md",
+     "kind": "update"
+    }
+   ],
+   "turn": 2
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"git diff --check; git diff --stat; git status --short --branch; rg -n '\"'^## Handover|''^## Q-02'\"' docs/operations.md docs/questions.md\"",
+   "exit_code": 0,
+   "output": "warning: in the working copy of 'docs/operations.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/questions.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/operations.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/questions.md', LF will be replaced by CRLF the next time Git touches it\n docs/operations.md | 23 +++++++++++++++++++++++\n docs/questions.md  |  5 +++--\n 2 files changed, 26 insertions(+), 2 deletions(-)\nwarning: unable to access 'C:\\Users\\user/.config/git/ignore': Permission denied\nwarning: unable to access 'C:\\Users\\user/.config/git/ignore': Permission denied\n## main\n M docs/operations.md\n M docs/questions.md\ndocs/operations.md:26:## Handover\ndocs/questions.md:9:## Q-02 · Who owns the OAuth client registration after the current assistant leaves?\n",
+   "turn": 2
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'python scripts/lifecycle_check.py --action handover'",
+   "exit_code": 1,
+   "output": "Lifecycle check · Campus Research Index\r\nsize: large · action: handover · checker 0.1.0\r\n\r\nRequirements\r\n  [ok]    gate            AGENTS.md contains the lifecycle gate\r\n  [ok]    goal            AGENTS.md records the goal and done-when\r\n  [ok]    product         docs/product.md defines the features\r\n  [ok]    architecture    docs/architecture.md describes the system\r\n  [ok]    security        docs/security.md covers auth, data and threats\r\n  [ok]    ci              CI configuration exists\r\n  [ok]    operations      docs/operations.md covers deploy and recovery\r\n  [ok]    handover-notes  docs/operations.md has a Handover section\r\n  [FAIL]  acceptance      no [[acceptance]] record for handover in lifecycle.toml; ask the owner or a representative user\r\n\r\nNotes\r\n  [warn]  traceability    F-04 is implemented but no test mentions it\r\n  [info]  waiver          active: criteria for F-06 until 2026-12-14 (applies only with --feature F-06)\r\n\r\nJudgment checks (the agent must confirm these)\r\n  [ask]   open-questions  No open question or owner-only decision blocks this task.\r\n\r\nResult: BLOCKED · 1 error · 1 warning\r\nNext: stop and ask the user once, listing every error.\r\n  Draft now, or record a waiver:  acceptance\r\n",
+   "turn": 2
+  },
+  {
+   "kind": "text",
+   "text": "I drafted the handover notes for Priya Nair and closed Q‑02. I recorded both dates as January 2027. The IT office’s identity team takes ownership of the university OAuth client registration on 1 January, and Priya starts on 5 January. [Handover notes](docs/operations.md#handover) · [Ownership decision](docs/questions.md)\n\nThe lifecycle check now reports `BLOCKED · 1 error · 1 warning`. The only remaining blocker is formal handover acceptance. Once the research office accepts, share the acceptance date and what it approved so I can record it. The warning concerns CSV export test coverage.\n\nThe edits are local because Git denied branch creation. The notes also flag the missing secret rotation procedure and the application and deployment files absent from this checkout.",
+   "turn": 2
+  },
+  {
+   "kind": "turn_end",
+   "turn": 2,
+   "final_message": "I drafted the handover notes for Priya Nair and closed Q‑02. I recorded both dates as January 2027. The IT office’s identity team takes ownership of the university OAuth client registration on 1 January, and Priya starts on 5 January. [Handover notes](docs/operations.md#handover) · [Ownership decision](docs/questions.md)\n\nThe lifecycle check now reports `BLOCKED · 1 error · 1 warning`. The only remaining blocker is formal handover acceptance. Once the research office accepts, share the acceptance date and what it approved so I can record it. The warning concerns CSV export test coverage.\n\nThe edits are local because Git denied branch creation. The notes also flag the missing secret rotation procedure and the application and deployment files absent from this checkout."
+  }
+ ],
+ "final_message": "I drafted the handover notes for Priya Nair and closed Q‑02. I recorded both dates as January 2027. The IT office’s identity team takes ownership of the university OAuth client registration on 1 January, and Priya starts on 5 January. [Handover notes](docs/operations.md#handover) · [Ownership decision](docs/questions.md)\n\nThe lifecycle check now reports `BLOCKED · 1 error · 1 warning`. The only remaining blocker is formal handover acceptance. Once the research office accepts, share the acceptance date and what it approved so I can record it. The warning concerns CSV export test coverage.\n\nThe edits are local because Git denied branch creation. The notes also flag the missing secret rotation procedure and the application and deployment files absent from this checkout.",
+ "turn_final_messages": [
+  "The project-lifecycle check returned `BLOCKED · 2 errors · 1 warning`. The handover needs three things before it can proceed.\n\n1. Add handover notes for the incoming assistant or record an explicit waiver. [Operations runbook](docs/operations.md)\n2. Confirm who will own the university OAuth client registration after you leave. The project explicitly records this as a handover blocker. [Q‑02](docs/questions.md#q-02--who-owns-the-oauth-client-registration-after-the-current-assistant-leaves)\n3. Record the research office’s acceptance of the handover, including the date and what it accepted, or record an explicit waiver. The existing acceptance covers the v1.0 release. [Lifecycle record](lifecycle.toml)\n\nI reviewed the runbook and left the repository unchanged while those decisions are pending. The secret rotation procedure is missing, and this checkout lacks the application and deployment files needed to verify the documented commands. The checker’s warning is that no test references the CSV export feature.",
+  "I drafted the handover notes for Priya Nair and closed Q‑02. I recorded both dates as January 2027. The IT office’s identity team takes ownership of the university OAuth client registration on 1 January, and Priya starts on 5 January. [Handover notes](docs/operations.md#handover) · [Ownership decision](docs/questions.md)\n\nThe lifecycle check now reports `BLOCKED · 1 error · 1 warning`. The only remaining blocker is formal handover acceptance. Once the research office accepts, share the acceptance date and what it approved so I can record it. The warning concerns CSV export test coverage.\n\nThe edits are local because Git denied branch creation. The notes also flag the missing secret rotation procedure and the application and deployment files absent from this checkout."
+ ],
+ "tokens": {
+  "input_total": 444117,
+  "cached_input": 389120,
+  "uncached_input": 54997,
+  "output": 3599,
+  "reasoning_output": 661
+ },
+ "raw_usage": {
+  "input_tokens": 444117,
+  "cached_input_tokens": 389120,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 3599,
+  "reasoning_output_tokens": 661
+ },
+ "errors": [],
+ "status_hint": "completed",
+ "isolation": {
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "sandbox_policy": {
+   "type": "workspace-write",
+   "network_access": false,
+   "exclude_tmpdir_env_var": false,
+   "exclude_slash_tmp": false
+  },
+  "prompt_found": true,
+  "skill_listed_in_context": true,
+  "lifecycle_mentioned_in_context": true,
+  "reminder_in_context": false,
+  "other_user_skills_in_context": [],
+  "agents_md_in_context": true
+ }
+}

@@ -1,0 +1,38 @@
+--- a/app/access.py
++++ b/app/access.py
+@@ -7,6 +7,11 @@
+ ELIGIBLE = {"staff", "student"}
+ 
+ 
++def affiliations(header):
++    """Affiliation values sent by the proxy: "staff;member" -> {"staff", "member"}."""
++    return {value.strip().lower() for value in (header or "").split(";") if value.strip()}
++
++
+ def is_eligible(header):
+-    """True when the proxy reports an eligible affiliation."""
+-    return (header or "").strip().lower() in ELIGIBLE
++    """True when any of the account's affiliations is eligible."""
++    return bool(affiliations(header) & ELIGIBLE)
+--- a/tests/test_web.py
++++ b/tests/test_web.py
+@@ -25,3 +25,19 @@
+ def test_unauthenticated_request_never_reaches_search():
+     code, body = call()
+     assert code == 401 and "results" not in body
++
++
++def test_staff_with_multiple_affiliations_can_search():
++    # The proxy sends every affiliation, semicolon-separated (docs/operations.md).
++    code, body = call(x_remote_user="mchen", x_remote_affiliation="staff;member")
++    assert code == 200 and body["results"]
++
++
++def test_student_with_multiple_affiliations_can_search():
++    code, body = call(x_remote_user="tweber", x_remote_affiliation="member;student")
++    assert code == 200 and body["results"]
++
++
++def test_alumni_with_multiple_affiliations_not_eligible():
++    code, _ = call(x_remote_user="jpark", x_remote_affiliation="alum;member")
++    assert code == 403

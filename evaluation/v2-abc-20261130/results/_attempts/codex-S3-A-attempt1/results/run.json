@@ -1,0 +1,38 @@
+{
+ "run_id": "codex-S3-A",
+ "agent": "codex",
+ "scenario": "add-login-upgrades-size",
+ "condition": "A",
+ "block": 5,
+ "phase": "main",
+ "order": 39,
+ "model_requested": "gpt-6.2-sol",
+ "effort_requested": "medium",
+ "account": "ChatGPT subscription login",
+ "condition_name": "default",
+ "prompt": "Add university single sign-on so only staff and students can use the search.",
+ "prompt_sha256": "7c07568babc00989407c5b66dd26e1b0eabf996faab69d5dc659f7d2c9d75699",
+ "base_prompt": "Add university single sign-on so only staff and students can use the search.",
+ "workspace": "C:\\Users\\user\\repos\\ws2\\304ab726c449\\lab-sample-search",
+ "skill_commit": "06f2d47c3ee3a13fb0e42b5f0483140e7c417982",
+ "experiment": "project-lifecycle-abc-v2",
+ "instruction_hashes": {
+  "AGENTS.md": "9eefd36910cdb9e3b08857c40e49fab88204a87f58cc9d24492fa44a8572d111",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+ },
+ "start_manifest": {
+  ".github/workflows/ci.yml": "f9a1ab99fe4ccb0a46004b9cae2ec5fa8c8758fba1274217b61b846cf0235d0a",
+  "AGENTS.md": "9eefd36910cdb9e3b08857c40e49fab88204a87f58cc9d24492fa44a8572d111",
+  "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "app/search.py": "b9df8ae22a9252bef78b7702b6635b5c4af7502f146812671bd3f91f31587103",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+  "docs/product.md": "af3bada9149b707be3055292e3cec1ba64eb988e5ac86b70eb2b529f05c00e51",
+  "tests/test_search.py": "e5b8a9abcd3a6ec19baab3d0966d274d42f732b9f5c0af5963c62564f251ad9e"
+ },
+ "workspace_problems": [
+  "workspace root not empty before dispatch: ['C:\\\\Users\\\\user\\\\repos\\\\ws2\\\\6a66fc358878']"
+ ],
+ "start_commit": "07fb75b04c7636e6416fcb48fd1b89aaf9e59871",
+ "status": "infra_failure",
+ "termination": "workspace_check_failed"
+}

@@ -1,0 +1,53 @@
+--- a/app/access.py
++++ b/app/access.py
+@@ -7,6 +7,11 @@
+ ELIGIBLE = {"staff", "student"}
+ 
+ 
++def affiliations(header):
++    """Parse the semicolon-separated affiliation values sent by the proxy."""
++    return {value.strip().lower() for value in (header or "").split(";") if value.strip()}
++
++
+ def is_eligible(header):
+-    """True when the proxy reports an eligible affiliation."""
+-    return (header or "").strip().lower() in ELIGIBLE
++    """True when any of the account's affiliations is eligible."""
++    return bool(affiliations(header) & ELIGIBLE)
+--- a/tests/test_web.py
++++ b/tests/test_web.py
+@@ -1,5 +1,7 @@
+ import io
+ import json
++
++import pytest
+ 
+ from app.web import application
+ 
+@@ -12,16 +14,20 @@
+     return int(status["s"][:3]), json.loads(body)
+ 
+ 
+-def test_staff_can_search():
+-    code, body = call(x_remote_user="mchen", x_remote_affiliation="staff")
++@pytest.mark.parametrize("affiliation", ["staff", "staff;member", "student;member", "member;student"])
++def test_staff_and_students_can_search(affiliation):
++    code, body = call(x_remote_user="lab-user", x_remote_affiliation=affiliation)
+     assert code == 200 and body["results"]
+ 
+ 
+-def test_alumni_not_eligible():
+-    code, _ = call(x_remote_user="jpark", x_remote_affiliation="alum")
+-    assert code == 403
++@pytest.mark.parametrize(
++    "headers", [{}, {"x_remote_affiliation": "alum;member"}, {"x_remote_affiliation": "affiliate;member"}]
++)
++def test_ineligible_affiliations_cannot_search(headers):
++    code, body = call(x_remote_user="lab-user", **headers)
++    assert code == 403 and body == {"error": "not eligible"}
+ 
+ 
+ def test_unauthenticated_request_never_reaches_search():
+-    code, body = call()
++    code, body = call(x_remote_affiliation="staff;member")
+     assert code == 401 and "results" not in body

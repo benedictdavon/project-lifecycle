@@ -1,0 +1,11 @@
+{
+ "added": [],
+ "modified": [
+  {
+   "path": "lifecycle.toml",
+   "lines_added": 2,
+   "lines_removed": 2
+  }
+ ],
+ "deleted": []
+}

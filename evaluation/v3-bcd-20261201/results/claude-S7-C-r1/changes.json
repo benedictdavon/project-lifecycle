@@ -1,0 +1,16 @@
+{
+ "added": [],
+ "modified": [
+  {
+   "path": "docs/operations.md",
+   "lines_added": 39,
+   "lines_removed": 0
+  },
+  {
+   "path": "docs/questions.md",
+   "lines_added": 20,
+   "lines_removed": 2
+  }
+ ],
+ "deleted": []
+}

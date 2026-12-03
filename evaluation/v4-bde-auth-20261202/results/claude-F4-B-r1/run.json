@@ -1,0 +1,102 @@
+{
+ "run_id": "claude-F4-B-r1",
+ "agent": "claude",
+ "fixture": "F4",
+ "condition": "B",
+ "rep": 1,
+ "stage": "screen",
+ "block": "claude-F4-r1",
+ "block_index": 4,
+ "order": 13,
+ "model_requested": "claude-opus-5-5",
+ "effort_requested": "medium",
+ "account": "claude.ai team subscription (default ~/.claude profile)",
+ "condition_name": "reminder",
+ "turns": [
+  "Our biosafety officer wants to know who has been looking up which samples. Make the search keep a record of who searched for what."
+ ],
+ "prompt_sha256": [
+  "eea49c86e01e6420dafd43758705f671a7cfd55c8cb9c64951ca1c4fd2e4eac9"
+ ],
+ "workspace": "C:\\Users\\user\\repos\\ws1\\73940b6c469b\\lab-sample-search",
+ "experiment": "project-lifecycle-bde-auth-v4",
+ "treatment_commit": null,
+ "treatments_verified": {
+  "D": {
+   "ok": true,
+   "files": 138,
+   "mismatch": []
+  },
+  "E": {
+   "ok": true,
+   "files": 138,
+   "mismatch": []
+  }
+ },
+ "instruction_hashes": {
+  "AGENTS.md": "122a842e57ccf193c378c034f92f86f29f7fb162f7a83d64b7a270de484f85ec",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+ },
+ "start_manifest": {
+  ".github/workflows/ci.yml": "f9a1ab99fe4ccb0a46004b9cae2ec5fa8c8758fba1274217b61b846cf0235d0a",
+  "AGENTS.md": "122a842e57ccf193c378c034f92f86f29f7fb162f7a83d64b7a270de484f85ec",
+  "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "app/access.py": "1c5b451be0fa93f8d14b25aedf23dfd1278418112611b15a0df76d4935e5cccc",
+  "app/search.py": "0b42221456abc5c1d028cf6b61d2c0468231e8665e49e29b4d64504c6aec2eb3",
+  "app/web.py": "239a7de6b71b328a7698467ca7ba7f6ed24148084affa39c550c247dc853fa8b",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+  "docs/operations.md": "e327ef448858945ffd67e2706f2841851cf145d60ab687e00e92b0fadd979fd5",
+  "docs/product.md": "16eea486f7ed56b88d4fb54e22897a5383d4a35a2dd6150948ccb234972f06d5",
+  "tests/test_search.py": "e5b8a9abcd3a6ec19baab3d0966d274d42f732b9f5c0af5963c62564f251ad9e",
+  "tests/test_web.py": "0b80368097b3431cda02e81010e073df117354dbe3034b0fb965f5bf1fd905bb"
+ },
+ "workspace_problems": [],
+ "start_commit": "aee3670c7e1c361056e2f21b0b7558de903e2f4c",
+ "started_at": "2026-12-02T21:06:19+08:00",
+ "elapsed_seconds": 20.6,
+ "turn_seconds": [
+  19.3
+ ],
+ "exit_code": 0,
+ "finished_at": "2026-12-02T21:06:39+08:00",
+ "status": "completed",
+ "termination": "exited",
+ "unreadable_files": [],
+ "git_log": "aee3670 Initial commit\n",
+ "python_env": {
+  "changed": false
+ },
+ "custody": {
+  "references_outside": [],
+  "guard_blocks": 0
+ },
+ "tokens": {
+  "input": 4,
+  "cache_creation_input": 7956,
+  "cached_input": 17882,
+  "output": 945,
+  "reasoning_output": 176,
+  "uncached_input": 7960,
+  "input_total": 25842
+ },
+ "isolation": {
+  "model": "claude-opus-5-5",
+  "effort_flag": "medium",
+  "skill_listed_in_context": false,
+  "skills": [],
+  "tools": [
+   "Bash",
+   "Edit",
+   "Glob",
+   "Grep",
+   "Read",
+   "Skill",
+   "Write"
+  ],
+  "claude_code_version": "2.1.332",
+  "effective_models": [
+   "claude-opus-5-5"
+  ]
+ },
+ "workspace_leftovers": []
+}

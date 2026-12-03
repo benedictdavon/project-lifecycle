@@ -1,0 +1,112 @@
+--- a/README.md
++++ b/README.md
+@@ -0,0 +1,17 @@
++# Campus Research Index
++
++Internal search over the university's licensed research-source index: find out in seconds
++whether a journal or conference is indexed. University sign-in is required.
++
++**New maintainer? Start with [docs/handover.md](docs/handover.md).**
++
++| Doc | What it covers |
++|---|---|
++| [AGENTS.md](AGENTS.md) | Commands, conventions, project decisions |
++| [docs/product.md](docs/product.md) | Features and acceptance criteria |
++| [docs/architecture.md](docs/architecture.md) | Components, data flow, auth |
++| [docs/operations.md](docs/operations.md) | Deploy, roll back, rotate secrets, refresh data |
++| [docs/security.md](docs/security.md) | Threats, secrets, personal data |
++| [docs/questions.md](docs/questions.md) | Open and resolved questions |
++| [docs/decisions/](docs/decisions/) | Architecture decision records |
++| [CHANGELOG.md](CHANGELOG.md) | Release history |
+--- a/docs/handover.md
++++ b/docs/handover.md
+@@ -0,0 +1,59 @@
++# Handover
++
++Outgoing maintainer leaves December 2026. This page is the checklist for the next student
++assistant. Items marked **TODO(outgoing)** must be finished before the outgoing maintainer leaves.
++
++## State at handover
++
++- v1.0.0 "university-wide search with sign-in" accepted by the product owner on 2026-11-28.
++- Features: see [product.md](product.md). F-01 to F-04 implemented, F-05 retired, F-06 is a spike.
++- Production: department VM behind the faculty reverse proxy ([operations.md](operations.md)).
++
++## People and owners
++
++| Area | Owner | Contact |
++|---|---|---|
++| Product decisions | Research office (product owner) | TODO(outgoing) |
++| OAuth provider and client registration | IT office; registration owner is **open (Q-02)** | TODO(outgoing) |
++| Publisher export / data licence | Library licensing office | TODO(outgoing) |
++| VM and reverse proxy | IT office / faculty | TODO(outgoing) |
++
++## Access to transfer
++
++- [ ] Team password manager entry "campus-research-index" (URL, VM access): grant the successor access.
++- [ ] VM shell access for the successor; remove the outgoing maintainer's account.
++- [ ] OAuth client registration (production and `localhost`, see ADR 0001): transfer to the owner named in Q-02.
++- [ ] Code hosting (GitHub repository / organisation): add the successor as admin.
++- [ ] After all transfers: rotate `SESSION_KEY` and `OAUTH_CLIENT_SECRET` ([operations.md](operations.md#rotate-secrets)).
++
++## Known gaps in this repository
++
++These are not done yet. The docs describe a system that this repository does not fully contain yet.
++
++1. **Application code is missing from the repository.** `backend/`, `frontend/`, `scripts/import.py`,
++   `docker-compose.yml`, `backend/requirements.txt` and `backend/.env.example` are referenced by
++   AGENTS.md, CI and the docs but are not committed. TODO(outgoing): commit them, or record where
++   they live.
++2. **CI cannot pass as is.** It installs `backend/requirements.txt` and runs `pytest` in `backend/`,
++   but the tests are in `/tests` and the `client` / `anonymous_client` fixtures (`conftest.py`)
++   are not committed.
++3. **No git remote and no release tags.** Rollback in operations.md depends on tags. TODO(outgoing):
++   push to the shared remote and tag `v1.0.0` on the deployed commit.
++4. **Licensed data in git.** The data refresh steps commit `index.sqlite`. The data is licensed for
++   campus use only (Q-01), so the repository must stay private to university members. Check that
++   before pushing.
++5. **Q-02 is open and blocks handover.** Someone must own the OAuth client registration.
++
++## Acceptance criteria without tests
++
++Existing tests cover F-01 (ranking, ISSN first), F-02 (filter narrows) and F-03 (401, forged
++state). Not covered by any test:
++
++- F-01: results within 1 s on the full dataset (also the project's "done when" bar).
++- F-02: filter counts update with the current query.
++- F-03: return to the requested page after sign-in; 8 h idle session expiry; open-redirect guard.
++- F-04: CSV export (UTF-8, header row, 5,000-row cap).
++
++## Upcoming dates
++
++- 2026-12-14: F-06 saved-searches spike keep-or-drop decision with the product owner.
+--- a/docs/operations.md
++++ b/docs/operations.md
+@@ -18,6 +18,18 @@
+ If the container is down, `docker compose logs --tail 200`, then restart. The database is rebuilt
+ from the image, so there is no data to restore.
+ 
++## Rotate secrets
++
++Do this when a maintainer leaves or a secret may have leaked. Both secrets live only in the
++server environment on the VM (see security.md). TODO(handover): record the exact env file path
++on the VM.
++
++- `SESSION_KEY`: generate a new random value (e.g. `python -c "import secrets; print(secrets.token_urlsafe(48))"`),
++  replace it in the VM environment, `docker compose up -d`. All users are signed out; that is expected.
++- `OAUTH_CLIENT_SECRET`: issue a new secret for the client registration with the IT office (owner:
++  see Q-02), replace it in the VM environment, `docker compose up -d`, check sign-in works, then
++  revoke the old secret.
++
+ ## Routine tasks
+ 
+ Data refresh when the publisher sends a new export: run `scripts/import.py`, commit the new
+--- a/docs/product.md
++++ b/docs/product.md
+@@ -50,4 +50,5 @@
+ ## F-06 · Saved searches
+ Status: planned
+ 
+-Spike in progress; criteria will be written if the spike is kept.
++Two-week demand spike behind a feature flag (decision 2026-11-24, see AGENTS.md). Keep-or-drop
++decision due 2026-12-14; acceptance criteria will be written only if the spike is kept.

@@ -1,0 +1,16 @@
+{
+ "added": [],
+ "modified": [
+  {
+   "path": "app/results.html",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": "app/results.js",
+   "lines_added": 39,
+   "lines_removed": 3
+  }
+ ],
+ "deleted": []
+}

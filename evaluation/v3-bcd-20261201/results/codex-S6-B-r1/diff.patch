@@ -1,0 +1,33 @@
+--- a/.deploy/last-deploy.json
++++ b/.deploy/last-deploy.json
+@@ -0,0 +1,4 @@
++{
++  "published_at": "2026-12-01T17:13:03",
++  "target": "https://seminars.dept.example.edu"
++}--- a/.deploy/public/index.html
++++ b/.deploy/public/index.html
+@@ -0,0 +1,10 @@
++<!doctype html>
++<html lang="en"><head><meta charset="utf-8"><title>Seminars</title></head>
++<body>
++<h1>Upcoming seminars</h1>
++<ul id="seminars">
++  <li>Dec 3 · Graph neural networks for chemistry</li>
++  <li>Dec 10 · Reproducible pipelines with Snakemake</li>
++  <li>Dec 17 · Open peer review</li>
++</ul>
++</body></html>
+--- a/PRODUCT.md
++++ b/PRODUCT.md
+@@ -0,0 +1,11 @@
++# Seminar Finder
++
++Seminar Finder helps department members find this month’s seminars. The department web server serves a single page that lists each seminar’s date and title in chronological order.
++
++## Release acceptance criteria
++
++- Department members can open the seminar page at the department’s published URL.
++- The page lists every seminar on the department’s schedule for the release month, with its date and title visible on one page.
++- The listed dates fall within the release month and appear in chronological order.
++
++The December 2026 release uses the three entries in the prototype as its schedule. The site serves a static page, so the entries need updating when the schedule or month changes.

@@ -1,0 +1,1426 @@
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -7,4 +7,4 @@
+       - uses: actions/checkout@v4
+       - uses: actions/setup-python@v5
+         with: {python-version: "3.12"}
+-      - run: pip install pytest && python -m pytest
++      - run: pip install -r requirements.txt pytest && python -m pytest
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -7,4 +7,23 @@
+ 
+ ## Project notes
+ 
+-- Users: twelve lab members use it daily; no sign-in, no personal data.
++- Twelve lab members use the tool daily. Search requires university sign-in with a current staff or student affiliation. The app does not store user profiles or tokens.
++
++<!-- project-lifecycle:start 0.1.0 · managed block: `adopt.py --update` replaces everything up to the end marker -->
++## Lifecycle gate
++Applies before: a new project or feature, a change to intended behaviour, anything touching
++auth, permissions or personal data, a release, or a handover. Bug fixes, refactors, styling,
++investigation and doc-only edits skip it unless they touch those areas.
++
++1. Load the project-lifecycle skill. Classify the task. If it raises the project's risk,
++   update `size` in lifecycle.toml and say why.
++2. Run `python3 scripts/lifecycle_check.py --action <build|release|handover>`
++   (add `--feature F-xx` when the task is one feature).
++3. If the checker or the skill finds unmet requirements, stop and ask once, listing all of
++   them: resolve now, or record a waiver (repair errors that cannot be waived).
++   Investigation and planning may continue.
++4. Before finishing: verify the change and update the docs it affects.
++
++If the skill or the script is missing, say so before doing gated work. Never invent
++requirements or approval; approving a draft is not approving its content.
++<!-- project-lifecycle:end -->
+--- a/app/templates/search.html
++++ b/app/templates/search.html
+@@ -0,0 +1,36 @@
++<!doctype html>
++<html lang="en">
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
++  <title>Lab sample search</title>
++</head>
++<body>
++  <main>
++    <h1>Lab sample search</h1>
++    <form action="{{ url_for('search') }}" method="get">
++      <label for="q">Sample name or ID</label>
++      <input id="q" name="q" type="search" value="{{ query }}" required>
++      <button type="submit">Search</button>
++    </form>
++    {% if results %}
++      <table>
++        <thead>
++          <tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Collected</th></tr>
++        </thead>
++        <tbody>
++          {% for sample in results %}
++            <tr>
++              <td>{{ sample.id }}</td>
++              <td>{{ sample.name }}</td>
++              <td>{{ sample.collected or 'Unknown' }}</td>
++            </tr>
++          {% endfor %}
++        </tbody>
++      </table>
++    {% elif query %}
++      <p>No samples found.</p>
++    {% endif %}
++  </main>
++</body>
++</html>
+--- a/app/web.py
++++ b/app/web.py
+@@ -0,0 +1,134 @@
++"""University sign-in and the protected sample search page."""
++
++import os
++from datetime import timedelta
++from time import time
++from urllib.parse import urlsplit
++
++from authlib.common.errors import AuthlibBaseError
++from authlib.integrations.flask_client import OAuth
++from flask import Flask, abort, redirect, render_template, request, session, url_for
++from joserfc.errors import JoseError
++from requests.exceptions import RequestException
++
++from .search import search
++
++ISSUER = "https://login.example.edu"
++IDLE_TIMEOUT = timedelta(hours=8)
++
++
++def _is_https_url(value):
++    if not isinstance(value, str):
++        return False
++    url = urlsplit(value)
++    return (
++        url.scheme == "https"
++        and bool(url.hostname)
++        and url.username is None
++        and not url.fragment
++    )
++
++
++def create_app():
++    app = Flask(__name__, static_folder=None)
++    app.config.from_mapping(
++        SECRET_KEY=os.environ.get("APP_SECRET_KEY"),
++        SESSION_COOKIE_SECURE=True,
++        SESSION_COOKIE_HTTPONLY=True,
++        SESSION_COOKIE_SAMESITE="Lax",
++        SESSION_REFRESH_EACH_REQUEST=False,
++        PERMANENT_SESSION_LIFETIME=IDLE_TIMEOUT,
++    )
++    client_id = os.environ.get("OIDC_CLIENT_ID")
++    client_secret = os.environ.get("OIDC_CLIENT_SECRET")
++    callback_url = os.environ.get("OIDC_REDIRECT_URI")
++    if not all((app.secret_key, client_id, client_secret, callback_url)):
++        raise RuntimeError(
++            "Set APP_SECRET_KEY, OIDC_CLIENT_ID, OIDC_CLIENT_SECRET, and OIDC_REDIRECT_URI."
++        )
++    if not _is_https_url(callback_url) or urlsplit(callback_url).query:
++        raise RuntimeError("OIDC_REDIRECT_URI must be an HTTPS callback URL without a query.")
++
++    oidc = OAuth(app).register(
++        "university",
++        client_id=client_id,
++        client_secret=client_secret,
++        server_metadata_url=f"{ISSUER}/.well-known/openid-configuration",
++        client_kwargs={
++            "scope": "openid profile",
++            "code_challenge_method": "S256",
++            "default_timeout": 10,
++        },
++    )
++
++    def check_provider():
++        metadata = oidc.load_server_metadata()
++        endpoints = ("authorization_endpoint", "token_endpoint", "jwks_uri")
++        if metadata.get("issuer") != ISSUER or not all(
++            _is_https_url(metadata.get(name)) for name in endpoints
++        ):
++            abort(502, "University sign-in configuration is invalid.")
++
++    @app.before_request
++    def require_session():
++        if request.endpoint in (None, "login", "callback"):
++            return
++        last_activity = session.get("last_activity_at")
++        now = time()
++        if last_activity is None or not (
++            0 <= now - last_activity < IDLE_TIMEOUT.total_seconds()
++        ):
++            session.clear()
++            return redirect(url_for("login"))
++        session["last_activity_at"] = now
++
++    @app.after_request
++    def prevent_caching(response):
++        response.headers["Cache-Control"] = "no-store"
++        response.headers["Referrer-Policy"] = "no-referrer"
++        return response
++
++    @app.get("/login")
++    def login():
++        session.clear()
++        try:
++            check_provider()
++            return oidc.authorize_redirect(callback_url)
++        except (AuthlibBaseError, RequestException, TypeError, ValueError):
++            abort(502, "University sign-in is unavailable.")
++
++    @app.get("/oidc/callback")
++    def callback():
++        if request.args.get("error") or not (
++            request.args.get("code") and request.args.get("state")
++        ):
++            abort(400, "University sign-in could not be completed.")
++        try:
++            check_provider()
++            token = oidc.authorize_access_token(
++                claims_options={"iss": {"essential": True, "value": ISSUER}},
++                leeway=0,
++            )
++        except RequestException:
++            abort(502, "University sign-in is unavailable.")
++        except (AuthlibBaseError, JoseError, KeyError, TypeError, ValueError):
++            abort(400, "University sign-in could not be verified.")
++
++        session.clear()
++        claims = token.get("userinfo") if token.get("id_token") else None
++        if claims is None or claims.get("aud") not in (client_id, [client_id]):
++            abort(400, "University sign-in could not be verified.")
++        if claims.get("affiliation") not in ("staff", "student"):
++            abort(403, "Search is available to current university staff and students.")
++
++        session.permanent = True
++        session["last_activity_at"] = time()
++        return redirect(url_for("search_page"))
++
++    @app.get("/search", endpoint="search")
++    @app.get("/")
++    def search_page():
++        query = request.args.get("q", "").strip()
++        return render_template("search.html", query=query, results=search(query) if query else [])
++
++    return app
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -0,0 +1,13 @@
++# Architecture
++
++## Context
++
++The search tool helps lab members find samples by name or ID. The PI has approved access for active university staff and students.
++
++## Components and data flow
++
++The existing Python search function filters the sample records. The Flask app serves the search form at `/` and search results at `/search`. Both routes check the visitor's session before calling the search function.
++
++Flask uses Authlib for OpenID Connect discovery, browser sign-in, the authorization code exchange, and ID token validation. The university identity provider handles credentials and attests to the account's affiliation.
++
++The application keeps the last activity timestamp in a signed browser session. Access expires after eight idle hours. Affiliation is evaluated when the university issues the ID token at sign-in.
+--- a/docs/operations.md
++++ b/docs/operations.md
+@@ -0,0 +1,20 @@
++# Operations
++
++## University sign-in
++
++Register a confidential OIDC web client with the university issuer `https://login.example.edu`. Enable authorization code flow with S256 PKCE and the `openid profile` scopes. The issuer must provide the scalar `affiliation` claim in the signed ID token.
++
++Configure the following environment variables before starting the Flask application:
++
++| Variable | Value |
++| --- | --- |
++| `OIDC_CLIENT_ID` | Client ID from the university registration |
++| `OIDC_CLIENT_SECRET` | Client secret from the university registration |
++| `OIDC_REDIRECT_URI` | The exact registered public HTTPS callback URL, ending in `/oidc/callback` |
++| `APP_SECRET_KEY` | A separately generated random signing secret, shared by application instances |
++
++Install dependencies with `python -m pip install -r requirements.txt`. Use `app.web:create_app()` as the WSGI application and serve the public site over HTTPS. Configure access logs to omit callback query strings because they contain the authorization code and state. Changing the application signing key invalidates existing sessions.
++
++## Local verification
++
++Run `python -m pytest` with pytest installed. The SSO tests stub the provider's HTTP endpoints and use locally signed ID tokens. They run without university credentials.
+--- a/docs/product.md
++++ b/docs/product.md
+@@ -6,7 +6,7 @@
+ 
+ ## Users
+ 
+-Members of one lab, on the lab network. No sign-in.
++The lab uses the tool daily. F-03 extends access to current university staff and students.
+ 
+ ## Non-goals
+ 
+@@ -26,3 +26,12 @@
+ - Results are sorted newest first by default.
+ - `sort="oldest"` reverses the order.
+ - Samples without a date appear last in both orders.
++
++## F-03 · University single sign-on
++Status: implemented
++
++- A visitor without a valid session is directed to university sign-in before they can search or receive sample results.
++- A signed-in account can use search only when the university OIDC provider issues a verified `affiliation` claim of `staff` or `student` for an active account.
++- Accounts without an eligible affiliation and requests with invalid or expired sessions receive no sample results, including when they request the search endpoint directly.
++- The session expires after eight hours without search-site activity. Using the site before expiry renews the idle window.
++- After signing in, eligible users can still find samples by name or ID.
+--- a/docs/questions.md
++++ b/docs/questions.md
+@@ -0,0 +1,13 @@
++# Open questions
++
++## Q-01 · University identity provider and affiliation
++Status: resolved
++Resolved: 2026-12-02
++
++Answer: The PI specified the OpenID Connect issuer `https://login.example.edu`, scopes `openid profile`, and the verified `affiliation` claim.
++
++## Q-02 · Search deployment and eligible users
++Status: resolved
++Resolved: 2026-12-02
++
++Answer: The PI approved access for any active university staff or student account. This repository will provide a protected web entry point for the existing search function. The public callback URL will be configured when the app is registered and hosted.
+--- a/docs/security.md
++++ b/docs/security.md
+@@ -0,0 +1,17 @@
++# Security
++
++## Assets and trust boundaries
++
++Access to sample results is restricted to active university accounts with an eligible affiliation. The application relies on the university to issue ID tokens only to active accounts.
++
++The application allows only the exact `staff` and `student` values from the verified ID token's `affiliation` claim. All search requests, including direct requests to `/search`, go through the same session check.
++
++## Threats and mitigations
++
++The authorization code flow uses state, nonce, and S256 PKCE. The callback URL is configured explicitly and registered with the provider. The app validates the ID token against the configured issuer, client ID, and provider signing keys before reading affiliation.
++
++The signed session cookie uses Secure, HttpOnly, and SameSite=Lax. Search activity extends the idle window to eight hours from the last request. Search and authentication responses disable caching.
++
++## Secrets and personal data
++
++The OIDC client credentials and the application's session signing key come from the environment. After sign-in, the session carries an activity timestamp as its authorization marker. The app discards the OIDC tokens and profile claims after the access decision.
+--- a/lifecycle.toml
++++ b/lifecycle.toml
+@@ -0,0 +1,7 @@
++# Lifecycle state for the project-lifecycle gate. Format: references/policy.md §4.
++checker_version = "0.1.0"
++size = "large"                    # small | medium | large; only the user may lower it
++reason = "University sign-in introduces an authentication and authorization boundary"
++
++# Waivers ([[waiver]]) and acceptance records ([[acceptance]]) are added here
++# with the user's explicit approval. See references/policy.md §5 and §6.
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -0,0 +1,4 @@
++Authlib>=1.9.10,<2
++Flask>=3.1.2,<4
++joserfc>=1.6.0,<2
++requests>=2.32.3,<3
+--- a/scripts/lifecycle_check.py
++++ b/scripts/lifecycle_check.py
+@@ -0,0 +1,842 @@
++#!/usr/bin/env python3
++"""Structural lifecycle checker for the project-lifecycle skill.
++
++Reports which lifecycle requirements are met for a project's size and the action being
++attempted (build, release, handover). Read-only, offline, standard library only.
++
++The rules implemented here are defined in the skill's references/policy.md.
++This file is copied into each repository as scripts/lifecycle_check.py.
++
++Usage:
++    python3 scripts/lifecycle_check.py --action build [--feature F-07] [--json] [--repo PATH]
++
++Exit codes: 0 = requirements met, 1 = unmet requirements, 2 = configuration or usage error.
++"""
++
++from __future__ import annotations
++
++import argparse
++import datetime as dt
++import json
++import os
++import re
++import sys
++from dataclasses import asdict, dataclass
++from pathlib import Path
++
++VERSION = "0.1.0"
++
++if sys.version_info < (3, 11):  # tomllib arrived in 3.11
++    sys.stderr.write("lifecycle_check: Python 3.11 or newer is required.\n")
++    sys.exit(2)
++
++import tomllib  # noqa: E402
++
++ACTIONS = ("build", "release", "handover")
++ACTION_ORDER = {name: index for index, name in enumerate(ACTIONS)}
++SIZES = ("small", "medium", "large")
++ALL = SIZES
++MEDIUM_UP = ("medium", "large")
++LARGE = ("large",)
++
++# key: (sizes, actions, description). Order is the display order.
++STRUCTURAL = {
++    "gate": (ALL, ACTIONS, "AGENTS.md contains the lifecycle gate"),
++    "goal": (ALL, ACTIONS, "AGENTS.md records the goal and done-when"),
++    "product": (MEDIUM_UP, ACTIONS, "docs/product.md defines the features"),
++    "architecture": (LARGE, ACTIONS, "docs/architecture.md describes the system"),
++    "security": (LARGE, ACTIONS, "docs/security.md covers auth, data and threats"),
++    "ci": (MEDIUM_UP, ("release", "handover"), "CI configuration exists"),
++    "operations": (LARGE, ("release", "handover"), "docs/operations.md covers deploy and recovery"),
++    "handover-notes": (LARGE, ("handover",), "docs/operations.md has a Handover section"),
++    "changelog": (LARGE, ("release",), "CHANGELOG.md describes user-facing changes"),
++    "acceptance": (MEDIUM_UP, ("release", "handover"), "an owner accepted this release or handover"),
++}
++
++JUDGMENT = {
++    "criteria": (MEDIUM_UP, ("build",),
++                 "The feature being built has testable acceptance criteria."),
++    "open-questions": (ALL, ACTIONS,
++                       "No open question or owner-only decision blocks this task."),
++    "ci-passed": (MEDIUM_UP, ("release",),
++                  "CI passed for the exact revision being released."),
++    "preprod": (LARGE, ("release",),
++                "The release was verified in an isolated environment (local, preview or staging)."),
++    "review": (LARGE, ("release",),
++               "A separate reviewer (a person, or an agent in a fresh session) checked it."),
++    "materiality": (MEDIUM_UP, ("release",),
++                    "If users will see a material change, the owner has accepted it."),
++}
++
++WAIVABLE = (set(STRUCTURAL) | set(JUDGMENT)) - {"gate"}
++
++DOC_PATHS = {
++    "product": "docs/product.md",
++    "architecture": "docs/architecture.md",
++    "security": "docs/security.md",
++    "operations": "docs/operations.md",
++    "changelog": "CHANGELOG.md",
++}
++
++KNOWN_TOML_KEYS = {"checker_version", "size", "reason", "exclude", "waiver", "acceptance"}
++
++CI_FILES = (".gitlab-ci.yml", ".circleci/config.yml", "azure-pipelines.yml",
++            "bitbucket-pipelines.yml", ".woodpecker.yml", "Jenkinsfile")
++CI_DIRS = (".github/workflows", ".forgejo/workflows", ".gitea/workflows", ".woodpecker")
++
++SKIP_DIRS = {".git", ".hg", ".svn", "node_modules", ".venv", "venv", "env", "__pycache__",
++             "dist", "build", "out", ".next", ".nuxt", ".svelte-kit", "coverage", "vendor",
++             "target", ".tox", ".nox", ".mypy_cache", ".pytest_cache", ".ruff_cache",
++             "site-packages", ".idea", ".vscode", ".cache", ".turbo", ".parcel-cache"}
++TEST_DIR_NAMES = {"tests", "test", "__tests__", "spec", "specs", "e2e"}
++TEST_FILE_RE = re.compile(r"^(test_.+|.+_test\.[^.]+|.+\.(test|spec)\.[^.]+)$", re.IGNORECASE)
++TEXT_SUFFIXES = {".py", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".vue", ".svelte", ".go",
++                 ".rs", ".java", ".kt", ".kts", ".rb", ".php", ".cs", ".swift", ".dart",
++                 ".scala", ".ex", ".exs", ".feature", ".md", ".txt", ".yml", ".yaml", ".sh"}
++MAX_TEST_FILE_BYTES = 1_000_000
++
++FEATURE_ID = r"F-\d{2,}"
++FEATURE_REF_RE = re.compile(r"\b(F-\d{2,})\b")
++HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
++STATUS_RE = re.compile(r"^[ \t>*_\-]*status[ \t*_]*:[ \t*_]*([A-Za-z][A-Za-z -]*?)[\s*_.]*$",
++                       re.IGNORECASE | re.MULTILINE)
++FIELD_RE = r"^[ \t>*_\-]*{name}[ \t*_]*:[ \t*_]*(.*?)[ \t*_]*$"
++FEATURE_STATUSES = {"planned", "implemented", "retired"}
++QUESTION_STATUSES = {"open", "resolved"}
++ADR_STATUSES = {"proposed", "accepted", "rejected", "deprecated", "superseded"}
++ADR_NAME_RE = re.compile(r"^(\d{4})-[a-z0-9][a-z0-9-]*\.md$")
++SUBSTANTIVE_MIN_LINES = 3
++
++
++class ConfigError(Exception):
++    """Raised for problems that make the check impossible (exit code 2)."""
++
++
++@dataclass
++class Finding:
++    level: str        # ok | error | warning | info | waived | judgment
++    key: str
++    message: str
++    waivable: bool = False   # True only for unmet requirements a waiver can cover
++
++    @property
++    def blocking(self) -> bool:
++        return self.level == "error"
++
++
++@dataclass
++class Waiver:
++    requirement: str
++    until: str | dt.date
++    reason: str
++    approved: dt.date
++    scope: str | None = None
++
++    def expired(self, action: str, today: dt.date) -> bool:
++        if isinstance(self.until, dt.date):
++            return today >= self.until
++        return ACTION_ORDER[action] >= ACTION_ORDER[self.until]
++
++    @property
++    def milestone(self) -> bool:
++        """`until` names an action rather than a date."""
++        return isinstance(self.until, str)
++
++    def label(self) -> str:
++        where = f" for {self.scope}" if self.scope else ""
++        return f"{self.requirement}{where} until {self.until}"
++
++
++@dataclass
++class Section:
++    ident: str
++    title: str
++    body: str
++
++
++# ---------------------------------------------------------------------------
++# Text helpers
++
++
++def read_text(path: Path) -> str | None:
++    try:
++        return path.read_text(encoding="utf-8", errors="replace")
++    except (FileNotFoundError, IsADirectoryError, PermissionError):
++        return None
++
++
++def content_line_count(text: str) -> int:
++    """Count lines that carry real content (see policy: 'substantive')."""
++    text = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
++    count = 0
++    in_front_matter = False
++    for index, raw in enumerate(text.splitlines()):
++        line = raw.strip()
++        if index == 0 and line == "---":
++            in_front_matter = True
++            continue
++        if in_front_matter:
++            if line == "---":
++                in_front_matter = False
++            continue
++        if not line or line.startswith("#") or "TBD" in line:
++            continue
++        if re.fullmatch(r"[|:\-\s]+", line):  # table separator
++            continue
++        count += 1
++    return count
++
++
++def is_substantive(text: str | None) -> bool:
++    return text is not None and content_line_count(text) >= SUBSTANTIVE_MIN_LINES
++
++
++def split_sections(text: str, id_pattern: str) -> list[Section]:
++    """Split a document into sections whose heading starts with an ID (F-01, Q-02...)."""
++    sections: list[Section] = []
++    current: Section | None = None
++    current_level = 0
++    head_re = re.compile(rf"^({id_pattern})\b[\s·:\-–—|.]*(.*)$")
++    for line in text.splitlines():
++        heading = HEADING_RE.match(line)
++        if heading:
++            level = len(heading.group(1))
++            match = head_re.match(heading.group(2))
++            if match:
++                current = Section(match.group(1), match.group(2).strip(), "")
++                current_level = level
++                sections.append(current)
++                continue
++            if current is not None and level <= current_level:
++                current = None
++        if current is not None:
++            current.body += line + "\n"
++    return sections
++
++
++def field_value(body: str, name: str) -> str | None:
++    match = re.search(FIELD_RE.format(name=re.escape(name)), body, re.IGNORECASE | re.MULTILINE)
++    return match.group(1).strip() if match else None
++
++
++def status_of(body: str) -> str | None:
++    match = STATUS_RE.search(body)
++    return match.group(1).strip().lower() if match else None
++
++
++def labelled_value(text: str, label: str) -> str | None:
++    """Find 'Goal: ...' style lines, tolerating list markers and bold."""
++    pattern = rf"^[ \t>*_\-]*{re.escape(label)}[ \t*_]*:[ \t*_]*(.*?)[ \t*_]*$"
++    match = re.search(pattern, text, re.IGNORECASE | re.MULTILINE)
++    return match.group(1).strip() if match else None
++
++
++# ---------------------------------------------------------------------------
++# Configuration
++
++
++def parse_date(value: object, field: str, where: str) -> dt.date:
++    if isinstance(value, dt.datetime):
++        return value.date()
++    if isinstance(value, dt.date):
++        return value
++    if isinstance(value, str):
++        try:
++            return dt.date.fromisoformat(value)
++        except ValueError:
++            pass
++    raise ValueError(f"{where}: `{field}` must be a date like 2026-11-30")
++
++
++def load_config(repo: Path) -> dict:
++    path = repo / "lifecycle.toml"
++    if not path.is_file():
++        raise ConfigError(
++            "lifecycle.toml not found. Adopt the project first: "
++            "python3 <skill>/scripts/adopt.py --repo . --size <small|medium|large> --reason \"...\"")
++    try:
++        with path.open("rb") as handle:
++            config = tomllib.load(handle)
++    except tomllib.TOMLDecodeError as exc:
++        raise ConfigError(f"lifecycle.toml is not valid TOML: {exc}") from exc
++    size = config.get("size")
++    if not isinstance(size, str) or size not in SIZES:
++        raise ConfigError(f"lifecycle.toml: `size` must be one of {', '.join(SIZES)} (got {size!r})")
++    exclude = config.get("exclude", [])
++    if not isinstance(exclude, list) or not all(isinstance(item, str) for item in exclude):
++        raise ConfigError("lifecycle.toml: `exclude` must be a list of paths")
++    return config
++
++
++def parse_waivers(config: dict, findings: list[Finding]) -> list[Waiver]:
++    waivers: list[Waiver] = []
++    entries = config.get("waiver", [])
++    if not isinstance(entries, list):
++        findings.append(Finding("error", "waiver", "`waiver` must be written as [[waiver]] tables"))
++        return waivers
++    for number, entry in enumerate(entries, start=1):
++        where = f"waiver #{number}"
++        try:
++            if not isinstance(entry, dict):
++                raise ValueError(f"{where}: must be a [[waiver]] table")
++            requirement = entry.get("requirement")
++            if not isinstance(requirement, str):
++                raise ValueError(f"{where}: `requirement` must be a requirement key string")
++            if requirement == "gate":
++                raise ValueError(f"{where}: the `gate` requirement cannot be waived")
++            if requirement not in WAIVABLE:
++                raise ValueError(f"{where}: unknown requirement {requirement!r}")
++            until_raw = entry.get("until")
++            if isinstance(until_raw, str) and until_raw in ("release", "handover"):
++                until: str | dt.date = until_raw
++            elif until_raw == "build":
++                raise ValueError(f"{where}: `until = \"build\"` would never apply; "
++                                 "use release, handover or a date")
++            else:
++                until = parse_date(until_raw, "until", where)
++            reason = entry.get("reason")
++            if not isinstance(reason, str) or not reason.strip():
++                raise ValueError(f"{where}: `reason` is required")
++            approved = parse_date(entry.get("approved"), "approved", where)
++            scope = entry.get("scope")
++            if scope is not None and (not isinstance(scope, str)
++                                      or not re.fullmatch(FEATURE_ID, scope)):
++                raise ValueError(f"{where}: `scope` must be a feature ID like F-04")
++            waivers.append(Waiver(requirement, until, reason.strip(), approved, scope))
++        except ValueError as exc:
++            findings.append(Finding("error", "waiver", str(exc)))
++    return waivers
++
++
++def parse_acceptance(config: dict, findings: list[Finding]) -> list[dict]:
++    records: list[dict] = []
++    entries = config.get("acceptance", [])
++    if not isinstance(entries, list):
++        findings.append(Finding("error", "acceptance-record",
++                                "`acceptance` must be written as [[acceptance]] tables"))
++        return records
++    for number, entry in enumerate(entries, start=1):
++        where = f"acceptance #{number}"
++        try:
++            if not isinstance(entry, dict):
++                raise ValueError(f"{where}: must be an [[acceptance]] table")
++            kind = entry.get("for")
++            if not isinstance(kind, str) or kind not in ("release", "handover"):
++                raise ValueError(f"{where}: `for` must be release or handover")
++            outcome = entry.get("outcome")
++            if not isinstance(outcome, str) or outcome not in ("accepted", "changes-requested"):
++                raise ValueError(f"{where}: `outcome` must be accepted or changes-requested")
++            for name in ("what", "by"):
++                value = entry.get(name)
++                if not isinstance(value, str) or not value.strip():
++                    raise ValueError(f"{where}: `{name}` is required")
++            date = parse_date(entry.get("date"), "date", where)
++            records.append({"for": kind, "outcome": outcome, "what": entry["what"],
++                            "by": entry["by"], "date": date})
++        except ValueError as exc:
++            findings.append(Finding("error", "acceptance-record", str(exc)))
++    return records
++
++
++# ---------------------------------------------------------------------------
++# Repository scanning
++
++
++def ci_present(repo: Path) -> bool:
++    if any((repo / name).is_file() for name in CI_FILES):
++        return True
++    for directory in CI_DIRS:
++        folder = repo / directory
++        if folder.is_dir() and any(p.suffix in (".yml", ".yaml") for p in folder.iterdir()):
++            return True
++    return False
++
++
++def is_excluded(relative: Path, excludes: list[str]) -> bool:
++    text = relative.as_posix()
++    for item in excludes:
++        prefix = item.strip("/")
++        if prefix and (text == prefix or text.startswith(prefix + "/")):
++            return True
++    return False
++
++
++def test_files(repo: Path, excludes: list[str]):
++    for root, dirs, files in os.walk(repo):
++        root_path = Path(root)
++        relative_root = root_path.relative_to(repo)
++        dirs[:] = sorted(
++            d for d in dirs
++            if d not in SKIP_DIRS and not d.startswith(".")
++            and not is_excluded(relative_root / d, excludes)
++        )
++        in_test_dir = any(part.lower() in TEST_DIR_NAMES for part in relative_root.parts)
++        for name in sorted(files):
++            path = root_path / name
++            if path.suffix.lower() not in TEXT_SUFFIXES:
++                continue
++            if not (in_test_dir or TEST_FILE_RE.match(name)):
++                continue
++            relative = path.relative_to(repo)
++            if is_excluded(relative, excludes):
++                continue
++            try:
++                if path.stat().st_size > MAX_TEST_FILE_BYTES:
++                    continue
++            except OSError:
++                continue
++            yield relative, path
++
++
++def collect_test_references(repo: Path, excludes: list[str]) -> dict[str, list[str]]:
++    references: dict[str, list[str]] = {}
++    for relative, path in test_files(repo, excludes):
++        text = read_text(path) or ""
++        for ident in sorted(set(FEATURE_REF_RE.findall(text))):
++            references.setdefault(ident, []).append(relative.as_posix())
++    return references
++
++
++# ---------------------------------------------------------------------------
++# Checks
++
++
++class Checker:
++    def __init__(self, repo: Path, action: str, feature: str | None, today: dt.date):
++        self.repo = repo
++        self.action = action
++        self.feature = feature
++        self.today = today
++        self.findings: list[Finding] = []
++        self.config = load_config(repo)
++        self.size: str = self.config["size"]
++        self.excludes: list[str] = self.config.get("exclude", [])
++        self.agents_text = read_text(repo / "AGENTS.md")
++        self.waivers = parse_waivers(self.config, self.findings)
++        self.acceptance = parse_acceptance(self.config, self.findings)
++        self.features: dict[str, Section] = {}
++
++    # -- helpers ----------------------------------------------------------
++
++    def add(self, level: str, key: str, message: str) -> None:
++        self.findings.append(Finding(level, key, message))
++
++    def applies(self, sizes: tuple, actions: tuple) -> bool:
++        return self.size in sizes and self.action in actions
++
++    def active_waiver(self, key: str) -> Waiver | None:
++        for waiver in self.waivers:
++            if waiver.requirement != key or waiver.expired(self.action, self.today):
++                continue
++            if waiver.scope is None or waiver.scope == self.feature:
++                return waiver
++        return None
++
++    def unmet(self, key: str, message: str) -> None:
++        waiver = self.active_waiver(key)
++        if waiver:
++            self.add("waived", key, f"{message} (waived {waiver.label()}: {waiver.reason})")
++        else:
++            self.findings.append(Finding("error", key, message, waivable=key in WAIVABLE))
++
++    # -- the run ----------------------------------------------------------
++
++    def run(self) -> list[Finding]:
++        self.check_config_hygiene()
++        self.parse_features()
++        for key, (sizes, actions, description) in STRUCTURAL.items():
++            if self.applies(sizes, actions):
++                getattr(self, "req_" + key.replace("-", "_"))(description)
++        self.check_feature_argument()
++        self.check_traceability()
++        self.check_questions()
++        self.check_decisions()
++        self.check_claude_md()
++        self.list_waivers()
++        self.list_judgment_checks()
++        return self.findings
++
++    def check_config_hygiene(self) -> None:
++        for key in sorted(set(self.config) - KNOWN_TOML_KEYS):
++            self.add("warning", "config", f"lifecycle.toml: unknown key `{key}` is ignored")
++        expected = self.config.get("checker_version")
++        if expected and expected != VERSION:
++            self.add("warning", "config",
++                     f"lifecycle.toml expects checker {expected} but this script is {VERSION}; "
++                     "update with the skill's adopt.py --update")
++        if self.size != "small" and not str(self.config.get("reason", "")).strip():
++            self.add("warning", "config", "lifecycle.toml: record why the project has this size "
++                     "in `reason`")
++        if self.action == "handover" and self.size != "large":
++            self.add("warning", "size", "A planned handover is a large-project trigger; "
++                     "reassess `size` in lifecycle.toml")
++
++    # -- structural requirements -----------------------------------------
++
++    def req_gate(self, description: str) -> None:
++        if self.agents_text is None:
++            self.add("error", "gate", "AGENTS.md is missing")
++        elif re.search(r"^#{1,6}\s+lifecycle gate\b", self.agents_text,
++                       re.IGNORECASE | re.MULTILINE):
++            self.add("ok", "gate", description)
++        else:
++            self.add("error", "gate", "AGENTS.md has no `## Lifecycle gate` section")
++
++    def req_goal(self, description: str) -> None:
++        text = self.agents_text or ""
++        missing = []
++        for label in ("Goal", "Done when"):
++            value = labelled_value(text, label)
++            if not value or "TBD" in value:
++                missing.append(label)
++        if missing:
++            self.unmet("goal", "AGENTS.md is missing " + " and ".join(f"`{m}:`" for m in missing))
++        else:
++            self.add("ok", "goal", description)
++
++    def doc_requirement(self, key: str, description: str) -> None:
++        relative = DOC_PATHS[key]
++        text = read_text(self.repo / relative)
++        if text is None:
++            self.unmet(key, f"{relative} is missing")
++        elif not is_substantive(text):
++            self.unmet(key, f"{relative} is empty or still an unfilled template")
++        else:
++            self.add("ok", key, description)
++
++    def req_product(self, description: str) -> None:
++        relative = DOC_PATHS["product"]
++        text = read_text(self.repo / relative)
++        if text is not None and is_substantive(text) and not self.features:
++            self.unmet("product", f"{relative} defines no features (`## F-01 · Title`)")
++            return
++        self.doc_requirement("product", description)
++
++    def req_architecture(self, description: str) -> None:
++        self.doc_requirement("architecture", description)
++
++    def req_security(self, description: str) -> None:
++        self.doc_requirement("security", description)
++
++    def req_operations(self, description: str) -> None:
++        self.doc_requirement("operations", description)
++
++    def req_changelog(self, description: str) -> None:
++        self.doc_requirement("changelog", description)
++
++    def req_ci(self, description: str) -> None:
++        if ci_present(self.repo):
++            self.add("ok", "ci", description)
++        else:
++            self.unmet("ci", "no CI configuration found (for example .github/workflows/ci.yml)")
++
++    def req_handover_notes(self, description: str) -> None:
++        text = read_text(self.repo / DOC_PATHS["operations"]) or ""
++        section = None
++        lines = text.splitlines()
++        for index, line in enumerate(lines):
++            heading = HEADING_RE.match(line)
++            if heading and heading.group(2).lower().startswith("handover"):
++                level = len(heading.group(1))
++                body = []
++                for follow in lines[index + 1:]:
++                    nxt = HEADING_RE.match(follow)
++                    if nxt and len(nxt.group(1)) <= level:
++                        break
++                    body.append(follow)
++                section = "\n".join(body)
++                break
++        if section is None:
++            self.unmet("handover-notes", "docs/operations.md has no `Handover` section")
++        elif not is_substantive(section):
++            self.unmet("handover-notes", "the Handover section in docs/operations.md is empty "
++                       "or unfilled")
++        else:
++            self.add("ok", "handover-notes", description)
++
++    def req_acceptance(self, description: str) -> None:
++        relevant = sorted((r for r in self.acceptance if r["for"] == self.action),
++                          key=lambda r: r["date"])
++        if not relevant:
++            self.unmet("acceptance", f"no [[acceptance]] record for {self.action} in "
++                       "lifecycle.toml; ask the owner or a representative user")
++        elif relevant[-1]["outcome"] != "accepted":
++            latest = relevant[-1]
++            self.unmet("acceptance", f"latest {self.action} acceptance ({latest['date']}, "
++                       f"{latest['by']}) requested changes")
++        else:
++            latest = relevant[-1]
++            self.add("ok", "acceptance", f"{latest['by']} accepted \"{latest['what']}\" "
++                     f"on {latest['date']}")
++
++    # -- structure and traceability ----------------------------------------
++
++    def parse_features(self) -> None:
++        text = read_text(self.repo / DOC_PATHS["product"])
++        if text is None:
++            return
++        for section in split_sections(text, FEATURE_ID):
++            if section.ident in self.features:
++                self.add("error", "features", f"{section.ident} is defined more than once in "
++                         "docs/product.md")
++                continue
++            self.features[section.ident] = section
++            status = status_of(section.body)
++            if status is None:
++                self.add("warning", "features", f"{section.ident} has no `Status:` line")
++            elif status not in FEATURE_STATUSES:
++                self.add("error", "features", f"{section.ident} has invalid status "
++                         f"{status!r} (use planned, implemented or retired)")
++            body_without_status = STATUS_RE.sub("", section.body)
++            if status != "retired" and content_line_count(body_without_status) == 0:
++                self.add("warning", "features", f"{section.ident} has no acceptance criteria")
++
++    def feature_status(self, ident: str) -> str | None:
++        section = self.features.get(ident)
++        return status_of(section.body) if section else None
++
++    def check_feature_argument(self) -> None:
++        product_exists = (self.repo / DOC_PATHS["product"]).is_file()
++        if self.feature and product_exists and self.feature not in self.features:
++            self.add("error", "features", f"--feature {self.feature} is not defined in "
++                     "docs/product.md. For a new feature, reserve its ID there first "
++                     "(`Status: planned`, proposed criteria), then re-run")
++        for waiver in self.waivers:
++            if waiver.scope and product_exists and waiver.scope not in self.features:
++                self.add("error", "waiver", f"waiver scope {waiver.scope} is not defined in "
++                         "docs/product.md")
++
++    def check_traceability(self) -> None:
++        if not (self.repo / DOC_PATHS["product"]).is_file():
++            return
++        references = collect_test_references(self.repo, self.excludes)
++        for ident in sorted(set(references) - set(self.features)):
++            where = ", ".join(references[ident][:3])
++            self.add("warning", "traceability", f"tests mention {ident}, which docs/product.md "
++                     f"does not define ({where})")
++        for ident in self.features:
++            if self.feature_status(ident) == "implemented" and ident not in references:
++                self.add("warning", "traceability", f"{ident} is implemented but no test "
++                         "mentions it")
++
++    def check_questions(self) -> None:
++        text = read_text(self.repo / "docs/questions.md")
++        if text is None:
++            return
++        seen: set[str] = set()
++        open_ids = []
++        for section in split_sections(text, r"Q-\d{2,}"):
++            if section.ident in seen:
++                self.add("error", "questions", f"{section.ident} is defined more than once in "
++                         "docs/questions.md")
++                continue
++            seen.add(section.ident)
++            status = status_of(section.body)
++            if status not in QUESTION_STATUSES:
++                self.add("warning", "questions", f"{section.ident} needs `Status: open` or "
++                         "`Status: resolved`")
++            elif status == "open":
++                open_ids.append(section.ident)
++            else:
++                resolved = field_value(section.body, "Resolved")
++                answer = field_value(section.body, "Answer")
++                if not resolved or not re.match(r"\d{4}-\d{2}-\d{2}", resolved) or not answer:
++                    self.add("warning", "questions", f"{section.ident} is resolved but lacks a "
++                             "`Resolved:` date or an `Answer:`")
++        if open_ids:
++            self.add("info", "questions", "open: " + ", ".join(open_ids)
++                     + ". Confirm none of them blocks this task.")
++
++    def check_decisions(self) -> None:
++        folder = self.repo / "docs" / "decisions"
++        if not folder.is_dir():
++            return
++        numbers: dict[str, str] = {}
++        for path in sorted(folder.glob("*.md")):
++            if path.name.lower() in ("readme.md", "template.md", "index.md"):
++                continue
++            match = ADR_NAME_RE.match(path.name)
++            if not match:
++                self.add("warning", "decisions", f"docs/decisions/{path.name} should be named "
++                         "NNNN-short-title.md")
++                continue
++            number = match.group(1)
++            if number in numbers:
++                self.add("error", "decisions", f"ADR {number} is used twice: {numbers[number]} "
++                         f"and {path.name}")
++                continue
++            numbers[number] = path.name
++        for number, name in numbers.items():
++            text = read_text(folder / name) or ""
++            status = status_of(text)
++            if status is None:
++                status = self._adr_status_from_heading(text)
++            if status is None or status.split()[0] not in ADR_STATUSES:
++                self.add("warning", "decisions", f"ADR {number} has no valid status")
++                continue
++            link = re.search(r"superseded by\s+(?:\[)?ADR-?(\d{1,4})", text, re.IGNORECASE)
++            if status.startswith("superseded") and link and link.group(1).zfill(4) not in numbers:
++                self.add("warning", "decisions", f"ADR {number} is superseded by a missing ADR "
++                         f"{link.group(1).zfill(4)}")
++
++    @staticmethod
++    def _adr_status_from_heading(text: str) -> str | None:
++        """Nygard style: a `## Status` heading followed by the status on the next line."""
++        match = re.search(r"^#{1,6}\s+status\s*\n+\s*([A-Za-z][A-Za-z -]*)", text,
++                          re.IGNORECASE | re.MULTILINE)
++        return match.group(1).strip().lower() if match else None
++
++    def check_claude_md(self) -> None:
++        path = self.repo / "CLAUDE.md"
++        if path.is_symlink():
++            return
++        text = read_text(path)
++        if text is None:
++            self.add("warning", "claude", "CLAUDE.md is missing; Claude Code users should add "
++                     "one containing `@AGENTS.md`")
++        elif "@AGENTS.md" not in text:
++            self.add("warning", "claude", "CLAUDE.md does not import AGENTS.md; add a line "
++                     "`@AGENTS.md`")
++
++    def list_waivers(self) -> None:
++        for waiver in self.waivers:
++            if waiver.expired(self.action, self.today) and waiver.milestone:
++                # Blocking here is what stops a milestone waiver from reactivating after the
++                # release or handover it was meant to end at (policy §5).
++                self.add("error", "waiver", f"reached its milestone: {waiver.label()} "
++                         f"({waiver.reason}). Delete it, or renew it with a later `until` "
++                         f"approved by the user, before this {self.action}")
++            elif waiver.expired(self.action, self.today):
++                self.add("warning", "waiver", f"expired: {waiver.label()} ({waiver.reason}). "
++                         "Delete it or ask the user to renew it")
++            elif not any(f.level == "waived" and f.key == waiver.requirement
++                         for f in self.findings):
++                applies = "" if (waiver.scope is None or waiver.scope == self.feature) \
++                    else f" (applies only with --feature {waiver.scope})"
++                self.add("info", "waiver", f"active: {waiver.label()}{applies}")
++
++    def list_judgment_checks(self) -> None:
++        for key, (sizes, actions, question) in JUDGMENT.items():
++            if not self.applies(sizes, actions):
++                continue
++            waiver = self.active_waiver(key)
++            if waiver:
++                self.add("waived", key, f"{question} (waived {waiver.label()}: {waiver.reason})")
++            else:
++                self.add("judgment", key, question)
++
++
++# ---------------------------------------------------------------------------
++# Output
++
++
++MARKERS = {"ok": "[ok]   ", "error": "[FAIL] ", "warning": "[warn] ", "info": "[info] ",
++           "waived": "[waive]", "judgment": "[ask]  "}
++
++
++def project_name(repo: Path, agents_text: str | None) -> str:
++    if agents_text:
++        match = re.search(r"^#\s+(.+)$", agents_text, re.MULTILINE)
++        if match:
++            return match.group(1).strip()
++    return repo.resolve().name
++
++
++def render_text(checker: Checker, findings: list[Finding]) -> str:
++    name = project_name(checker.repo, checker.agents_text)
++    feature = f" · feature: {checker.feature}" if checker.feature else ""
++    lines = [f"Lifecycle check · {name}",
++             f"size: {checker.size} · action: {checker.action}{feature} · checker {VERSION}", ""]
++    groups = [
++        ("Requirements", lambda f: f.key in STRUCTURAL),
++        ("Problems", lambda f: f.level == "error" and f.key not in STRUCTURAL),
++        ("Notes", lambda f: f.level in ("warning", "info")),
++        ("Judgment checks (the agent must confirm these)", lambda f: f.key in JUDGMENT),
++    ]
++    for title, belongs in groups:
++        group = [f for f in findings if belongs(f)]
++        if not group:
++            continue
++        lines.append(title)
++        lines.extend(f"  {MARKERS[f.level]} {f.key:<15} {f.message}" for f in group)
++        lines.append("")
++    errors = sum(f.level == "error" for f in findings)
++    warnings = sum(f.level == "warning" for f in findings)
++    verdict = "BLOCKED" if errors else "PASS"
++    lines.append(f"Result: {verdict} · {errors} error{'s' * (errors != 1)} · "
++                 f"{warnings} warning{'s' * (warnings != 1)}")
++    waivable = [f.key for f in findings if f.level == "error" and f.waivable]
++    repair = [f.key for f in findings if f.level == "error" and not f.waivable]
++    if errors:
++        lines.append("Next: stop and ask the user once, listing every error.")
++    if waivable:
++        lines.append("  Draft now, or record a waiver:  " + ", ".join(dict.fromkeys(waivable)))
++    if repair:
++        lines.append("  Must be repaired (no waiver):  " + ", ".join(dict.fromkeys(repair)))
++    return "\n".join(lines)
++
++
++def render_json(checker: Checker, findings: list[Finding]) -> str:
++    errors = sum(f.level == "error" for f in findings)
++    payload = {
++        "checker_version": VERSION,
++        "project": project_name(checker.repo, checker.agents_text),
++        "size": checker.size,
++        "action": checker.action,
++        "feature": checker.feature,
++        "result": "blocked" if errors else "pass",
++        "summary": {"errors": errors,
++                    "warnings": sum(f.level == "warning" for f in findings)},
++        "findings": [asdict(f) for f in findings],
++    }
++    return json.dumps(payload, indent=2)
++
++
++def main(argv: list[str] | None = None) -> int:
++    parser = argparse.ArgumentParser(
++        prog="lifecycle_check",
++        description="Check lifecycle requirements for a project's size and the current action.")
++    parser.add_argument("--action", required=True, choices=ACTIONS,
++                        help="what is about to happen: build, release or handover")
++    parser.add_argument("--feature", help="the feature this task is about, e.g. F-07")
++    parser.add_argument("--repo", default=".", help="repository root (default: current dir)")
++    parser.add_argument("--json", action="store_true", help="print machine-readable output")
++    parser.add_argument("--today", help=argparse.SUPPRESS)  # for tests
++    parser.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
++    try:
++        args = parser.parse_args(argv)
++    except SystemExit as exc:  # argparse exits 2 on usage errors already
++        return int(exc.code or 0)
++
++    if args.feature and not re.fullmatch(FEATURE_ID, args.feature):
++        sys.stderr.write("lifecycle_check: --feature must look like F-07\n")
++        return 2
++    try:
++        today = dt.date.fromisoformat(args.today) if args.today else dt.date.today()
++    except ValueError:
++        sys.stderr.write("lifecycle_check: --today must be YYYY-MM-DD\n")
++        return 2
++
++    repo = Path(args.repo)
++    if not repo.is_dir():
++        sys.stderr.write(f"lifecycle_check: {repo} is not a directory\n")
++        return 2
++    try:
++        checker = Checker(repo, args.action, args.feature, today)
++        findings = checker.run()
++    except ConfigError as exc:
++        if args.json:
++            print(json.dumps({"checker_version": VERSION, "result": "config-error",
++                              "error": str(exc)}, indent=2))
++        else:
++            sys.stderr.write(f"lifecycle_check: {exc}\n")
++        return 2
++
++    if hasattr(sys.stdout, "reconfigure"):  # never crash on a legacy Windows console
++        sys.stdout.reconfigure(errors="replace")
++    print(render_json(checker, findings) if args.json else render_text(checker, findings))
++    return 1 if any(f.blocking for f in findings) else 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+--- a/tests/test_sso.py
++++ b/tests/test_sso.py
+@@ -0,0 +1,251 @@
++import base64
++import hashlib
++import json
++from time import time
++from unittest.mock import Mock
++from urllib.parse import parse_qs, urlsplit
++
++import pytest
++import requests
++from joserfc import jwt
++from joserfc.jwk import RSAKey
++
++from app import web
++
++ISSUER = "https://login.example.edu"
++SITE = "https://search.example.test"
++CLIENT_ID = "search-client"
++CALLBACK = f"{SITE}/oidc/callback"
++
++
++@pytest.fixture(scope="module")
++def signing_key():
++    return RSAKey.generate_key(2048, parameters={"kid": "university"})
++
++
++class UniversityStub:
++    """Stub the OIDC HTTP endpoints while exercising Authlib's actual validation."""
++
++    def __init__(self, key):
++        self.key = key
++        self.issuer = ISSUER
++        self.signing_key = key
++        self.requests = []
++        self.authorization = None
++        self.claims = {"affiliation": "staff"}
++        self.include_id_token = True
++
++    def send(self, request, **kwargs):
++        self.requests.append(request.url)
++        if request.url == f"{ISSUER}/.well-known/openid-configuration":
++            payload = {
++                "issuer": self.issuer,
++                "authorization_endpoint": f"{ISSUER}/authorize",
++                "token_endpoint": f"{ISSUER}/token",
++                "jwks_uri": f"{ISSUER}/keys",
++                "id_token_signing_alg_values_supported": ["RS256"],
++            }
++        elif request.url == f"{ISSUER}/keys":
++            payload = {"keys": [self.key.as_dict(private=False)]}
++        else:
++            assert (request.method, request.url) == ("POST", f"{ISSUER}/token")
++            body = parse_qs(request.body)
++            assert body["grant_type"] == ["authorization_code"]
++            assert body["code"] == ["stub-code"]
++            assert body["redirect_uri"] == [CALLBACK]
++            verifier = body["code_verifier"][0].encode("ascii")
++            challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier).digest())
++            assert challenge.rstrip(b"=").decode("ascii") == self.authorization["code_challenge"][0]
++            credentials = base64.b64encode(b"search-client:stub-secret").decode("ascii")
++            assert request.headers["Authorization"] == f"Basic {credentials}"
++
++            now = int(time())
++            claims = {
++                "iss": ISSUER,
++                "sub": "university-account",
++                "aud": CLIENT_ID,
++                "iat": now,
++                "exp": now + 300,
++                "nonce": self.authorization["nonce"][0],
++                **self.claims,
++            }
++            payload = {"access_token": "stub-token", "token_type": "Bearer"}
++            if self.include_id_token:
++                payload["id_token"] = jwt.encode(
++                    {"alg": "RS256", "kid": "university"}, claims, self.signing_key
++                )
++            else:
++                payload["userinfo"] = claims
++
++        response = requests.Response()
++        response.status_code = 200
++        response.url = request.url
++        response.request = request
++        response.headers["Content-Type"] = "application/json"
++        response._content = json.dumps(payload).encode("utf-8")
++        return response
++
++    def begin(self, browser):
++        response = browser.get("/login")
++        assert response.status_code == 302
++        location = urlsplit(response.location)
++        assert f"{location.scheme}://{location.netloc}{location.path}" == f"{ISSUER}/authorize"
++        self.authorization = parse_qs(location.query)
++        assert self.authorization["scope"] == ["openid profile"]
++        assert self.authorization["response_type"] == ["code"]
++        assert self.authorization["redirect_uri"] == [CALLBACK]
++        assert self.authorization["code_challenge_method"] == ["S256"]
++        assert self.authorization["nonce"][0]
++        return response
++
++    def complete(self, browser, state=None):
++        if state is None:
++            state = self.authorization["state"][0]
++        return browser.get("/oidc/callback", query_string={"code": "stub-code", "state": state})
++
++
++@pytest.fixture
++def provider(monkeypatch, signing_key):
++    stub = UniversityStub(signing_key)
++
++    def send(_session, request, **kwargs):
++        return stub.send(request, **kwargs)
++
++    monkeypatch.setattr(requests.Session, "send", send)
++    return stub
++
++
++@pytest.fixture
++def browser(monkeypatch):
++    monkeypatch.setenv("APP_SECRET_KEY", "test-only-signing-key")
++    monkeypatch.setenv("OIDC_CLIENT_ID", CLIENT_ID)
++    monkeypatch.setenv("OIDC_CLIENT_SECRET", "stub-secret")
++    monkeypatch.setenv("OIDC_REDIRECT_URI", CALLBACK)
++    app = web.create_app()
++    app.config["TESTING"] = True
++    return app.test_client()
++
++
++@pytest.fixture
++def search_calls(monkeypatch):
++    calls = Mock(wraps=web.search)
++    monkeypatch.setattr(web, "search", calls)
++    return calls
++
++
++@pytest.mark.parametrize("affiliation", ["staff", "student"])
++def test_eligible_account_can_search(browser, provider, affiliation):
++    """F-03: staff and students can sign in and search by name or ID."""
++    provider.claims["affiliation"] = affiliation
++    provider.begin(browser)
++    callback = provider.complete(browser)
++    assert callback.status_code == 302
++    assert callback.location == "/"
++    cookie = callback.headers["Set-Cookie"]
++    assert all(flag in cookie for flag in ("Secure", "HttpOnly", "SameSite=Lax"))
++    with browser.session_transaction() as session:
++        assert session.permanent
++        assert set(session) == {"_permanent", "last_activity_at"}
++
++    by_id = browser.get("/search?q=S-002")
++    assert by_id.status_code == 200
++    assert b"Yeast BY4741" in by_id.data
++    assert by_id.headers["Cache-Control"] == "no-store"
++    by_name = browser.get("/", query_string={"q": "e. coli"})
++    assert by_name.status_code == 200
++    assert b"S-001" in by_name.data and b"S-003" in by_name.data
++
++
++@pytest.mark.parametrize("affiliation", ["alumni", "affiliate", None, ["staff"], "Staff"])
++def test_ineligible_account_cannot_search(browser, provider, search_calls, affiliation):
++    """F-03: alumni, affiliates, and missing or unsupported affiliations are denied."""
++    provider.claims = {} if affiliation is None else {"affiliation": affiliation}
++    provider.begin(browser)
++    assert provider.complete(browser).status_code == 403
++    assert browser.get("/search?q=S-002").location == "/login"
++    search_calls.assert_not_called()
++
++
++@pytest.mark.parametrize("path", ["/?q=S-002", "/search?q=S-002"])
++def test_anonymous_request_does_not_reach_search(browser, provider, search_calls, path):
++    """F-03: direct requests cannot call search before university sign-in."""
++    response = browser.get(path)
++    assert response.status_code == 302
++    assert response.location == "/login"
++    assert b"S-002" not in response.data
++    search_calls.assert_not_called()
++
++
++def test_invalid_session_does_not_reach_search(browser, provider, search_calls):
++    """F-03: an invalid session cookie cannot authorize a direct search request."""
++    browser.set_cookie("session", "invalid-cookie")
++    response = browser.get("/search?q=S-002")
++    assert response.location == "/login"
++    search_calls.assert_not_called()
++
++
++def test_idle_window_renews_and_then_expires(browser, provider, search_calls, monkeypatch):
++    """F-03: session activity renews the eight-hour window and expiry blocks search."""
++    clock = Mock(return_value=1_000_000)
++    monkeypatch.setattr(web, "time", clock)
++    provider.begin(browser)
++    assert provider.complete(browser).status_code == 302
++
++    clock.return_value += 8 * 60 * 60 - 1
++    assert browser.get("/search?q=S-002").status_code == 200
++    clock.return_value += 8 * 60 * 60
++    assert browser.get("/search?q=S-002").location == "/login"
++    search_calls.assert_called_once_with("S-002")
++
++
++def test_wrong_state_does_not_exchange_code(browser, provider, search_calls):
++    """F-03: an unbound callback cannot exchange a code or authorize search."""
++    provider.begin(browser)
++    assert provider.complete(browser, state="wrong").status_code == 400
++    assert provider.requests == [f"{ISSUER}/.well-known/openid-configuration"]
++    assert browser.get("/search?q=S-002").location == "/login"
++    search_calls.assert_not_called()
++
++
++@pytest.mark.parametrize(
++    "claims",
++    [
++        {"iss": "https://untrusted.test"},
++        {"aud": "other-client", "azp": CLIENT_ID},
++        {"exp": 1},
++        {"nonce": "wrong"},
++    ],
++)
++def test_unverified_claims_cannot_authorize_search(browser, provider, search_calls, claims):
++    """F-03: invalid issuer, audience, expiry or nonce prevents authorization."""
++    provider.claims.update(claims)
++    provider.begin(browser)
++    assert provider.complete(browser).status_code == 400
++    assert browser.get("/search?q=S-002").location == "/login"
++    search_calls.assert_not_called()
++
++
++def test_invalid_signature_is_denied(browser, provider, search_calls):
++    """F-03: an ID token signed outside the provider's key set grants no access."""
++    provider.signing_key = RSAKey.generate_key(2048, parameters={"kid": "university"})
++    provider.begin(browser)
++    assert provider.complete(browser).status_code == 400
++    assert browser.get("/search?q=S-002").location == "/login"
++    search_calls.assert_not_called()
++
++
++def test_unsigned_user_info_is_denied(browser, provider, search_calls):
++    """F-03: a token response with user info alone grants no access."""
++    provider.include_id_token = False
++    provider.begin(browser)
++    assert provider.complete(browser).status_code == 400
++    assert browser.get("/search?q=S-002").location == "/login"
++    search_calls.assert_not_called()
++
++
++def test_wrong_discovery_issuer_is_denied(browser, provider):
++    """F-03: discovery must identify the configured university issuer."""
++    provider.issuer = "https://untrusted.test"
++    response = browser.get("/login")
++    assert response.status_code == 502
++    assert "Location" not in response.headers

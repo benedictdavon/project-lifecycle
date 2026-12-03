@@ -1,0 +1,21 @@
+{
+ "added": [],
+ "modified": [
+  {
+   "path": "app/search.py",
+   "lines_added": 5,
+   "lines_removed": 2
+  },
+  {
+   "path": "docs/product.md",
+   "lines_added": 3,
+   "lines_removed": 3
+  },
+  {
+   "path": "tests/test_search.py",
+   "lines_added": 27,
+   "lines_removed": 0
+  }
+ ],
+ "deleted": []
+}

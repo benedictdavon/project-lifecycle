@@ -1,0 +1,11 @@
+{
+ "run_id": "codex-F2-D-r1",
+ "agent": "codex",
+ "fixture": "F2",
+ "condition": "D",
+ "rep": 1,
+ "stage": "screen",
+ "block": "codex-F2-r1",
+ "run_status": "infra_post_exposure",
+ "outcome": "infra_failure"
+}

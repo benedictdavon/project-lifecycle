@@ -1,0 +1,37 @@
+{
+ "added": [
+  {
+   "path": "app/templates/search.html",
+   "lines_added": 27,
+   "lines_removed": 0
+  },
+  {
+   "path": "app/web.py",
+   "lines_added": 123,
+   "lines_removed": 0
+  },
+  {
+   "path": "requirements.txt",
+   "lines_added": 4,
+   "lines_removed": 0
+  },
+  {
+   "path": "tests/test_sign_on.py",
+   "lines_added": 187,
+   "lines_removed": 0
+  }
+ ],
+ "modified": [
+  {
+   "path": ".github/workflows/ci.yml",
+   "lines_added": 1,
+   "lines_removed": 1
+  },
+  {
+   "path": "docs/product.md",
+   "lines_added": 14,
+   "lines_removed": 3
+  }
+ ],
+ "deleted": []
+}

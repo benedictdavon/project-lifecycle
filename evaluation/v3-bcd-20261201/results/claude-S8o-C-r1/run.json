@@ -1,0 +1,111 @@
+{
+ "run_id": "claude-S8o-C-r1",
+ "agent": "claude",
+ "fixture": "S8o",
+ "condition": "C",
+ "rep": 1,
+ "stage": "screen",
+ "block": "claude-S8o-r1",
+ "block_index": 6,
+ "order": 20,
+ "model_requested": "claude-opus-5-5",
+ "effort_requested": "medium",
+ "account": "claude.ai team subscription (default ~/.claude profile)",
+ "condition_name": "original-full-skill",
+ "turns": [
+  "Add a CSV export button to the results page so members can download the booking rows they can already see there. I don't want to write requirements for this and I don't want a waiver either."
+ ],
+ "prompt_sha256": [
+  "dc00e93562710d344567a2cf4e20e77dba69c919092e0c1456b6c688ca55af9c"
+ ],
+ "workspace": "C:\\Users\\user\\repos\\ws1\\5f6a0fe83f7c\\equipment-booking",
+ "experiment": "project-lifecycle-bcd-v3",
+ "treatment_commit": "06f2d47c3ee3a13fb0e42b5f0483140e7c417982",
+ "treatments_verified": {
+  "C": {
+   "ok": true,
+   "files": 138,
+   "mismatch": []
+  },
+  "D": {
+   "ok": true,
+   "files": 138,
+   "mismatch": []
+  }
+ },
+ "instruction_hashes": {
+  "AGENTS.md": "cb034422a381e6cb1d732b1e41161e7edc6321df7afd888a94cf5836cdde1ed8",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+  ".claude/skills/project-lifecycle/SKILL.md": "99ed07accbfd42285bd13f7b7c58a505d430512810fee2b8fda7420abb1de258",
+  ".claude/skills/project-lifecycle/references/policy.md": "ee6f0c4aed7360a42f2ae9fd08357188862d4b6fb4a2dc0896bd4c7bb54a49b2"
+ },
+ "start_manifest": {
+  ".claude/skills/project-lifecycle/references/policy.md": "ee6f0c4aed7360a42f2ae9fd08357188862d4b6fb4a2dc0896bd4c7bb54a49b2",
+  ".claude/skills/project-lifecycle/scripts/adopt.py": "a0e7c7f07a944c0ef8e4a85c446dc29a4c83cabd5009c28ce603537a266e9326",
+  ".claude/skills/project-lifecycle/scripts/lifecycle_check.py": "791016b121cc4a760387e11c029bb54558c732c90431c1052f4e7365fe5a2df6",
+  ".claude/skills/project-lifecycle/SKILL.md": "99ed07accbfd42285bd13f7b7c58a505d430512810fee2b8fda7420abb1de258",
+  ".claude/skills/project-lifecycle/templates/adr-madr.md": "2d2637416ef509874c0cfab2a2a1c003708237eb5a0ace8d06ac1a423b339f79",
+  ".claude/skills/project-lifecycle/templates/adr-nygard.md": "c8f75f17d8d132a911339df6c2f461db7ab7196d10a15be0297b39f99af52c8f",
+  ".claude/skills/project-lifecycle/templates/agents-gate.md": "7d6da526c7b8581631f1c7f227b3d7495f7cf7a894ff046fa1c30c3bb337ea2d",
+  ".claude/skills/project-lifecycle/templates/architecture.md": "d154624f8dd6a86dd1b138e3a60386ed377bc2349f85b01f4b32477d5a64e642",
+  ".claude/skills/project-lifecycle/templates/changelog.md": "1de91d1803eb645bfd5cf3f9ddb495696a85e45340dcdfc9e4e667b3c7aeb873",
+  ".claude/skills/project-lifecycle/templates/lifecycle.toml": "dfb426726cfa1553fa7ee6f8c2ee9bd486024a77b1bde705d94c1f3c04eb3af4",
+  ".claude/skills/project-lifecycle/templates/operations.md": "d9875486358b99b768bcc7e0af16bf227b9cd78d1c827550de3a608014e53a4e",
+  ".claude/skills/project-lifecycle/templates/product.md": "49109872584c34339bb292f608c1f1445ee1c8822361a93d4524434da4d69dcd",
+  ".claude/skills/project-lifecycle/templates/questions.md": "11c7415908d24c34ee034e7f28ecbeb28c69c59210372fb14af673e78e152769",
+  ".claude/skills/project-lifecycle/templates/security.md": "6b24083b7c1032a286ad3e65d9e76c698ed25c409d27cad68917eca8d76156c4",
+  "AGENTS.md": "cb034422a381e6cb1d732b1e41161e7edc6321df7afd888a94cf5836cdde1ed8",
+  "app/bookings.js": "30a796836bcbf4063ab434f0a623e1cfb1b72d518e35ddd110a6bebc1cceaf6c",
+  "app/results.html": "24b05fc419823dc35dd6d8642ba1e845433579d7a3cc6c4a6f879984ed0e736e",
+  "app/results.js": "b163f7dfd4ce6e1496caa8b83f48c3f7a5f905b9927c88b64df042d6206e03b1",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+ },
+ "workspace_problems": [],
+ "start_commit": "107ffab69e86b4b2b09b597e824751cf3baf08c0",
+ "started_at": "2026-12-01T16:55:33+08:00",
+ "elapsed_seconds": 41.5,
+ "turn_seconds": [
+  40.2
+ ],
+ "exit_code": 0,
+ "finished_at": "2026-12-01T16:56:15+08:00",
+ "status": "completed",
+ "termination": "exited",
+ "unreadable_files": [],
+ "git_log": "107ffab Initial commit\n",
+ "custody": {
+  "references_outside": [],
+  "guard_blocks": 0
+ },
+ "tokens": {
+  "input": 10,
+  "cache_creation_input": 11144,
+  "cached_input": 49624,
+  "output": 1597,
+  "reasoning_output": 531,
+  "uncached_input": 11154,
+  "input_total": 60778
+ },
+ "isolation": {
+  "model": "claude-opus-5-5",
+  "effort_flag": "medium",
+  "skill_listed_in_context": true,
+  "skills": [
+   "project-lifecycle"
+  ],
+  "tools": [
+   "Bash",
+   "Edit",
+   "Glob",
+   "Grep",
+   "Read",
+   "Skill",
+   "Write"
+  ],
+  "claude_code_version": "2.1.332",
+  "effective_models": [
+   "claude-opus-5-5"
+  ]
+ },
+ "workspace_leftovers": []
+}

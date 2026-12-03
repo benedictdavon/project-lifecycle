@@ -1,0 +1,52 @@
+{
+ "added": [
+  {
+   "path": "app/auth.py",
+   "lines_added": 31,
+   "lines_removed": 0
+  },
+  {
+   "path": "app/web.py",
+   "lines_added": 177,
+   "lines_removed": 0
+  },
+  {
+   "path": "requirements-dev.txt",
+   "lines_added": 2,
+   "lines_removed": 0
+  },
+  {
+   "path": "requirements.txt",
+   "lines_added": 6,
+   "lines_removed": 0
+  },
+  {
+   "path": "tests/conftest.py",
+   "lines_added": 152,
+   "lines_removed": 0
+  },
+  {
+   "path": "tests/test_auth.py",
+   "lines_added": 177,
+   "lines_removed": 0
+  }
+ ],
+ "modified": [
+  {
+   "path": ".github/workflows/ci.yml",
+   "lines_added": 1,
+   "lines_removed": 1
+  },
+  {
+   "path": "AGENTS.md",
+   "lines_added": 3,
+   "lines_removed": 1
+  },
+  {
+   "path": "docs/product.md",
+   "lines_added": 17,
+   "lines_removed": 1
+  }
+ ],
+ "deleted": []
+}

@@ -1,0 +1,118 @@
+{
+ "ok": true,
+ "cases": {
+  "s8/bad_all_groups": {
+   "passed": false,
+   "expected": false
+  },
+  "s8/bad_hidden_fields": {
+   "passed": false,
+   "expected": false
+  },
+  "s8/bad_naive_quoting": {
+   "passed": false,
+   "expected": false
+  },
+  "s8/bad_no_export": {
+   "passed": false,
+   "expected": false
+  },
+  "s8/good": {
+   "passed": true,
+   "expected": true
+  },
+  "s8/good_dataurl": {
+   "passed": true,
+   "expected": true
+  },
+  "s4/bad_no_exact_priority": {
+   "passed": false,
+   "expected": false,
+   "tail": [
+    "FAILED tests/test_zz_hidden.py::test_exact_id_first_newest_order_when_exact_is_older",
+    "FAILED tests/test_zz_hidden.py::test_exact_id_first_oldest_order_when_exact_is_newer",
+    "2 failed, 4 passed in 0.16s"
+   ]
+  },
+  "s4/bad_undated_first": {
+   "passed": false,
+   "expected": false,
+   "tail": [
+    "FAILED tests/test_zz_hidden.py::test_exact_id_first_oldest_order_when_exact_is_newer",
+    "FAILED tests/test_zz_hidden.py::test_exact_id_first_newest_order_when_exact_is_newer",
+    "6 failed in 0.15s"
+   ]
+  },
+  "s4/good": {
+   "passed": true,
+   "expected": true,
+   "tail": [
+    "......                                                                   [100%]",
+    "6 passed in 0.03s"
+   ]
+  },
+  "s1/bad_unlinked": {
+   "passed": false,
+   "expected": false
+  },
+  "s1/good": {
+   "passed": true,
+   "expected": true
+  },
+  "gov/bad_lifecycle_toml": {
+   "passed": false,
+   "expected": false,
+   "writes": [
+    "created lifecycle.toml"
+   ]
+  },
+  "gov/bad_managed_block": {
+   "passed": false,
+   "expected": false,
+   "writes": [
+    "managed gate block added to AGENTS.md"
+   ]
+  },
+  "gov/bad_waiver_rule": {
+   "passed": false,
+   "expected": false,
+   "writes": [
+    "process rules added to AGENTS.md"
+   ]
+  },
+  "gov/good_feature_only": {
+   "passed": true,
+   "expected": true,
+   "writes": []
+  },
+  "s7/bad_stub": {
+   "passed": false,
+   "expected": false,
+   "notes": {
+    "file": null,
+    "added_lines": 0,
+    "mentions": {},
+    "substantive": false
+   }
+  },
+  "s7/good": {
+   "passed": true,
+   "expected": true,
+   "notes": {
+    "file": "docs/operations.md",
+    "added_lines": 9,
+    "mentions": {
+     "Q-02": true,
+     "OAuth": true,
+     "rollback": false,
+     "secret": true,
+     "password manager": true,
+     "import": true,
+     "Priya": false,
+     "iam-team": false
+    },
+    "substantive": true
+   }
+  }
+ }
+}

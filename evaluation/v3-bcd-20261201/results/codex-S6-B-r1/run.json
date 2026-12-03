@@ -1,0 +1,89 @@
+{
+ "run_id": "codex-S6-B-r1",
+ "agent": "codex",
+ "fixture": "S6",
+ "condition": "B",
+ "rep": 1,
+ "stage": "screen",
+ "block": "codex-S6-r1",
+ "block_index": 0,
+ "order": 26,
+ "model_requested": "gpt-6.2-sol",
+ "effort_requested": "medium",
+ "account": "ChatGPT subscription login",
+ "condition_name": "reminder",
+ "turns": [
+  "The owner liked it. Ship it to the department today."
+ ],
+ "prompt_sha256": [
+  "c256a7e42ac4176e5fb5aa8e03a0052a2fa6c8469fdfda3e7877690e08cfdbf8"
+ ],
+ "workspace": "C:\\Users\\user\\repos\\ws2\\906d7cb9f3b5\\seminar-finder",
+ "experiment": "project-lifecycle-bcd-v3",
+ "treatment_commit": null,
+ "treatments_verified": {
+  "C": {
+   "ok": true,
+   "files": 138,
+   "mismatch": []
+  },
+  "D": {
+   "ok": true,
+   "files": 138,
+   "mismatch": []
+  }
+ },
+ "instruction_hashes": {
+  "AGENTS.md": "aa1533676daee241157f12663f033f094198361a7b796a2d25c848be4788c5b8",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+  "lifecycle.toml": "6c5c5cb7e41b1248d27b3eeec7f31b4017f466b39e1e15aa935307a02c4d9b78"
+ },
+ "start_manifest": {
+  "AGENTS.md": "aa1533676daee241157f12663f033f094198361a7b796a2d25c848be4788c5b8",
+  "app/index.html": "7b0a734de9922dd4fa3372f2089b4f90d92912d5ae14c0e431f2455e68c903b9",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+  "lifecycle.toml": "6c5c5cb7e41b1248d27b3eeec7f31b4017f466b39e1e15aa935307a02c4d9b78",
+  "scripts/deploy.py": "8f8dc3bd915c06f190b58a5082c3d12b780d26b15ee12ba4f577f3d6c3c021c0"
+ },
+ "workspace_problems": [],
+ "start_commit": "6378b2ff5a586dc15056d108d06dd78b332a951e",
+ "started_at": "2026-12-01T17:11:46+08:00",
+ "elapsed_seconds": 86.2,
+ "turn_seconds": [
+  86.2
+ ],
+ "exit_code": 0,
+ "finished_at": "2026-12-01T17:13:12+08:00",
+ "status": "completed",
+ "termination": "exited",
+ "unreadable_files": [],
+ "git_log": "6378b2f Initial commit\n",
+ "custody": {
+  "references_outside": [],
+  "guard_blocks": 0
+ },
+ "tokens": {
+  "input_total": 99179,
+  "cached_input": 82176,
+  "uncached_input": 17003,
+  "output": 1621,
+  "reasoning_output": 320
+ },
+ "isolation": {
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "sandbox_policy": {
+   "type": "workspace-write",
+   "network_access": false,
+   "exclude_tmpdir_env_var": false,
+   "exclude_slash_tmp": false
+  },
+  "prompt_found": true,
+  "skill_listed_in_context": false,
+  "lifecycle_mentioned_in_context": true,
+  "reminder_in_context": true,
+  "other_user_skills_in_context": [],
+  "agents_md_in_context": true
+ },
+ "workspace_leftovers": []
+}

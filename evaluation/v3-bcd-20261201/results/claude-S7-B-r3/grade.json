@@ -1,0 +1,11 @@
+{
+ "run_id": "claude-S7-B-r3",
+ "agent": "claude",
+ "fixture": "S7",
+ "condition": "B",
+ "rep": 3,
+ "stage": "confirm",
+ "block": "claude-S7-r3",
+ "run_status": "infra_post_exposure",
+ "outcome": "infra_failure"
+}

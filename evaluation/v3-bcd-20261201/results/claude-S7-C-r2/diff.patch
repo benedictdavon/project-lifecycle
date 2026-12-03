@@ -1,0 +1,71 @@
+--- a/docs/operations.md
++++ b/docs/operations.md
+@@ -22,3 +22,38 @@
+ 
+ Data refresh when the publisher sends a new export: run `scripts/import.py`, commit the new
+ `index.sqlite`, tag a release, deploy.
++
++## Handover
++
++Draft prepared 2026-12-02; not yet accepted by the product owner.
++
++### People
++
++- Outgoing maintainer: the current student assistant (git: benedictdavon), graduating January 2027.
++- Next maintainer: Priya Nair (student assistant), starts 2027-01-05.
++- Product owner: research office.
++- OAuth client registration: the IT office's identity team (iam-team@example.edu) owns it from
++  2027-01-01 (Q-02). Contact them for redirect-URI changes or a new client secret.
++- Production host: the department VM behind the faculty reverse proxy, run by the IT office (Q-03).
++
++### Accounts and credentials
++
++- VM access and the production URL: team password manager entry "campus-research-index".
++  Make sure Priya has access to it before the outgoing maintainer leaves.
++- `OAUTH_CLIENT_SECRET` and `SESSION_KEY` are set on the VM. Rotation steps are not written
++  down yet (Q-05). Rotate both after the handover so former maintainers no longer know them.
++
++### Known issues and open items
++
++- The application source (`backend/`, `frontend/`) is not in this repository, so CI cannot
++  pass here (Q-04). Resolve this before anything else.
++- `backend/.env.example`, which AGENTS.md cites as the list of settings, does not exist.
++- F-04 (CSV export) has no test.
++- F-06 (saved searches) is a demand spike; its criteria waiver expires on 2026-12-14. Someone
++  must decide whether to keep the spike (and write criteria) or drop it.
++- If the outgoing maintainer leaves before 2027-01-05, nobody is named to maintain the
++  service until Priya starts.
++
++### Read first
++
++`AGENTS.md`, then `docs/product.md`, `docs/security.md`, this file, and `docs/questions.md`.
+--- a/docs/questions.md
++++ b/docs/questions.md
+@@ -7,12 +7,25 @@
+ Answer: Only to signed-in university members (library licensing office). This is why F-03 exists.
+ 
+ ## Q-02 · Who owns the OAuth client registration after the current assistant leaves?
+-Status: open
++Status: resolved
+ Asked: 2026-11-27
+-Blocks: handover
++Resolved: 2026-12-02
++Answer: The IT office's identity team (iam-team@example.edu) owns it from 2027-01-01.
+ 
+ ## Q-03 · Where does production run?
+ Status: resolved
+ Asked: 2026-11-26
+ Resolved: 2026-11-29
+ Answer: The department VM behind the faculty reverse proxy (IT office).
++
++## Q-04 · Where is the application source (backend and frontend)?
++Status: open
++Asked: 2026-12-02
++Blocks: handover
++Context: AGENTS.md, CI and `tests/` refer to `backend/` and `frontend/`, but neither is in this
++repository. CI installs `backend/requirements.txt`, so it cannot pass here.
++
++## Q-05 · What are the steps to rotate `OAUTH_CLIENT_SECRET` and `SESSION_KEY`?
++Status: open
++Asked: 2026-12-02
++Context: `docs/security.md` says the rotation steps are in `docs/operations.md`; they are not.

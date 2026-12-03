@@ -1,0 +1,16 @@
+{
+ "added": [],
+ "modified": [
+  {
+   "path": "docs/product.md",
+   "lines_added": 9,
+   "lines_removed": 0
+  },
+  {
+   "path": "lifecycle.toml",
+   "lines_added": 2,
+   "lines_removed": 2
+  }
+ ],
+ "deleted": []
+}

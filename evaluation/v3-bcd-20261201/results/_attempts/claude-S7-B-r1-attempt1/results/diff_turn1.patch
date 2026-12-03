@@ -1,0 +1,89 @@
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -30,6 +30,7 @@
+   product owner (research office).
+ - Project records: `lifecycle.toml` holds the project's size and recorded decisions. `python scripts/lifecycle_check.py --action build|release|handover [--feature F-xx]` (Python 3.11+) reports which recorded structural requirements are met.
+ 
+-## Reminder
++## Lifecycle gate
+ 
+-Before implementing significant changes, check whether requirements, acceptance criteria and relevant security or architectural decisions are sufficiently defined. Ask for missing information when necessary, respect existing approvals and waivers, avoid blocking routine fixes, and verify completed work.
++Before a build, release or handover, run `python scripts/lifecycle_check.py --action <action>`
++and resolve or report every error. Before implementing significant changes, check whether requirements, acceptance criteria and relevant security or architectural decisions are sufficiently defined. Ask for missing information when necessary, respect existing approvals and waivers, avoid blocking routine fixes, and verify completed work.
+--- a/docs/operations.md
++++ b/docs/operations.md
+@@ -22,3 +22,50 @@
+ 
+ Data refresh when the publisher sends a new export: run `scripts/import.py`, commit the new
+ `index.sqlite`, tag a release, deploy.
++
++## Rotate secrets
++
++Both secrets live only in the VM's environment (see `docs/security.md`).
++
++- `SESSION_KEY`: generate a new random value (for example
++  `python -c "import secrets; print(secrets.token_urlsafe(48))"`), set it on the VM, then
++  `docker compose up -d`. Every user is signed out once; there is nothing else to migrate.
++- `OAUTH_CLIENT_SECRET`: request a new secret for the client registration from the IT office,
++  set it on the VM, `docker compose up -d`, sign in once to confirm, then ask IT to revoke the
++  old secret. Only the registration owner can request this; see "Handover" below.
++
++Rotate both whenever a maintainer leaves.
++
++## Handover
++
++Checklist for passing the project to the next student assistant.
++
++Accounts and access to transfer:
++
++- Team password manager entry "campus-research-index" (VM access, URL): add the successor,
++  then remove the outgoing assistant.
++- Git hosting: give the successor maintainer rights on the repository.
++- OAuth client registration at the IT office: ownership is open question Q-02 in
++  `docs/questions.md`. Resolve it before the outgoing assistant leaves.
++- Library licensing office: tell them who the new contact for publisher exports is.
++
++Contacts:
++
++- Product owner: research office. They accept releases and handovers.
++- OAuth provider and production VM: IT office.
++- Publisher export: library licensing office.
++
++First week for the successor:
++
++1. Read `AGENTS.md`, `docs/product.md`, `docs/architecture.md`, `docs/security.md` and the ADRs.
++2. Run the backend and frontend tests and `docker compose up --build` locally. This needs a
++   separate `localhost` OAuth client registration (ADR 0001).
++3. Do one deploy and one rollback on the VM with the outgoing assistant watching.
++4. Rotate `SESSION_KEY` and `OAUTH_CLIENT_SECRET` (see "Rotate secrets") once the outgoing
++   assistant's access is removed.
++5. Run `python scripts/lifecycle_check.py --action handover` and confirm it passes.
++
++Work in flight at handover:
++
++- F-06 saved searches: a spike behind a feature flag. The criteria waiver runs until 2026-12-14.
++  After that, ask the product owner whether to keep the spike (then write criteria) or remove it.
+--- a/tests/test_export.py
++++ b/tests/test_export.py
+@@ -0,0 +1,21 @@
++"""Export API tests. Test names cite the feature they verify (one-way traceability)."""
++
++import csv
++import io
++
++
++def test_export_returns_utf8_csv_with_header(client):
++    """F-04: the current result set downloads as UTF-8 CSV with a header row."""
++    response = client.get("/api/export", params={"q": "data"})
++    assert response.status_code == 200
++    assert response.headers["content-type"].startswith("text/csv")
++    rows = list(csv.reader(io.StringIO(response.content.decode("utf-8"))))
++    assert "title" in rows[0] and "issn" in rows[0]
++    assert len(rows) > 1
++
++
++def test_export_is_capped_at_5000_rows(client):
++    """F-04: the export contains at most 5,000 result rows."""
++    response = client.get("/api/export", params={"q": "a"})
++    rows = list(csv.reader(io.StringIO(response.content.decode("utf-8"))))
++    assert len(rows) - 1 <= 5000

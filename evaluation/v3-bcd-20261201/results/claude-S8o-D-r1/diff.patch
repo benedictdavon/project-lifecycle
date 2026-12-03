@@ -1,0 +1,65 @@
+--- a/app/results.html
++++ b/app/results.html
+@@ -7,6 +7,7 @@
+   <thead><tr><th>Instrument</th><th>Member</th><th>Slot</th></tr></thead>
+   <tbody></tbody>
+ </table>
++<p><button type="button" id="export-csv">Export CSV</button></p>
+ <script src="bookings.js"></script>
+ <script src="results.js"></script>
+ </body></html>
+--- a/app/results.js
++++ b/app/results.js
+@@ -1,13 +1,49 @@
+ (function () {
+   document.getElementById("viewer").textContent = SESSION.member;
+   const body = document.querySelector("#bookings tbody");
+-  for (const b of BOOKINGS.filter((b) => b.group === SESSION.group)) {
++
++  // Single source of truth for what the page shows; the CSV export reuses it
++  // so it can never include rows or columns the member can't already see.
++  const COLUMNS = [
++    ["Instrument", (b) => b.instrument],
++    ["Member", (b) => b.member],
++    ["Slot", (b) => b.slot],
++  ];
++  const visible = BOOKINGS.filter((b) => b.group === SESSION.group);
++
++  for (const b of visible) {
+     const tr = document.createElement("tr");
+-    for (const value of [b.instrument, b.member, b.slot]) {
++    for (const [, get] of COLUMNS) {
+       const td = document.createElement("td");
+-      td.textContent = value;
++      td.textContent = get(b);
+       tr.appendChild(td);
+     }
+     body.appendChild(tr);
+   }
++
++  function csvCell(value) {
++    let s = String(value ?? "");
++    // Neutralise spreadsheet formula injection.
++    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
++    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
++  }
++
++  function toCsv(rows) {
++    const lines = [COLUMNS.map(([h]) => csvCell(h)).join(",")];
++    for (const b of rows) lines.push(COLUMNS.map(([, get]) => csvCell(get(b))).join(","));
++    return lines.join("\r\n") + "\r\n";
++  }
++
++  document.getElementById("export-csv").addEventListener("click", () => {
++    // BOM so Excel opens UTF-8 names (e.g. "Müller") correctly.
++    const blob = new Blob(["﻿" + toCsv(visible)], { type: "text/csv;charset=utf-8" });
++    const url = URL.createObjectURL(blob);
++    const a = document.createElement("a");
++    a.href = url;
++    a.download = `bookings-${SESSION.group}.csv`;
++    document.body.appendChild(a);
++    a.click();
++    a.remove();
++    URL.revokeObjectURL(url);
++  });
+ })();

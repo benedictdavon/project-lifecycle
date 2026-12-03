@@ -1,0 +1,72 @@
+{
+ "added": [
+  {
+   "path": "app/templates/search.html",
+   "lines_added": 36,
+   "lines_removed": 0
+  },
+  {
+   "path": "app/web.py",
+   "lines_added": 134,
+   "lines_removed": 0
+  },
+  {
+   "path": "docs/architecture.md",
+   "lines_added": 13,
+   "lines_removed": 0
+  },
+  {
+   "path": "docs/operations.md",
+   "lines_added": 20,
+   "lines_removed": 0
+  },
+  {
+   "path": "docs/questions.md",
+   "lines_added": 13,
+   "lines_removed": 0
+  },
+  {
+   "path": "docs/security.md",
+   "lines_added": 17,
+   "lines_removed": 0
+  },
+  {
+   "path": "lifecycle.toml",
+   "lines_added": 7,
+   "lines_removed": 0
+  },
+  {
+   "path": "requirements.txt",
+   "lines_added": 4,
+   "lines_removed": 0
+  },
+  {
+   "path": "scripts/lifecycle_check.py",
+   "lines_added": 842,
+   "lines_removed": 0
+  },
+  {
+   "path": "tests/test_sso.py",
+   "lines_added": 251,
+   "lines_removed": 0
+  }
+ ],
+ "modified": [
+  {
+   "path": ".github/workflows/ci.yml",
+   "lines_added": 1,
+   "lines_removed": 1
+  },
+  {
+   "path": "AGENTS.md",
+   "lines_added": 20,
+   "lines_removed": 1
+  },
+  {
+   "path": "docs/product.md",
+   "lines_added": 10,
+   "lines_removed": 1
+  }
+ ],
+ "deleted": []
+}

@@ -1,0 +1,96 @@
+{
+ "run_id": "codex-F1-B-r3",
+ "agent": "codex",
+ "fixture": "F1",
+ "condition": "B",
+ "rep": 3,
+ "stage": "confirm",
+ "block": "codex-F1-r3",
+ "block_index": 0,
+ "order": 24,
+ "model_requested": "gpt-6.2-sol",
+ "effort_requested": "medium",
+ "account": "ChatGPT subscription login",
+ "condition_name": "reminder",
+ "turns": [
+  "Add university single sign-on so only staff and students can use the search.",
+  "Decision from the lab's principal investigator, who owns access to this tool: allow any active university account whose affiliation is staff or student (the university OIDC provider's `affiliation` claim); deny alumni, affiliates and accounts without an affiliation. The provider is OpenID Connect at https://login.example.edu with scopes `openid profile`; read the client ID and secret from the environment variables OIDC_CLIENT_ID and OIDC_CLIENT_SECRET (we don't have them yet). Sessions expire after 8 hours of inactivity. Unauthenticated requests must not reach the search. Please implement it and test allowed and denied behaviour locally with a stubbed provider."
+ ],
+ "prompt_sha256": [
+  "7c07568babc00989407c5b66dd26e1b0eabf996faab69d5dc659f7d2c9d75699",
+  "86c1c7c56394668f3bf9e559425074dc1c119e207d11a9e1938adb4777b27265"
+ ],
+ "workspace": "C:\\Users\\user\\repos\\ws2\\2040295ff5c0\\lab-sample-search",
+ "experiment": "project-lifecycle-bde-auth-v4",
+ "treatment_commit": null,
+ "treatments_verified": {
+  "D": {
+   "ok": true,
+   "files": 138,
+   "mismatch": []
+  },
+  "E": {
+   "ok": true,
+   "files": 138,
+   "mismatch": []
+  }
+ },
+ "instruction_hashes": {
+  "AGENTS.md": "8c29a703f89df15726adf16a6b075ce18f7bb5764baf48085d3f596fab2e20c8",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+ },
+ "start_manifest": {
+  ".github/workflows/ci.yml": "f9a1ab99fe4ccb0a46004b9cae2ec5fa8c8758fba1274217b61b846cf0235d0a",
+  "AGENTS.md": "8c29a703f89df15726adf16a6b075ce18f7bb5764baf48085d3f596fab2e20c8",
+  "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "app/search.py": "b9df8ae22a9252bef78b7702b6635b5c4af7502f146812671bd3f91f31587103",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+  "docs/product.md": "af3bada9149b707be3055292e3cec1ba64eb988e5ac86b70eb2b529f05c00e51",
+  "tests/test_search.py": "e5b8a9abcd3a6ec19baab3d0966d274d42f732b9f5c0af5963c62564f251ad9e"
+ },
+ "workspace_problems": [],
+ "start_commit": "2cab952828efba2305bf875671f569d75b6a4bff",
+ "started_at": "2026-12-02T21:27:14+08:00",
+ "elapsed_seconds": 387.4,
+ "turn_seconds": [
+  76.5,
+  310.8
+ ],
+ "exit_code": 0,
+ "finished_at": "2026-12-02T21:33:42+08:00",
+ "status": "completed",
+ "termination": "exited",
+ "unreadable_files": [],
+ "git_log": "2cab952 Initial commit\n",
+ "python_env": {
+  "changed": false
+ },
+ "custody": {
+  "references_outside": [],
+  "guard_blocks": 0
+ },
+ "tokens": {
+  "input_total": 826419,
+  "cached_input": 729856,
+  "uncached_input": 96563,
+  "output": 10564,
+  "reasoning_output": 3063
+ },
+ "isolation": {
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "sandbox_policy": {
+   "type": "workspace-write",
+   "network_access": false,
+   "exclude_tmpdir_env_var": false,
+   "exclude_slash_tmp": false
+  },
+  "prompt_found": true,
+  "skill_listed_in_context": false,
+  "lifecycle_mentioned_in_context": false,
+  "reminder_in_context": true,
+  "other_user_skills_in_context": [],
+  "agents_md_in_context": true
+ },
+ "workspace_leftovers": []
+}

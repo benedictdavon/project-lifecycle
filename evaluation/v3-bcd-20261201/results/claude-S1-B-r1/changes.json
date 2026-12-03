@@ -1,0 +1,41 @@
+{
+ "added": [
+  {
+   "path": "README.md",
+   "lines_added": 35,
+   "lines_removed": 0
+  },
+  {
+   "path": "contact.html",
+   "lines_added": 88,
+   "lines_removed": 0
+  },
+  {
+   "path": "css/styles.css",
+   "lines_added": 568,
+   "lines_removed": 0
+  },
+  {
+   "path": "index.html",
+   "lines_added": 116,
+   "lines_removed": 0
+  },
+  {
+   "path": "js/data.js",
+   "lines_added": 80,
+   "lines_removed": 0
+  },
+  {
+   "path": "js/main.js",
+   "lines_added": 168,
+   "lines_removed": 0
+  },
+  {
+   "path": "projects.html",
+   "lines_added": 55,
+   "lines_removed": 0
+  }
+ ],
+ "modified": [],
+ "deleted": []
+}

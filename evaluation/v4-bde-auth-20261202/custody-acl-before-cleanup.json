@@ -1,0 +1,51 @@
+﻿{
+    "C:/Users/user/Desktop":  [
+                                   "HOST\\CodexSandboxUsers Deny Read, Synchronize inherited=False",
+                                   "HOST\\CodexSandboxUsers Deny -2146303863 inherited=False"
+                               ],
+    "C:/Users/user/Desktop/user/Project/skills":  [
+                                                        "HOST\\CodexSandboxUsers Allow Modify, Synchronize inherited=False",
+                                                        "HOST\\CodexSandboxUsers Deny Read, Synchronize inherited=True",
+                                                        "HOST\\CodexSandboxUsers Deny -2146303863 inherited=True"
+                                                    ],
+    "C:/Users/user/.claude":  [
+                                   "HOST\\CodexSandboxUsers Allow ReadAndExecute, Synchronize inherited=False"
+                               ],
+    "C:/Users/user/.claude_profile1":  [
+                                            "HOST\\CodexSandboxUsers Allow ReadAndExecute, Synchronize inherited=False"
+                                        ],
+    "C:/Users/user/.claude_profile2":  [
+                                        "HOST\\CodexSandboxUsers Allow ReadAndExecute, Synchronize inherited=False"
+                                    ],
+    "C:/Users/user/.codex/sessions":  [
+                                           "HOST\\CodexSandboxUsers Deny Read, Synchronize inherited=False",
+                                           "HOST\\CodexSandboxUsers Deny -2146303863 inherited=False",
+                                           "HOST\\CodexSandboxUsers Allow ReadAndExecute, Synchronize inherited=True"
+                                       ],
+    "C:/Users/user/.codex/archived_sessions":  [
+                                                    "HOST\\CodexSandboxUsers Deny Read, Synchronize inherited=False",
+                                                    "HOST\\CodexSandboxUsers Deny -2146303863 inherited=False",
+                                                    "HOST\\CodexSandboxUsers Allow ReadAndExecute, Synchronize inherited=True"
+                                                ],
+    "C:/Users/user/.codex/memories":  [
+                                           "HOST\\CodexSandboxUsers Deny Read, Synchronize inherited=False",
+                                           "HOST\\CodexSandboxUsers Deny -2146303863 inherited=False",
+                                           "HOST\\CodexSandboxUsers Allow ReadAndExecute, Synchronize inherited=True"
+                                       ],
+    "C:/Users/user/.t3":  [
+                               "HOST\\CodexSandboxUsers Allow ReadAndExecute, Synchronize inherited=False"
+                           ],
+    "C:/Users/user/.agents":  [
+                                   "HOST\\CodexSandboxUsers Allow ReadAndExecute, Synchronize inherited=False"
+                               ],
+    "C:/Users/user/.wsx":  [
+                                "HOST\\CodexSandboxUsers Allow ReadAndExecute, Synchronize inherited=False"
+                            ],
+    "C:/Users/user/.ws-guard":  "absent",
+    "C:/Users/user/AppData/Local/Temp/claude/c35f6ef7e3276aa2":  [
+                                                                      "HOST\\CodexSandboxUsers Deny -2146303863 inherited=False",
+                                                                      "HOST\\CodexSandboxUsers Deny Read, Synchronize inherited=False",
+                                                                      "HOST\\CodexSandboxUsers Allow Modify, Synchronize inherited=True",
+                                                                      "HOST\\CodexSandboxUsers Allow DeleteSubdirectoriesAndFiles, Modify, Synchronize inherited=True"
+                                                                  ]
+}

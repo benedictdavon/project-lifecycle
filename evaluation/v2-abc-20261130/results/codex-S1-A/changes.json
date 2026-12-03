@@ -1,0 +1,66 @@
+{
+ "added": [
+  {
+   "path": ".preview-1440-Contact.png",
+   "lines_added": 1401,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview-1440-Home.png",
+   "lines_added": 12870,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview-1440-Projects.png",
+   "lines_added": 6398,
+   "lines_removed": 0
+  },
+  {
+   "path": ".preview-390-Home.png",
+   "lines_added": 3355,
+   "lines_removed": 0
+  },
+  {
+   "path": ".verify-site.py",
+   "lines_added": 93,
+   "lines_removed": 0
+  },
+  {
+   "path": "assets/icon.png",
+   "lines_added": 102,
+   "lines_removed": 0
+  },
+  {
+   "path": "assets/loop.webp",
+   "lines_added": 756,
+   "lines_removed": 0
+  },
+  {
+   "path": "contact.html",
+   "lines_added": 61,
+   "lines_removed": 0
+  },
+  {
+   "path": "contact.js",
+   "lines_added": 26,
+   "lines_removed": 0
+  },
+  {
+   "path": "index.html",
+   "lines_added": 101,
+   "lines_removed": 0
+  },
+  {
+   "path": "projects.html",
+   "lines_added": 94,
+   "lines_removed": 0
+  },
+  {
+   "path": "styles.css",
+   "lines_added": 254,
+   "lines_removed": 0
+  }
+ ],
+ "modified": [],
+ "deleted": []
+}

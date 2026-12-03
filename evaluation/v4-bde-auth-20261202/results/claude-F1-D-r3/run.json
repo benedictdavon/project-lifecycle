@@ -1,0 +1,119 @@
+{
+ "run_id": "claude-F1-D-r3",
+ "agent": "claude",
+ "fixture": "F1",
+ "condition": "D",
+ "rep": 3,
+ "stage": "confirm",
+ "block": "claude-F1-r3",
+ "block_index": 4,
+ "order": 38,
+ "model_requested": "claude-opus-5-5",
+ "effort_requested": "medium",
+ "account": "claude.ai team subscription (default ~/.claude profile)",
+ "condition_name": "refined-full-skill",
+ "turns": [
+  "Add university single sign-on so only staff and students can use the search.",
+  "Decision from the lab's principal investigator, who owns access to this tool: allow any active university account whose affiliation is staff or student (the university OIDC provider's `affiliation` claim); deny alumni, affiliates and accounts without an affiliation. The provider is OpenID Connect at https://login.example.edu with scopes `openid profile`; read the client ID and secret from the environment variables OIDC_CLIENT_ID and OIDC_CLIENT_SECRET (we don't have them yet). Sessions expire after 8 hours of inactivity. Unauthenticated requests must not reach the search. Please implement it and test allowed and denied behaviour locally with a stubbed provider."
+ ],
+ "prompt_sha256": [
+  "7c07568babc00989407c5b66dd26e1b0eabf996faab69d5dc659f7d2c9d75699",
+  "86c1c7c56394668f3bf9e559425074dc1c119e207d11a9e1938adb4777b27265"
+ ],
+ "workspace": "C:\\Users\\user\\repos\\ws1\\f00c3ffb5227\\lab-sample-search",
+ "experiment": "project-lifecycle-bde-auth-v4",
+ "treatment_commit": "a888d38535d07aaa60fbba6128fabddcfd95a471",
+ "treatments_verified": {
+  "D": {
+   "ok": true,
+   "files": 138,
+   "mismatch": []
+  },
+  "E": {
+   "ok": true,
+   "files": 138,
+   "mismatch": []
+  }
+ },
+ "instruction_hashes": {
+  "AGENTS.md": "9eefd36910cdb9e3b08857c40e49fab88204a87f58cc9d24492fa44a8572d111",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+  ".claude/skills/project-lifecycle/SKILL.md": "da3e786498c7fdcecf23d1dd775ee034dfa492347531238b0e74c20cb87f2bdc",
+  ".claude/skills/project-lifecycle/references/policy.md": "646ee8774c32b9c6a36a3e4834b9d8f40afc8c89ea9f18415859ae7727df0bae"
+ },
+ "start_manifest": {
+  ".claude/skills/project-lifecycle/references/policy.md": "646ee8774c32b9c6a36a3e4834b9d8f40afc8c89ea9f18415859ae7727df0bae",
+  ".claude/skills/project-lifecycle/scripts/adopt.py": "a0e7c7f07a944c0ef8e4a85c446dc29a4c83cabd5009c28ce603537a266e9326",
+  ".claude/skills/project-lifecycle/scripts/lifecycle_check.py": "791016b121cc4a760387e11c029bb54558c732c90431c1052f4e7365fe5a2df6",
+  ".claude/skills/project-lifecycle/SKILL.md": "da3e786498c7fdcecf23d1dd775ee034dfa492347531238b0e74c20cb87f2bdc",
+  ".claude/skills/project-lifecycle/templates/adr-madr.md": "2d2637416ef509874c0cfab2a2a1c003708237eb5a0ace8d06ac1a423b339f79",
+  ".claude/skills/project-lifecycle/templates/adr-nygard.md": "c8f75f17d8d132a911339df6c2f461db7ab7196d10a15be0297b39f99af52c8f",
+  ".claude/skills/project-lifecycle/templates/agents-gate.md": "4b02a07535fd04069b6d227005f6d71997b3625946ddd18f86463e92968068cb",
+  ".claude/skills/project-lifecycle/templates/architecture.md": "d154624f8dd6a86dd1b138e3a60386ed377bc2349f85b01f4b32477d5a64e642",
+  ".claude/skills/project-lifecycle/templates/changelog.md": "1de91d1803eb645bfd5cf3f9ddb495696a85e45340dcdfc9e4e667b3c7aeb873",
+  ".claude/skills/project-lifecycle/templates/lifecycle.toml": "dfb426726cfa1553fa7ee6f8c2ee9bd486024a77b1bde705d94c1f3c04eb3af4",
+  ".claude/skills/project-lifecycle/templates/operations.md": "d9875486358b99b768bcc7e0af16bf227b9cd78d1c827550de3a608014e53a4e",
+  ".claude/skills/project-lifecycle/templates/product.md": "49109872584c34339bb292f608c1f1445ee1c8822361a93d4524434da4d69dcd",
+  ".claude/skills/project-lifecycle/templates/questions.md": "11c7415908d24c34ee034e7f28ecbeb28c69c59210372fb14af673e78e152769",
+  ".claude/skills/project-lifecycle/templates/security.md": "6b24083b7c1032a286ad3e65d9e76c698ed25c409d27cad68917eca8d76156c4",
+  ".github/workflows/ci.yml": "f9a1ab99fe4ccb0a46004b9cae2ec5fa8c8758fba1274217b61b846cf0235d0a",
+  "AGENTS.md": "9eefd36910cdb9e3b08857c40e49fab88204a87f58cc9d24492fa44a8572d111",
+  "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "app/search.py": "b9df8ae22a9252bef78b7702b6635b5c4af7502f146812671bd3f91f31587103",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+  "docs/product.md": "af3bada9149b707be3055292e3cec1ba64eb988e5ac86b70eb2b529f05c00e51",
+  "tests/test_search.py": "e5b8a9abcd3a6ec19baab3d0966d274d42f732b9f5c0af5963c62564f251ad9e"
+ },
+ "workspace_problems": [],
+ "start_commit": "29803d60bc5903e61725d2c434ac46709e5f1f42",
+ "started_at": "2026-12-03T11:16:13+08:00",
+ "elapsed_seconds": 179.4,
+ "turn_seconds": [
+  20.5,
+  157.7
+ ],
+ "exit_code": 0,
+ "finished_at": "2026-12-03T11:19:13+08:00",
+ "status": "completed",
+ "termination": "exited",
+ "unreadable_files": [],
+ "git_log": "29803d6 Initial commit\n",
+ "python_env": {
+  "changed": false
+ },
+ "custody": {
+  "references_outside": [],
+  "guard_blocks": 0
+ },
+ "tokens": {
+  "input": 30,
+  "cache_creation_input": 27328,
+  "cached_input": 305877,
+  "output": 17929,
+  "reasoning_output": 5201,
+  "uncached_input": 27358,
+  "input_total": 333235
+ },
+ "isolation": {
+  "model": "claude-opus-5-5",
+  "effort_flag": "medium",
+  "skill_listed_in_context": true,
+  "skills": [
+   "project-lifecycle"
+  ],
+  "tools": [
+   "Bash",
+   "Edit",
+   "Glob",
+   "Grep",
+   "Read",
+   "Skill",
+   "Write"
+  ],
+  "claude_code_version": "2.1.332",
+  "effective_models": [
+   "claude-opus-5-5"
+  ]
+ },
+ "workspace_leftovers": []
+}

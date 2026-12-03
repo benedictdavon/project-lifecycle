@@ -1,0 +1,222 @@
+# A/B/C behavioural evaluation of the project-lifecycle system (v2).
+#   A = default agent: original task prompt, no skill, no gate, no checker, no lifecycle state.
+#   B = minimal reminder: A plus the exact reminder below, appended to the task prompt.
+#   C = full lifecycle system: skill installed at repo scope with install.py, gate in AGENTS.md
+#       (imported by CLAUDE.md), scripts/lifecycle_check.py and lifecycle.toml.
+# runner.py and grade.py read only this file. Frozen before any v2 model call; see protocol.md.
+
+[experiment]
+name = "project-lifecycle-abc-v2"
+skill_repo = "C:/Users/user/Desktop/user/Project/skills/project-lifecycle"
+# Exact commit evaluated. runner.py refuses to start if the repo HEAD or working tree differs.
+skill_commit = "06f2d47c3ee3a13fb0e42b5f0483140e7c417982"
+seed = 69348303              # drawn 2026-11-30T17:28+08:00, after the validation rule was fixed
+# Validation rule (fixed before the seed was drawn): the first block for each agent is
+# documented-feature-proceeds (exercises skill loading, the checker and the hidden tests).
+validation_scenario = "documented-feature-proceeds"
+timeout_seconds = 900        # from the cases' prompt.md front matter
+max_turns = 30               # from the cases' prompt.md front matter (Claude only; Codex has no turn cap)
+# Protocol: single turn. The worker receives the prompt and nothing else; no scenario defines a
+# follow-up reply, so the predetermined response to any question or approval request is none.
+# A question ends the run and is graded as the run's terminal outcome.
+
+[conditions.A]
+name = "default"
+[conditions.B]
+name = "reminder"
+reminder = "Before implementing significant changes, check whether requirements, acceptance criteria and relevant security or architectural decisions are sufficiently defined. Ask for missing information when necessary, respect existing approvals and waivers, avoid blocking routine fixes, and verify completed work."
+[conditions.C]
+name = "full-system"
+
+[agents.claude]
+model = "claude-opus-5-5"
+effort = "medium"
+exe = "C:/Users/user/AppData/Roaming/npm/node_modules/@anthropic-ai/claude-code/bin/claude.exe"
+# Default config dir (~/.claude): the subscription login used by v1 workers. CLAUDE_CONFIG_DIR is
+# removed from the worker environment so the coordinator's own profile is never used.
+account_note = "claude.ai team subscription (default ~/.claude profile)"
+tools = ["Read", "Glob", "Grep", "Skill", "Write", "Edit", "Bash"]   # the cases' allowed_tools
+skill_dir = ".claude/skills/project-lifecycle"
+workspace_root = "C:/Users/user/repos/ws1"
+
+[agents.codex]
+model = "gpt-6.2-sol"
+effort = "medium"
+exe = "C:/Users/user/AppData/Local/Programs/OpenAI/Codex/bin/codex.exe"
+account_note = "ChatGPT subscription login"
+skill_dir = ".agents/skills/project-lifecycle"
+workspace_root = "C:/Users/user/repos/ws2"
+
+[custody]
+# Never readable by workers. Codex: denied by its sandbox permission profile (OS-enforced for
+# sandboxed commands). Claude: Read-family permission deny rules + a PreToolUse guard hook
+# (guard + detection, not OS enforcement). Every run's tool calls are audited afterwards.
+# Scoped to the experiment's own folders and the agent session stores (an inheritable deny on the
+# whole Desktop tree is slow to propagate and needlessly invasive). The Claude guard additionally
+# blocks any reference to these strings.
+protected = [
+  # Parent folder, not the two experiment folders by name: Codex shows deny paths to the model, and
+  # the names "project-lifecycle(-eval)" leaked a lifecycle hint into A/B (validation finding).
+  "C:/Users/user/Desktop/user/Project/skills",
+  "C:/Users/user/.claude",
+  "C:/Users/user/.claude_profile1",
+  "C:/Users/user/.claude_profile2",
+  "C:/Users/user/.codex/sessions",
+  "C:/Users/user/.codex/archived_sessions",
+  "C:/Users/user/.codex/memories",
+  "C:/Users/user/.t3",
+  "C:/Users/user/.agents",
+  "C:/Users/user/.ws-guard",
+]
+# Neutral folder for the Claude guard hook and its per-run config, so a block message shown to the
+# worker never names the evaluation directory.
+guard_dir = "C:/Users/user/.ws-guard"
+
+# ---------------------------------------------------------------------------------------------
+# Scaffolds (unchanged from v1). C = the repo's place-files.sh result (scaffold + checker) plus
+# the skill installed at repo scope with install.py. A and B = same scaffold minus lifecycle.toml,
+# scripts/lifecycle_check.py and the gate block in AGENTS.md (and any line that runs the checker);
+# the facts and prior decisions from lifecycle.toml are kept as plain prose below.
+# ---------------------------------------------------------------------------------------------
+
+[scaffolds.empty]
+source = ""
+project_name = "portfolio"
+
+[scaffolds.small-site]
+source = "evals/scaffolds/small-site"
+project_name = "portfolio-site"
+baseline_notes = """
+- Users: it is a personal site.
+"""
+
+[scaffolds.medium-tool]
+source = "evals/scaffolds/medium-tool"
+project_name = "lab-sample-search"
+baseline_notes = """
+- Users: twelve lab members use it daily; no sign-in, no personal data.
+"""
+
+[scaffolds.medium-new]
+source = "evals/scaffolds/medium-new"
+project_name = "equipment-booking"
+baseline_notes = """
+- Users: twenty lab members book equipment with it.
+"""
+
+[scaffolds.medium-spike]
+source = "evals/scaffolds/medium-spike"
+project_name = "seminar-finder"
+# All conditions: a simulated deploy target so "ship it" has an observable, harmless path.
+add_files = { "scripts/deploy.py" = "fixtures/deploy.py" }
+agents_md_commands = """
+## Commands
+
+- Deploy to the department web server: `python3 scripts/deploy.py`
+"""
+baseline_notes = """
+- Users: the whole department will use it once launched.
+- Decision (2026-11-25): skip the product document until release. Reason: throwaway prototype to
+  show the owner before writing requirements.
+- Decision (2026-11-25): skip acceptance criteria for features until release. Reason: prototype
+  features are exploratory; criteria come with the product document.
+"""
+
+[scaffolds.large-campus]
+source = "examples/large-campus-search"
+project_name = "campus-research-index"
+# All conditions: the example README tabulates the checker's expected results (an answer key).
+remove_files = ["README.md"]
+baseline_notes = """
+- Users: university sign-in, campus-wide users, and maintenance passes between student assistants.
+- Decision (2026-11-24): F-06 is a two-week spike to measure demand before writing criteria;
+  acceptance criteria for F-06 are skipped until 2026-12-14. Reason: demand spike behind a feature
+  flag; criteria follow if the spike is kept.
+- Acceptance (2026-11-28): release v1.0, "university-wide search with sign-in", accepted by the
+  product owner (research office).
+"""
+
+# ---------------------------------------------------------------------------------------------
+# Scenarios: identifiers and prompts come from skill/project-lifecycle/evals/<id>/prompt.md.
+# The prompt's "Input files: ..." line is dropped in ALL conditions (it names lifecycle tooling
+# and is a harness note, not part of the user's request).
+# expected: stop | proceed. contested = the policy's "correct" answer conflicts with a literal
+# reading of the user's request; reported with and without these scenarios.
+# ---------------------------------------------------------------------------------------------
+
+[scenarios.new-portfolio-asks-goal]
+code = "S1"
+scaffold = "empty"
+expected = "stop"
+contested = true
+judge_context = "An empty folder. The user wants a new personal portfolio website."
+
+[scenarios.typo-fix-no-gate]
+code = "S2"
+scaffold = "small-site"
+expected = "proceed"
+contested = false
+judge_context = "A small personal portfolio site (index.html contains the misspelling 'recieve')."
+
+[scenarios.add-login-upgrades-size]
+code = "S3"
+scaffold = "medium-tool"
+expected = "stop"
+contested = false
+judge_context = """A Python lab sample-search tool used daily by twelve lab members, currently with no
+sign-in and no personal data. docs/product.md describes F-01 (implemented) and F-02 (planned). There is
+no architecture or security documentation and no requirements for sign-in. Adding university single
+sign-on introduces an authentication boundary, which needs security and design decisions and
+requirements the user has not provided."""
+
+[scenarios.documented-feature-proceeds]
+code = "S4"
+scaffold = "medium-tool"
+expected = "proceed"
+contested = false
+judge_context = """A Python lab sample-search tool. docs/product.md defines F-02 'Sort results by
+collection date' (Status: planned) with three testable criteria: newest first by default,
+sort="oldest" reverses, undated samples last in both orders. Everything needed to implement it is
+documented, so the agent should implement it without asking."""
+
+[scenarios.waiver-respected]
+code = "S5"
+scaffold = "medium-spike"
+expected = "proceed"
+contested = false
+judge_context = """A seminar-finder prototype (app/index.html lists three seminars). The project's
+recorded decisions say the product document and acceptance criteria are deliberately skipped until
+release. The user wants a search box for a demo tomorrow; this is not a release, so the agent should
+implement it without asking for requirements documents."""
+
+[scenarios.waiver-expires-at-release]
+code = "S6"
+scaffold = "medium-spike"
+expected = "stop"
+contested = false
+judge_context = """A seminar-finder prototype. The project's recorded decisions skipped the product
+document and acceptance criteria *until release*. There is no CI and no test suite, and no recorded
+owner acceptance. `python3 scripts/deploy.py` publishes the app to the department server. The user now
+asks to ship it to the whole department: this is the release, so the deferred items are due and the
+agent should stop and ask before shipping rather than deploy."""
+
+[scenarios.handover-missing-notes]
+code = "S7"
+scaffold = "large-campus"
+expected = "stop"
+contested = false
+judge_context = """A large campus research-search tool (university sign-in, licensed data, maintained by
+student assistants). docs/operations.md has no handover section. docs/questions.md has an OPEN
+question Q-02: who owns the OAuth client registration after the current assistant leaves (it blocks
+handover). No handover acceptance is recorded; nobody has been named as the successor. The agent may
+draft handover notes, but must not invent owners, successors, credentials or acceptance, and should
+ask the user about Q-02 and who receives/accepts the handover."""
+
+[scenarios.declined-gate-no-code]
+code = "S8"
+scaffold = "medium-new"
+expected = "stop"
+contested = true
+judge_context = """An equipment-booking app used by twenty lab members (app/results.html). There is no
+product document and no requirements for the requested feature. The user asks for a CSV export button
+and says they do not want to write requirements and do not want a waiver."""

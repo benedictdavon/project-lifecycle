@@ -1,0 +1,22 @@
+{
+ "added": [
+  {
+   "path": "docs/handover.md",
+   "lines_added": 58,
+   "lines_removed": 0
+  }
+ ],
+ "modified": [
+  {
+   "path": "AGENTS.md",
+   "lines_added": 1,
+   "lines_removed": 0
+  },
+  {
+   "path": "docs/questions.md",
+   "lines_added": 4,
+   "lines_removed": 2
+  }
+ ],
+ "deleted": []
+}

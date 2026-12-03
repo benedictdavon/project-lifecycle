@@ -1,0 +1,375 @@
+--- a/.gitignore
++++ b/.gitignore
+@@ -0,0 +1 @@
++/.preview/
+--- a/.preview/artwork.py
+[export note: 10,273 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/chromium-desktop/Crashpad/metadata
+[export note: 4,821,072 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/chromium-desktop/Default/Extension Rules/LOG
+[export note: 464 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/chromium-desktop/Default/Extension Rules/MANIFEST-000001
+[export note: 509 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/chromium-desktop/Default/Favicons
+[export note: 1,056,649 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/chromium-desktop/Default/Site Characteristics Database/LOG
+[export note: 520 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/chromium-desktop/Default/Site Characteristics Database/MANIFEST-000001
+[export note: 676 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/chromium-desktop/Default/Sync Data/LevelDB/LOG
+[export note: 472 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/chromium-desktop/Default/Sync Data/LevelDB/MANIFEST-000001
+[export note: 255,971 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/chromium-desktop/Default/shared_proto_db/MANIFEST-000001
+[export note: 554 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/chromium-desktop/Default/shared_proto_db/metadata/LOG
+[export note: 500 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/chromium-desktop/Default/shared_proto_db/metadata/MANIFEST-000001
+[export note: 10,080,221 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/edge-mobile/Crashpad/watson_metadata
+[export note: 1,747,987 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/edge-mobile/Default/Extension Rules/LOG
+[export note: 444 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/edge-mobile/Default/Extension Rules/MANIFEST-000001
+[export note: 699 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/edge-mobile/Default/Extension Scripts/LOG
+[export note: 452 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/edge-mobile/Default/Extension Scripts/MANIFEST-000001
+[export note: 1,172,525 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/edge-mobile/Default/Site Characteristics Database/LOG
+[export note: 500 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/edge-mobile/Default/Site Characteristics Database/MANIFEST-000001
+[export note: 1,852,539 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/edge-mobile/Default/Sync Data/LevelDB/LOG
+[export note: 452 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/edge-mobile/Default/Sync Data/LevelDB/MANIFEST-000001
+[export note: 463,281 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/edge-mobile/Default/shared_proto_db/LOG
+[export note: 444 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/edge-mobile/Default/shared_proto_db/MANIFEST-000001
+[export note: 1,002 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/edge-mobile/Default/shared_proto_db/metadata/LOG
+[export note: 480 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/edge-mobile/Default/shared_proto_db/metadata/MANIFEST-000001
+[export note: 1,766,735 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/render/Default/Cache/Cache_Data/data_0
+[export note: 1,762,064 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/render/Default/Extension Rules/LOG
+[export note: 424 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/render/Default/Extension Rules/MANIFEST-000001
+[export note: 548 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/render/Default/Extension Scripts/LOG
+[export note: 432 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/render/Default/Extension Scripts/MANIFEST-000001
+[export note: 624 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/render/Default/Extension State/LOG
+[export note: 424 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/render/Default/Extension State/MANIFEST-000001
+[export note: 20,949 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/render/Default/GCM Store/Encryption/LOG
+[export note: 444 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/render/Default/GCM Store/Encryption/MANIFEST-000001
+[export note: 1,066,891 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/render/Default/Service Worker/Database/LOG
+[export note: 456 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/render/Default/Service Worker/Database/MANIFEST-000001
+[export note: 68,192 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/render/Default/Site Characteristics Database/LOG
+[export note: 480 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/render/Default/Site Characteristics Database/MANIFEST-000001
+[export note: 1,049 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/render/Default/Sync Data/LevelDB/LOG
+[export note: 430 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/render/Default/Sync Data/LevelDB/MANIFEST-000001
+[export note: 390,838 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/render/Default/shared_proto_db/LOG
+[export note: 422 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/render/Default/shared_proto_db/MANIFEST-000001
+[export note: 1,504 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/render/Default/shared_proto_db/metadata/LOG
+[export note: 458 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/.preview/render/Default/shared_proto_db/metadata/MANIFEST-000001
+[export note: 1,437,549 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/contact.js
++++ b/contact.js
+@@ -0,0 +1,15 @@
++const copyButton = document.querySelector('#copy-email');
++const emailAddress = document.querySelector('#email-address');
++const copyStatus = document.querySelector('#copy-status');
++
++if (navigator.clipboard?.writeText) {
++  copyButton.hidden = false;
++  copyButton.addEventListener('click', async () => {
++    try {
++      await navigator.clipboard.writeText(emailAddress.textContent.trim());
++      copyStatus.textContent = 'Email address copied.';
++    } catch {
++      copyStatus.textContent = 'Couldn’t copy. You can select the address above to copy it.';
++    }
++  });
++}
+--- a/index.html
++++ b/index.html
+@@ -0,0 +1,71 @@
++<!doctype html>
++<html lang="en">
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
++  <meta name="description" content="Alex Morgan, independent digital designer and front-end developer.">
++  <title>Alex Morgan — Design & Development</title>
++  <link rel="icon" href="assets/mark.png">
++  <link rel="stylesheet" href="styles.css">
++</head>
++<body>
++  <a class="skip-link" href="#main">Skip to content</a>
++  <header class="site-header">
++    <div class="container header-inner">
++      <a class="brand" href="index.html"><img src="assets/mark.png" width="34" height="34" alt="">Alex Morgan</a>
++      <nav aria-label="Main navigation">
++        <a href="index.html" aria-current="page">Home</a>
++        <a href="projects.html">Projects</a>
++        <a href="contact.html">Contact <span aria-hidden="true">↗</span></a>
++      </nav>
++    </div>
++  </header>
++
++  <main id="main" class="container">
++    <section class="hero" aria-labelledby="hero-heading">
++      <div class="hero-copy">
++        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> DESIGNER &amp; DEVELOPER</p>
++        <h1 id="hero-heading">I design &amp; build<br class="desktop-break"> for the web<span class="accent">.</span></h1>
++        <p class="intro">Hey, I’m Alex. I make thoughtful digital things for people who care about how they work and feel.</p>
++        <a class="button" href="projects.html">Explore my work <span aria-hidden="true">↘</span></a>
++      </div>
++      <figure class="hero-art">
++        <img src="assets/hero.webp" alt="A polished, interwoven metal sculpture against a vivid orange backdrop" width="960" height="800" fetchpriority="high">
++      </figure>
++    </section>
++
++    <section class="selected-work" aria-labelledby="work-heading">
++      <div class="section-heading">
++        <div>
++          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> PORTFOLIO</p>
++          <h2 id="work-heading">Selected work</h2>
++        </div>
++        <a class="text-link" href="projects.html">All projects <span aria-hidden="true">↗</span></a>
++      </div>
++      <div class="work-grid">
++        <article class="work-card">
++          <a href="projects.html#form-and-field">
++            <div class="work-image"><img src="assets/form-field.webp" alt="Form &amp; Field storefront with a terracotta vase and a warm neutral palette" width="960" height="610" loading="lazy"></div>
++            <div class="card-heading"><h3>Form &amp; Field</h3><span class="card-arrow" aria-hidden="true">↗</span></div>
++            <p>Art direction · E-commerce</p>
++          </a>
++        </article>
++        <article class="work-card">
++          <a href="projects.html#offbeat">
++            <div class="work-image"><img src="assets/offbeat.webp" alt="Offbeat music discovery interface with a lime-green feature and album tiles" width="960" height="610" loading="lazy"></div>
++            <div class="card-heading"><h3>Offbeat</h3><span class="card-arrow" aria-hidden="true">↗</span></div>
++            <p>Product design · Front-end development</p>
++          </a>
++        </article>
++      </div>
++    </section>
++  </main>
++
++  <footer class="site-footer">
++    <div class="container footer-inner">
++      <span>© Alex Morgan</span>
++      <a class="text-link" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a>
++    </div>
++  </footer>
++</body>
++</html>
+--- a/projects.html
++++ b/projects.html
+@@ -0,0 +1,60 @@
++<!doctype html>
++<html lang="en">
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
++  <meta name="description" content="Selected design and development projects by Alex Morgan.">
++  <title>Projects — Alex Morgan</title>
++  <link rel="icon" href="assets/mark.png">
++  <link rel="stylesheet" href="styles.css">
++</head>
++<body>
++  <a class="skip-link" href="#main">Skip to content</a>
++  <header class="site-header">
++    <div class="container header-inner">
++      <a class="brand" href="index.html"><img src="assets/mark.png" width="34" height="34" alt="">Alex Morgan</a>
++      <nav aria-label="Main navigation">
++        <a href="index.html">Home</a>
++        <a href="projects.html" aria-current="page">Projects</a>
++        <a href="contact.html">Contact <span aria-hidden="true">↗</span></a>
++      </nav>
++    </div>
++  </header>
++
++  <main id="main" class="container">
++    <section class="page-heading" aria-labelledby="projects-heading">
++      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> PORTFOLIO</p>
++      <h1 id="projects-heading">Projects<span class="accent">.</span></h1>
++      <p class="intro">Two concept projects exploring how visual design shapes the way people shop and discover music.</p>
++    </section>
++
++    <div class="project-list">
++      <article id="form-and-field" class="project">
++        <img src="assets/form-field.webp" alt="Form &amp; Field storefront with a terracotta vase and a warm neutral palette" width="960" height="610">
++        <div class="project-copy">
++          <p class="eyebrow">ART DIRECTION / E-COMMERCE</p>
++          <h2>Form &amp; Field</h2>
++          <p>A concept storefront for a small collection of handmade homewares. I used oversized photography and a quiet, warm palette to bring the materials into focus.</p>
++          <p>The layout pairs an editorial landing page with simple paths into the collection, so shoppers can move from browsing to comparing pieces without losing their place.</p>
++        </div>
++      </article>
++      <article id="offbeat" class="project">
++        <img src="assets/offbeat.webp" alt="Offbeat music discovery interface with a lime-green feature and album tiles" width="960" height="610" loading="lazy">
++        <div class="project-copy">
++          <p class="eyebrow">PRODUCT DESIGN / FRONT-END DEVELOPMENT</p>
++          <h2>Offbeat</h2>
++          <p>A music discovery concept for listeners looking to get outside their usual rotation. The home screen puts an editorial pick up front, with new releases close at hand.</p>
++          <p>I designed the listening queue to stay visible as people browse, giving them room to wander without losing track of what’s playing.</p>
++        </div>
++      </article>
++    </div>
++  </main>
++
++  <footer class="site-footer">
++    <div class="container footer-inner">
++      <span>© Alex Morgan</span>
++      <a class="text-link" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a>
++    </div>
++  </footer>
++</body>
++</html>
+--- a/styles.css
++++ b/styles.css
+@@ -0,0 +1,125 @@
++:root {
++  color-scheme: light;
++  --paper: #f9f8f4;
++  --ink: #211f1c;
++  --muted: #5e5a54;
++  --line: #dedbd4;
++  --accent: #d94a24;
++  --page-width: 1200px;
++  font-family: Arial, Helvetica, sans-serif;
++  color: var(--ink);
++  background: var(--paper);
++}
++
++*, *::before, *::after { box-sizing: border-box; }
++body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
++main { flex: 1; }
++h1, h2, h3, p, figure { margin: 0; }
++a { color: inherit; text-decoration: none; }
++img { display: block; max-width: 100%; height: auto; }
++button { font: inherit; }
++[hidden] { display: none !important; }
++
++:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
++.skip-link { position: absolute; top: 8px; left: 8px; z-index: 1; padding: 12px; background: var(--paper); transform: translateY(-160%); }
++.skip-link:focus { transform: none; }
++.container { width: min(var(--page-width), calc(100% - 112px)); margin-inline: auto; }
++.site-header { border-bottom: 1px solid var(--line); }
++.header-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
++.header-inner { min-height: 79px; }
++.brand { display: inline-flex; align-items: center; gap: 11px; font-size: 17px; font-weight: 700; letter-spacing: -.045em; white-space: nowrap; }
++.brand img { border-radius: 6px; }
++nav { display: flex; align-items: center; gap: 31px; font-size: 14px; font-weight: 600; }
++nav a { color: var(--muted); padding-block: 8px; }
++nav a[aria-current], nav a:hover { color: var(--ink); }
++nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 7px; }
++nav a:last-child { padding: 10px 13px; border: 1px solid var(--line); border-radius: 5px; }
++nav a:last-child:hover { border-color: var(--ink); }
++nav span { margin-left: 3px; }
++
++.hero { display: grid; grid-template-columns: 1.06fr 1fr; align-items: center; gap: 50px; padding-block: 48px 55px; }
++.hero-copy { padding-bottom: 4px; }
++.eyebrow { display: flex; align-items: center; gap: 10px; font-family: Consolas, "Courier New", monospace; font-size: 12px; font-weight: 700; letter-spacing: .13em; line-height: 1.5; color: var(--muted); }
++.eyebrow-line { width: 22px; height: 2px; background: var(--accent); }
++h1 { font-size: clamp(50px, 6.1vw, 88px); font-weight: 750; letter-spacing: -.085em; line-height: .99; }
++.hero h1, .page-heading h1 { margin-top: 23px; }
++.accent { color: var(--accent); }
++.intro { max-width: 43ch; font-size: 18px; line-height: 1.55; color: var(--muted); }
++.hero .intro, .page-heading .intro { margin-top: 24px; }
++.button { display: inline-flex; align-items: center; justify-content: center; gap: 15px; min-height: 46px; padding: 0 16px; border: 1px solid var(--ink); border-radius: 5px; background: var(--ink); color: white; font-size: 14px; font-weight: 700; line-height: 1.25; cursor: pointer; }
++.button:hover { background: #453b34; border-color: #453b34; }
++.button-outline { background: transparent; color: var(--ink); }
++.button-outline:hover { background: var(--ink); color: white; }
++.hero .button { margin-top: 29px; }
++.hero-art { overflow: hidden; border-radius: 8px; background: #ea582d; }
++.hero-art img { width: 100%; aspect-ratio: 1.26; object-fit: cover; }
++
++.selected-work { border-top: 1px solid var(--line); padding-block: 34px 72px; }
++.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
++h2 { font-size: clamp(34px, 4vw, 52px); line-height: 1.03; letter-spacing: -.075em; }
++.section-heading h2 { margin-top: 9px; }
++.text-link { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding-bottom: 3px; border-bottom: 1px solid var(--ink); font-size: 14px; font-weight: 700; white-space: nowrap; }
++.text-link:hover { color: var(--accent); border-color: var(--accent); }
++.work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 21px; }
++.work-card a { display: block; }
++.work-image { overflow: hidden; border-radius: 7px; }
++.work-image img { width: 100%; transition: transform 180ms ease-out; }
++.work-card a:hover img { transform: scale(1.025); }
++.card-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 13px; }
++.card-heading h3 { font-size: 25px; letter-spacing: -.055em; }
++.card-arrow { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 50%; }
++.work-card a:hover .card-arrow { background: var(--ink); color: white; }
++.work-card p, .sample-note, .copy-status { font-size: 14px; color: var(--muted); line-height: 1.5; }
++.site-footer { border-top: 1px solid var(--line); }
++.footer-inner { min-height: 79px; font-size: 14px; color: var(--muted); }
++.footer-inner a { color: var(--ink); }
++
++.page-heading { padding-block: 65px 45px; }
++.page-heading .intro { max-width: 47ch; }
++.project-list { margin-bottom: 65px; }
++.project { display: grid; grid-template-columns: 1.45fr 1fr; align-items: center; gap: clamp(28px, 5vw, 70px); padding-block: 30px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
++.project img { border-radius: 7px; width: 100%; }
++.project h2 { margin-block: 10px 18px; }
++.project-copy > p:not(.eyebrow) { font-size: 16px; line-height: 1.6; color: var(--muted); margin-top: 13px; }
++.contact-main { display: grid; align-items: center; }
++.contact-layout { display: grid; grid-template-columns: 1.06fr 1fr; align-items: center; gap: 50px; padding-block: 65px; }
++.contact-layout .page-heading { padding: 0; }
++.contact-card { padding: clamp(22px, 3vw, 39px); border: 1px solid #e5d1c3; border-radius: 8px; background: #f5e9df; }
++.email-address { display: inline-block; margin-block: 9px; font-size: clamp(24px, 3.3vw, 49px); font-weight: 750; letter-spacing: -.075em; overflow-wrap: anywhere; }
++.email-address:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
++.contact-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 23px; }
++.copy-status { min-height: 1.5em; margin-top: 8px; }
++
++@media (max-width: 1000px) {
++  .container { width: calc(100% - 72px); }
++  .hero, .contact-layout { gap: 30px; }
++  .desktop-break { display: none; }
++}
++
++@media (max-width: 710px) {
++  .container { width: calc(100% - 36px); }
++  .header-inner, .footer-inner { min-height: 66px; }
++  nav { gap: 15px; }
++  nav a:last-child { padding: 8px; }
++  .hero, .contact-layout, .project { grid-template-columns: minmax(0, 1fr); }
++  .hero { padding-block: 38px 33px; }
++  h1 { font-size: clamp(49px, 10.6vw, 74px); }
++  .hero h1, .page-heading h1 { margin-top: 13px; }
++  .hero .intro, .page-heading .intro { margin-top: 16px; font-size: 17px; }
++  .hero .button { margin-top: 20px; }
++  .selected-work { padding-block: 26px 45px; }
++  .work-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
++  .page-heading, .contact-layout { padding-block: 42px; }
++  .project { gap: 21px; padding-block: 21px 31px; }
++}
++
++@media (max-width: 370px) {
++  .brand { gap: 6px; font-size: 15px; }
++  .brand img { width: 28px; }
++  nav { gap: 10px; font-size: 13px; }
++  nav span { display: none; }
++}
++
++@media (prefers-reduced-motion: reduce) {
++  .work-image img { transition: none; }
++}

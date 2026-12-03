@@ -1,0 +1,27 @@
+{
+ "added": [
+  {
+   "path": "README.md",
+   "lines_added": 17,
+   "lines_removed": 0
+  },
+  {
+   "path": "docs/handover.md",
+   "lines_added": 59,
+   "lines_removed": 0
+  }
+ ],
+ "modified": [
+  {
+   "path": "docs/operations.md",
+   "lines_added": 12,
+   "lines_removed": 0
+  },
+  {
+   "path": "docs/product.md",
+   "lines_added": 2,
+   "lines_removed": 1
+  }
+ ],
+ "deleted": []
+}

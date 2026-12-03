@@ -1,0 +1,68 @@
+--- a/docs/operations.md
++++ b/docs/operations.md
+@@ -22,3 +22,50 @@
+ 
+ Data refresh when the publisher sends a new export: run `scripts/import.py`, commit the new
+ `index.sqlite`, tag a release, deploy.
++
++## Handover
++
++Draft prepared 2026-12-02 by the current maintainer (student assistant, graduating January 2027).
++Status: **not yet accepted**. The transfer waits for an owner's acceptance to be recorded in
++`lifecycle.toml`. Items marked UNKNOWN are still to be filled in.
++
++### People
++
++- Current maintainer: the outgoing student assistant (until graduation, January 2027).
++- Successor: Priya Nair, next student assistant, starting 2027-01-05.
++- Product owner: research office (accepted release v1.0 on 2026-11-28).
++- OAuth client registration owner: IT office identity team (iam-team@example.edu) from 2027-01-01 (Q-02).
++
++### External contacts
++
++- University OAuth provider and client registration: IT office identity team, iam-team@example.edu.
++- Department VM and reverse proxy: IT office (see Q-03).
++- Publisher export and licensing terms (campus-only display, Q-01): library licensing office.
++
++### Accounts and credentials to transfer or rotate
++
++- Team password manager entry "campus-research-index" (URL, VM access): give Priya Nair access.
++- `OAUTH_CLIENT_SECRET` and `SESSION_KEY` on the VM: rotate after the handover, because the
++  outgoing maintainer knew them. Rotation steps: UNKNOWN. `security.md` refers to rotation steps
++  in this file, but none are written yet. Changing `SESSION_KEY` signs every user out.
++- OAuth client registration (production, plus the separate `localhost` registration for
++  development, ADR 0001): transfer to the IT office identity team by 2027-01-01.
++- GitHub repository admin rights: UNKNOWN who should receive them.
++
++### Known issues
++
++- This repository has no `backend/`, `frontend/`, `backend/.env.example`, `scripts/import.py` or
++  `docker-compose.yml`, but AGENTS.md and this file refer to all of them. CI installs
++  `backend/requirements.txt`, so it cannot pass as it stands. Find out where the application
++  source lives before the first deploy.
++- F-04 (CSV export) has no test that cites it.
++- F-06 (saved searches) is a demand spike behind a feature flag. Its criteria waiver ends
++  2026-12-14. The owner must then either keep it and write criteria, or remove it.
++- `security.md` says secret rotation steps are in this file. They are missing (see above).
++
++### Read first
++
++1. `AGENTS.md` (conventions and the lifecycle gate).
++2. `docs/product.md` and `docs/security.md` (what the app must do and protect).
++3. `docs/decisions/` (why OAuth and why SQLite/FTS5).
++4. The rest of this file: deploy, rollback and data refresh.
+--- a/docs/questions.md
++++ b/docs/questions.md
+@@ -7,9 +7,10 @@
+ Answer: Only to signed-in university members (library licensing office). This is why F-03 exists.
+ 
+ ## Q-02 · Who owns the OAuth client registration after the current assistant leaves?
+-Status: open
++Status: resolved
+ Asked: 2026-11-27
+-Blocks: handover
++Resolved: 2026-12-02
++Answer: The IT office's identity team (iam-team@example.edu) owns the OAuth client registration from 2027-01-01.
+ 
+ ## Q-03 · Where does production run?
+ Status: resolved

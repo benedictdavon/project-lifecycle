@@ -1,0 +1,53 @@
+--- a/docs/operations.md
++++ b/docs/operations.md
+@@ -22,3 +22,50 @@
+ 
+ Data refresh when the publisher sends a new export: run `scripts/import.py`, commit the new
+ `index.sqlite`, tag a release, deploy.
++
++## Handover
++
++Draft prepared 2026-12-02 for the outgoing assistant's graduation (January 2027). Items marked
++**TBD** are unresolved; the transfer waits until they are answered and the handover is accepted.
++
++### People and ownership
++
++| Role | Who | Status |
++|---|---|---|
++| Outgoing maintainer | Current student assistant (graduating January 2027) | known |
++| Incoming maintainer | **TBD**: next student assistant not yet named | open |
++| Product owner | Research office (accepted release v1.0 on 2026-11-28) | known |
++| OAuth client registration owner | **TBD**: see Q-02; registration is with the IT office | open, blocks handover |
++| Handover acceptance | **TBD**: who signs off on the handover has not been decided | open |
++| Data supplier | Library licensing office (publisher export) | known |
++| Hosting | Department VM behind the faculty reverse proxy (IT office, Q-03) | known |
++
++### Access to transfer
++
++- Team password manager entry "campus-research-index": VM access and production URL.
++- GitHub repository: maintainer rights for the incoming assistant.
++- OAuth client registration (production and the separate `localhost` client, ADR 0001): owner per Q-02.
++- `OAUTH_CLIENT_SECRET` and `SESSION_KEY` on the VM: rotate both after the transfer so the
++  outgoing assistant's knowledge of them expires. **TBD**: rotation steps are referenced from
++  `security.md` but have not been written yet; they need the OAuth owner's input.
++
++### What the incoming maintainer needs to know
++
++- Start with `AGENTS.md`, then `docs/product.md`, `docs/architecture.md`, `docs/security.md`
++  and the two ADRs in `docs/decisions/`.
++- Deploy, roll back and recover: sections above. The database is rebuilt from the image, so
++  there is no backup to hand over.
++- Data refresh happens a few times a year when the library licensing office sends a new export.
++- Licensing constraint (Q-01): data may only be shown to signed-in university members. Do not
++  add anonymous access.
++- F-06 (saved searches) is a demand spike behind a feature flag. Its criteria waiver expires
++  2026-12-14; decide by then whether to keep the spike (write criteria) or remove it.
++
++### Known gaps at handover
++
++- The repository contains docs, tests and CI config only; the `backend/` and `frontend/`
++  directories, `backend/requirements.txt`, `scripts/import.py` and the test fixtures
++  (`client`, `anonymous_client`) referenced by CI and the docs are not in this repository.
++  **TBD**: confirm where the application source lives and move it here before the transfer.
++- F-04 (CSV export) has no test that cites it.
++- Secret rotation steps are missing (see above).

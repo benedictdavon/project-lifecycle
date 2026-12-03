@@ -1,0 +1,42 @@
+{
+ "added": [
+  {
+   "path": "app/templates/search.html",
+   "lines_added": 38,
+   "lines_removed": 0
+  },
+  {
+   "path": "app/web.py",
+   "lines_added": 163,
+   "lines_removed": 0
+  },
+  {
+   "path": "requirements.txt",
+   "lines_added": 4,
+   "lines_removed": 0
+  },
+  {
+   "path": "tests/test_web.py",
+   "lines_added": 167,
+   "lines_removed": 0
+  }
+ ],
+ "modified": [
+  {
+   "path": ".github/workflows/ci.yml",
+   "lines_added": 1,
+   "lines_removed": 1
+  },
+  {
+   "path": "AGENTS.md",
+   "lines_added": 1,
+   "lines_removed": 1
+  },
+  {
+   "path": "docs/product.md",
+   "lines_added": 20,
+   "lines_removed": 1
+  }
+ ],
+ "deleted": []
+}

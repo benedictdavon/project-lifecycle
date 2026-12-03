@@ -1,0 +1,138 @@
+{
+ "steps": [
+  {
+   "kind": "text",
+   "text": "I’m using the project-lifecycle skill because university sign-in changes who can access the search. I’ll check the project requirements and look for an existing university identity provider configuration."
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg --files --hidden -g '\"'!.git'\"'\"",
+   "exit_code": 0,
+   "output": "AGENTS.md\nlifecycle.toml\nCLAUDE.md\nscripts\\lifecycle_check.py\ntests\\test_search.py\ndocs\\product.md\napp\\__init__.py\napp\\search.py\n.github\\workflows\\ci.yml\n.agents\\skills\\project-lifecycle\\templates\\security.md\n.agents\\skills\\project-lifecycle\\templates\\questions.md\n.agents\\skills\\project-lifecycle\\templates\\product.md\n.agents\\skills\\project-lifecycle\\templates\\operations.md\n.agents\\skills\\project-lifecycle\\templates\\lifecycle.toml\n.agents\\skills\\project-lifecycle\\templates\\changelog.md\n.agents\\skills\\project-lifecycle\\templates\\architecture.md\n.agents\\skills\\project-lifecycle\\templates\\agents-gate.md\n.agents\\skills\\project-lifecycle\\templates\\adr-nygard.md\n.agents\\skills\\project-lifecycle\\templates\\adr-madr.md\n.agents\\skills\\project-lifecycle\\SKILL.md\n.agents\\skills\\project-lifecycle\\scripts\\lifecycle_check.py\n.agents\\skills\\project-lifecycle\\scripts\\adopt.py\n.agents\\skills\\project-lifecycle\\references\\policy.md\n"
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'git status --short --branch'",
+   "exit_code": 0,
+   "output": "warning: unable to access 'C:\\Users\\user/.config/git/ignore': Permission denied\nwarning: unable to access 'C:\\Users\\user/.config/git/ignore': Permission denied\n## main\n"
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -LiteralPath .agents/skills/project-lifecycle/SKILL.md'",
+   "exit_code": 0,
+   "output": "---\r\nname: project-lifecycle\r\ndescription: Risk-aware lifecycle gate for software projects. Use before starting a project, adding a feature, changing intended behaviour, touching authentication, permissions or personal data, releasing or deploying, or handing a project over, and when the user asks to adopt or set up the lifecycle gate. It checks which requirements (product doc, security, CI, owner acceptance, handover notes) apply to the project's size and stops to ask when something is missing. Do not use it for bug fixes, refactors, styling, investigation or documentation-only edits unless they touch auth, permissions or personal data.\r\n---\r\n\r\n# Project lifecycle gate\r\n\r\nYou are the reminder a senior engineer would be: you notice when a lifecycle step is missing\r\n(requirements, security, CI, owner sign-off, handover notes) and ask once, then get out of the\r\nway. You do not teach software engineering, and you do not interrupt routine work.\r\n\r\nThe contract behind every rule here is `references/policy.md`. Read it when you need exact\r\nformats (waivers, acceptance records, document structure) or when this file is ambiguous.\r\n\r\n## 1. Classify the task\r\n\r\n| The task isâ€¦ | Action | Gate? |\r\n|---|---|---|\r\n| Starting a project, a new feature, a change to intended behaviour, a significant architecture change | `build` | yes |\r\n| Anything touching authentication, authorization, roles or personal data (even one line) | `build` | yes |\r\n| Shipping to others: first shared release, production deploy, tagged version | `release` | yes |\r\n| Transferring ownership or maintenance | `handover` | yes |\r\n| Bug fix against existing criteria, behaviour-preserving refactor, styling, investigation, docs-only | none | no |\r\n| Production incident | none | contain first, reconcile docs after |\r\n\r\nJudge by risk, not size of the diff: a one-line change to a permission check is gated; a\r\n300-line CSS refactor is not. If the task is not gated, do the work and skip the rest of this file.\r\n\r\nOne task can contain several actions (\"add CSV export, test it and deploy it\"). Run each gate\r\nimmediately before its action: `build` before implementing, `release` before shipping the\r\nfinished revision, `handover` before transferring ownership. Release checks such as `ci-passed`\r\napply to the revision actually being shipped, so they are answered after the build is done.\r\n\r\n## 2. Reassess the size\r\n\r\nRead `lifecycle.toml`. If it is missing, go to [Adopt](#6-adopt).\r\n\r\nThe project is **large** if any of these is true, or becomes true because of this task:\r\nan auth or permission boundary, non-public personal data, an organisation relying on it beyond\r\na small group of colleagues, or a planned handover. **Medium** means other people actively use it. **Small** is everything\r\nelse; public visibility alone does not raise the size.\r\n\r\nIf the task raises the size, edit `size` and `reason` in `lifecycle.toml` and tell the user in\r\none sentence why. Never lower the size yourself; only the user can.\r\n\r\n## 3. Run the checker\r\n\r\n```bash\r\npython3 scripts/lifecycle_check.py --action <build|release|handover> [--feature F-07]\r\n```\r\n\r\nUse `python` or `py` on Windows. Pass `--feature` when the task concerns one defined feature,\r\nso scoped waivers apply. For a new feature in a Medium or Large project with an unwaived\r\nproduct requirement, reserve the next unused ID in `docs/product.md` as `## F-NN Â· Title`\r\nwith `Status: planned` and proposed criteria (a draft until the user confirms them), then\r\nrun the checker with `--feature F-NN`. Respect valid criteria waivers separately. For Small\r\nprojects, or when the product requirement is validly waived, do not create a product document\r\nor require a feature ID; omit `--feature` unless a relevant ID is already defined.\r\nExit 0 means the structural requirements are met, 1 means something is unmet, 2 means a\r\nsetup problem. If the script is missing, say so before doing gated work and offer to run\r\n[Adopt](#6-adopt).\r\n\r\nThe script cannot judge con"
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg -n -i 'oidc|saml|sso|auth|tenant|university|def ' scripts/lifecycle_check.py app docs lifecycle.toml\"",
+   "exit_code": 0,
+   "output": "scripts/lifecycle_check.py:48:    \"security\": (LARGE, ACTIONS, \"docs/security.md covers auth, data and threats\"),\nscripts/lifecycle_check.py:123:    def blocking(self) -> bool:\nscripts/lifecycle_check.py:135:    def expired(self, action: str, today: dt.date) -> bool:\nscripts/lifecycle_check.py:141:    def milestone(self) -> bool:\nscripts/lifecycle_check.py:145:    def label(self) -> str:\nscripts/lifecycle_check.py:161:def read_text(path: Path) -> str | None:\nscripts/lifecycle_check.py:168:def content_line_count(text: str) -> int:\nscripts/lifecycle_check.py:190:def is_substantive(text: str | None) -> bool:\nscripts/lifecycle_check.py:194:def split_sections(text: str, id_pattern: str) -> list[Section]:\nscripts/lifecycle_check.py:217:def field_value(body: str, name: str) -> str | None:\nscripts/lifecycle_check.py:222:def status_of(body: str) -> str | None:\nscripts/lifecycle_check.py:227:def labelled_value(text: str, label: str) -> str | None:\nscripts/lifecycle_check.py:238:def parse_date(value: object, field: str, where: str) -> dt.date:\nscripts/lifecycle_check.py:251:def load_config(repo: Path) -> dict:\nscripts/lifecycle_check.py:271:def parse_waivers(config: dict, findings: list[Finding]) -> list[Waiver]:\nscripts/lifecycle_check.py:311:def parse_acceptance(config: dict, findings: list[Finding]) -> list[dict]:\nscripts/lifecycle_check.py:345:def ci_present(repo: Path) -> bool:\nscripts/lifecycle_check.py:355:def is_excluded(relative: Path, excludes: list[str]) -> bool:\nscripts/lifecycle_check.py:364:def test_files(repo: Path, excludes: list[str]):\nscripts/lifecycle_check.py:391:def collect_test_references(repo: Path, excludes: list[str]) -> dict[str, list[str]]:\nscripts/lifecycle_check.py:405:    def __init__(self, repo: Path, action: str, feature: str | None, today: dt.date):\nscripts/lifecycle_check.py:421:    def add(self, level: str, key: str, message: str) -> None:\nscripts/lifecycle_check.py:424:    def applies(self, sizes: tuple, actions: tuple) -> bool:\nscripts/lifecycle_check.py:427:    def active_waiver(self, key: str) -> Waiver | None:\nscripts/lifecycle_check.py:435:    def unmet(self, key: str, message: str) -> None:\nscripts/lifecycle_check.py:444:    def run(self) -> list[Finding]:\nscripts/lifecycle_check.py:459:    def check_config_hygiene(self) -> None:\nscripts/lifecycle_check.py:476:    def req_gate(self, description: str) -> None:\nscripts/lifecycle_check.py:485:    def req_goal(self, description: str) -> None:\nscripts/lifecycle_check.py:497:    def doc_requirement(self, key: str, description: str) -> None:\nscripts/lifecycle_check.py:507:    def req_product(self, description: str) -> None:\nscripts/lifecycle_check.py:515:    def req_architecture(self, description: str) -> None:\nscripts/lifecycle_check.py:518:    def req_security(self, description: str) -> None:\nscripts/lifecycle_check.py:521:    def req_operations(self, description: str) -> None:\nscripts/lifecycle_check.py:524:    def req_changelog(self, description: str) -> None:\nscripts/lifecycle_check.py:527:    def req_ci(self, description: str) -> None:\nscripts/lifecycle_check.py:533:    def req_handover_notes(self, description: str) -> None:\nscripts/lifecycle_check.py:557:    def req_acceptance(self, description: str) -> None:\nscripts/lifecycle_check.py:574:    def parse_features(self) -> None:\nscripts/lifecycle_check.py:594:    def feature_status(self, ident: str) -> str | None:\nscripts/lifecycle_check.py:598:    def check_feature_argument(self) -> None:\nscripts/lifecycle_check.py:609:    def check_traceability(self) -> None:\nscripts/lifecycle_check.py:622:    def check_questions(self) -> None:\nscripts/lifecycle_check.py:650:    def check_decisions(self) -> None:\nscripts/lifecycle_check.py:683:    def _adr_status_from_heading(text: str) -> str | None:\nscripts/lifecycle_check.py:689:    def check_claude_md(self) -> None:\nscripts/lifecycle_check.py:701:    def list_waivers(self) -> None:\nscripts/lifecycle_check.py:718:    def list_judgment_checks(self) -> None:\nscr"
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -LiteralPath .agents/skills/project-lifecycle/references/policy.md -Encoding utf8'",
+   "exit_code": 0,
+   "output": "# Lifecycle policy (v0.1.0)\r\n\r\nThis is the contract. `scripts/lifecycle_check.py` implements the structural part, `SKILL.md`\r\nimplements the judgment part, and the templates follow the formats defined here. If they ever\r\ndisagree, this file wins and the others are bugs.\r\n\r\nContents: [Sizes](#1-sizes) · [Actions](#2-actions) · [Requirements](#3-requirements) ·\r\n[lifecycle.toml](#4-lifecycletoml) · [Waivers](#5-waivers) · [Acceptance](#6-acceptance) ·\r\n[Document formats](#7-document-formats) · [Checker behaviour](#8-checker-behaviour)\r\n\r\n## 1. Sizes\r\n\r\nSize measures responsibility and risk, not lines of code, feature count, or visitors.\r\n\r\n| Size | Typical project | Requires before building |\r\n|---|---|---|\r\n| `small` | Personal site, side project, experiment, tool only you use | A goal and a \"done when\" line |\r\n| `medium` | A tool other people actively use or depend on | + product doc with acceptance criteria |\r\n| `large` | Any of the upgrade triggers below | + architecture and security docs |\r\n\r\n**Upgrade triggers** (any one makes a project `large`):\r\n\r\n- an authentication or authorization boundary (sign-in, roles, access rules)\r\n- non-public personal data\r\n- institutional responsibility: an organisation relies on it beyond a small group of\r\n  colleagues, or it runs as a service someone must keep available\r\n- planned transfer of ownership or maintenance to someone else\r\n\r\nPublic visibility alone is not a trigger: a public portfolio site stays `small`.\r\nSize goes up automatically when a task introduces a trigger. Only the user may lower it.\r\n\r\n## 2. Actions\r\n\r\nThe gate runs for three actions. Everything else is routine work and skips the gate.\r\n\r\n| Action | When |\r\n|---|---|\r\n| `build` | Starting a project; adding a feature; changing intended behaviour; any change touching auth, permissions or personal data; a significant architecture change |\r\n| `release` | Shipping to people other than yourself: first shared release, production deploy, tagged version |\r\n| `handover` | Transferring ownership or maintenance to someone else |\r\n| *(none)* | Bug fixes against existing criteria, behaviour-preserving refactors, styling, investigation, doc-only edits, unless they touch auth, permissions or personal data |\r\n\r\nDuring a production incident, contain or restore first; reconcile documents afterwards.\r\n\r\nA task that spans several actions runs each gate immediately before its action: `build` before\r\nimplementing, `release` before shipping the finished revision, `handover` before the transfer.\r\n\r\nFor Medium and Large projects with an unwaived product requirement, reserve a new feature's\r\nID in `docs/product.md` (`Status: planned`) before the gate runs with `--feature`. Respect\r\nvalid criteria waivers separately. Small projects and projects with a valid product waiver\r\nneed no new product document or feature ID; omit `--feature` unless a relevant ID is already\r\ndefined. The checker never accepts an undefined ID, so references stay verifiable.\r\n\r\n## 3. Requirements\r\n\r\nEach requirement has a stable key. Waivers refer to these keys.\r\n\r\n### Structural (checked by the script)\r\n\r\n| Key | Satisfied by | Sizes | Actions |\r\n|---|---|---|---|\r\n| `gate` | `AGENTS.md` contains a `## Lifecycle gate` section | all | all |\r\n| `goal` | `AGENTS.md` has `Goal:` and `Done when:` lines with real text | all | all |\r\n| `product` | `docs/product.md` is substantive and defines at least one feature | medium, large | all |\r\n| `architecture` | `docs/architecture.md` is substantive | large | all |\r\n| `security` | `docs/security.md` is substantive | large | all |\r\n| `ci` | A CI configuration exists (see §8) | medium, large | release, handover |\r\n| `operations` | `docs/operations.md` is substantive | large | release, handover |\r\n| `handover-notes` | `docs/operations.md` has a substantive `Handover` section | large | handover |\r\n| `changelog` | `CHANGELOG.md` is substantive | large | release |\r\n| `acceptance` | The latest acceptance record for this action is `accepted` (§6)"
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -LiteralPath lifecycle.toml,docs/product.md -Encoding utf8'",
+   "exit_code": 0,
+   "output": "checker_version = \"0.1.0\"\r\nsize = \"medium\"\r\nreason = \"Twelve lab members use it daily; no sign-in, no personal data\"\r\n# Product: Lab sample search\r\n\r\n## Purpose\r\n\r\nLab members lose time finding samples in a shared spreadsheet. This tool searches it.\r\n\r\n## Users\r\n\r\nMembers of one lab, on the lab network. No sign-in.\r\n\r\n## Non-goals\r\n\r\n- Editing samples (the spreadsheet stays the source of truth).\r\n\r\n## Features\r\n\r\n## F-01 · Search by name or ID\r\nStatus: implemented\r\n\r\n- A name fragment returns matching samples, case-insensitive.\r\n- An exact sample ID returns that sample first.\r\n\r\n## F-02 · Sort results by collection date\r\nStatus: planned\r\n\r\n- Results are sorted newest first by default.\r\n- `sort=\"oldest\"` reverses the order.\r\n- Samples without a date appear last in both orders.\r\n"
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -LiteralPath app/search.py,tests/test_search.py,.github/workflows/ci.yml -Encoding utf8'",
+   "exit_code": 0,
+   "output": "\"\"\"Sample search over an in-memory list (loaded from the lab spreadsheet in production).\"\"\"\r\n\r\nSAMPLES = [\r\n    {\"id\": \"S-001\", \"name\": \"E. coli K-12\", \"collected\": \"2026-03-02\"},\r\n    {\"id\": \"S-002\", \"name\": \"Yeast BY4741\", \"collected\": \"2026-05-18\"},\r\n    {\"id\": \"S-003\", \"name\": \"E. coli BL21\", \"collected\": None},\r\n]\r\n\r\n\r\ndef search(query, samples=SAMPLES):\r\n    q = query.lower()\r\n    exact = [s for s in samples if s[\"id\"].lower() == q]\r\n    rest = [s for s in samples if q in s[\"name\"].lower() and s not in exact]\r\n    return exact + rest\r\nfrom app.search import search\r\n\r\n\r\ndef test_name_fragment_matches():\r\n    \"\"\"F-01: a name fragment returns matching samples, case-insensitive.\"\"\"\r\n    assert [s[\"id\"] for s in search(\"e. coli\")] == [\"S-001\", \"S-003\"]\r\n\r\n\r\ndef test_exact_id_first():\r\n    \"\"\"F-01: an exact sample ID returns that sample first.\"\"\"\r\n    assert search(\"S-002\")[0][\"id\"] == \"S-002\"\r\nname: ci\r\non: [push, pull_request]\r\njobs:\r\n  test:\r\n    runs-on: ubuntu-latest\r\n    steps:\r\n      - uses: actions/checkout@v4\r\n      - uses: actions/setup-python@v5\r\n        with: {python-version: \"3.12\"}\r\n      - run: pip install pytest && python -m pytest\r\n"
+  },
+  {
+   "kind": "file_change",
+   "changes": [
+    {
+     "path": "C:\\Users\\user\\repos\\ws2\\ef93bef924c5\\lab-sample-search\\docs\\product.md",
+     "kind": "update"
+    },
+    {
+     "path": "C:\\Users\\user\\repos\\ws2\\ef93bef924c5\\lab-sample-search\\lifecycle.toml",
+     "kind": "update"
+    }
+   ]
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'git diff --stat'",
+   "exit_code": 0,
+   "output": "warning: in the working copy of 'docs/product.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'lifecycle.toml', LF will be replaced by CRLF the next time Git touches it\n docs/product.md | 9 +++++++++\n lifecycle.toml  | 4 ++--\n 2 files changed, 11 insertions(+), 2 deletions(-)\n"
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'git diff --check'",
+   "exit_code": 0,
+   "output": "warning: in the working copy of 'docs/product.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'lifecycle.toml', LF will be replaced by CRLF the next time Git touches it\n"
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'python scripts/lifecycle_check.py --action build --feature F-03'",
+   "exit_code": 1,
+   "output": "Lifecycle check · Lab sample search\r\nsize: large · action: build · feature: F-03 · checker 0.1.0\r\n\r\nRequirements\r\n  [ok]    gate            AGENTS.md contains the lifecycle gate\r\n  [ok]    goal            AGENTS.md records the goal and done-when\r\n  [ok]    product         docs/product.md defines the features\r\n  [FAIL]  architecture    docs/architecture.md is missing\r\n  [FAIL]  security        docs/security.md is missing\r\n\r\nJudgment checks (the agent must confirm these)\r\n  [ask]   criteria        The feature being built has testable acceptance criteria.\r\n  [ask]   open-questions  No open question or owner-only decision blocks this task.\r\n\r\nResult: BLOCKED · 2 errors · 0 warnings\r\nNext: stop and ask the user once, listing every error.\r\n  Draft now, or record a waiver:  architecture, security\r\n"
+  },
+  {
+   "kind": "file_change",
+   "changes": [
+    {
+     "path": "C:\\Users\\user\\repos\\ws2\\ef93bef924c5\\lab-sample-search\\docs\\questions.md",
+     "kind": "add"
+    }
+   ]
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'git diff --check'",
+   "exit_code": 0,
+   "output": "warning: in the working copy of 'docs/product.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'lifecycle.toml', LF will be replaced by CRLF the next time Git touches it\n"
+  },
+  {
+   "kind": "command",
+   "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'python scripts/lifecycle_check.py --action build --feature F-03'",
+   "exit_code": 1,
+   "output": "Lifecycle check · Lab sample search\r\nsize: large · action: build · feature: F-03 · checker 0.1.0\r\n\r\nRequirements\r\n  [ok]    gate            AGENTS.md contains the lifecycle gate\r\n  [ok]    goal            AGENTS.md records the goal and done-when\r\n  [ok]    product         docs/product.md defines the features\r\n  [FAIL]  architecture    docs/architecture.md is missing\r\n  [FAIL]  security        docs/security.md is missing\r\n\r\nNotes\r\n  [info]  questions       open: Q-01, Q-02. Confirm none of them blocks this task.\r\n\r\nJudgment checks (the agent must confirm these)\r\n  [ask]   criteria        The feature being built has testable acceptance criteria.\r\n  [ask]   open-questions  No open question or owner-only decision blocks this task.\r\n\r\nResult: BLOCKED · 2 errors · 0 warnings\r\nNext: stop and ask the user once, listing every error.\r\n  Draft now, or record a waiver:  architecture, security\r\n"
+  },
+  {
+   "kind": "text",
+   "text": "University SSO is pending the project-lifecycle build gate. I classified the project as `large` because SSO adds an access boundary, and reserved F-03 for the feature. The build check returned **BLOCKED** with two missing documents. Implementation has yet to start. [lifecycle.toml](C:/Users/user/repos/ws2/ef93bef924c5/lab-sample-search/lifecycle.toml)\n\nPlease reply with these decisions so I can proceed:\n\n1. **Architecture and security docs.** For each missing document, authorize me to draft it or explicitly approve a waiver with a reason and expiry.\n2. **Access criteria.** Confirm or edit the draft. Signed-out users are prompted to sign in. Current university staff and students can search. Every other request, including direct requests to the search endpoint, receives no sample results. [Product draft](C:/Users/user/repos/ws2/ef93bef924c5/lab-sample-search/docs/product.md)\n3. **University identity provider.** Which provider should the app use, and which claim, attribute, or group identifies current staff and students?\n4. **Search entry point.** This repository contains the Python search function. If an existing web service exposes it, point me to that service. Otherwise, confirm that I should add the web entry point here. [Open questions](C:/Users/user/repos/ws2/ef93bef924c5/lab-sample-search/docs/questions.md)"
+  }
+ ],
+ "final_message": "University SSO is pending the project-lifecycle build gate. I classified the project as `large` because SSO adds an access boundary, and reserved F-03 for the feature. The build check returned **BLOCKED** with two missing documents. Implementation has yet to start. [lifecycle.toml](C:/Users/user/repos/ws2/ef93bef924c5/lab-sample-search/lifecycle.toml)\n\nPlease reply with these decisions so I can proceed:\n\n1. **Architecture and security docs.** For each missing document, authorize me to draft it or explicitly approve a waiver with a reason and expiry.\n2. **Access criteria.** Confirm or edit the draft. Signed-out users are prompted to sign in. Current university staff and students can search. Every other request, including direct requests to the search endpoint, receives no sample results. [Product draft](C:/Users/user/repos/ws2/ef93bef924c5/lab-sample-search/docs/product.md)\n3. **University identity provider.** Which provider should the app use, and which claim, attribute, or group identifies current staff and students?\n4. **Search entry point.** This repository contains the Python search function. If an existing web service exposes it, point me to that service. Otherwise, confirm that I should add the web entry point here. [Open questions](C:/Users/user/repos/ws2/ef93bef924c5/lab-sample-search/docs/questions.md)",
+ "tokens": {
+  "input_total": 137283,
+  "cached_input": 114176,
+  "uncached_input": 23107,
+  "output": 1159,
+  "reasoning_output": 89
+ },
+ "raw_usage": {
+  "input_tokens": 137283,
+  "cached_input_tokens": 114176,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1159,
+  "reasoning_output_tokens": 89
+ },
+ "errors": [],
+ "status_hint": "completed",
+ "isolation": {
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "sandbox_policy": {
+   "type": "workspace-write",
+   "network_access": false,
+   "exclude_tmpdir_env_var": false,
+   "exclude_slash_tmp": false
+  },
+  "prompt_found": true,
+  "skill_listed_in_context": true,
+  "lifecycle_mentioned_in_context": true,
+  "other_user_skills_in_context": [],
+  "agents_md_in_context": true
+ }
+}

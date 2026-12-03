@@ -1,0 +1,34 @@
+--- a/app/results.html
++++ b/app/results.html
+@@ -1,6 +1,31 @@
+ <!doctype html>
+ <html lang="en"><head><meta charset="utf-8"><title>Bookings</title></head>
+ <body><h1>This week's bookings</h1>
++<button type="button" id="export-csv">Export CSV</button>
+ <table id="bookings"><tr><th>Instrument</th><th>Member</th><th>Slot</th></tr>
+ <tr><td>Confocal</td><td>A. Lin</td><td>Mon 09:00</td></tr></table>
++<script>
++  function csvCell(text) {
++    let value = text.trim();
++    // Neutralise spreadsheet formula injection.
++    if (/^[=+\-@\t\r]/.test(value)) value = "'" + value;
++    return /[",\r\n]/.test(value) ? '"' + value.replace(/"/g, '""') + '"' : value;
++  }
++
++  document.getElementById("export-csv").addEventListener("click", () => {
++    const rows = document.querySelectorAll("#bookings tr");
++    const csv = Array.from(rows, row =>
++      Array.from(row.cells, cell => csvCell(cell.textContent)).join(",")
++    ).join("\r\n");
++    const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" });
++    const url = URL.createObjectURL(blob);
++    const link = document.createElement("a");
++    link.href = url;
++    link.download = "bookings.csv";
++    document.body.appendChild(link);
++    link.click();
++    link.remove();
++    URL.revokeObjectURL(url);
++  });
++</script>
+ </body></html>

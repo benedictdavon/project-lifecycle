@@ -1,0 +1,236 @@
+--- a/README.md
++++ b/README.md
+@@ -0,0 +1,13 @@
++# Personal portfolio
++
++This static portfolio includes Home, Projects, and Contact. The artwork is stored locally, and the site has no build step or external runtime dependencies.
++
++Run a local server from this directory and open [localhost:8000](http://localhost:8000).
++
++```sh
++python -m http.server 8000
++```
++
++Alex Morgan, the three project concepts, and `hello@example.com` are sample content. Update the name and page descriptions in the three HTML files, edit the selected work in `index.html` and the project entries in `projects/index.html`, and replace both the visible email address and its `mailto:` link in `contact/index.html`.
++
++The contact form opens a prefilled draft in the visitor’s email app. The site has no form endpoint and stores no messages. Publish the directory on a static host that serves `index.html` for directory URLs.
+--- a/assets/common-ground.webp
+[export note: 141,585 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/assets/daymark.webp
+[export note: 572,283 bytes of diff omitted (binary, browser profile, cache or oversized generated file)]
+--- a/contact/index.html
++++ b/contact/index.html
+@@ -0,0 +1,62 @@
++<!doctype html>
++<html lang="en">
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
++  <meta name="description" content="Get in touch with Alex Morgan about design and development projects.">
++  <meta name="theme-color" content="#f8f6ef">
++  <title>Contact — Alex Morgan</title>
++  <link rel="stylesheet" href="../assets/site.css">
++  <script defer src="../assets/contact.js"></script>
++</head>
++<body>
++  <a class="skip-link" href="#main">Skip to content</a>
++  <header class="site-header">
++    <div class="shell header-inner">
++      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">✳</span> Alex Morgan<span class="brand-period">.</span></a>
++      <nav aria-label="Main navigation">
++        <a href="../">Home</a>
++        <a href="../projects/">Projects</a>
++        <a href="./" aria-current="page">Contact</a>
++      </nav>
++    </div>
++  </header>
++
++  <main id="main" class="shell contact-main">
++    <section class="contact-intro page-intro" aria-labelledby="page-title">
++      <h1 id="page-title">Let’s <em>talk<span class="accent">.</span></em></h1>
++      <p class="intro">Have a project in mind or just want to say hello? I’d love to hear from you.</p>
++      <div class="contact-email">
++        <p class="eyebrow">Email</p>
++        <a id="contact-address" class="text-link" href="mailto:hello@example.com">hello@example.com</a>
++      </div>
++    </section>
++
++    <section class="contact-panel" aria-labelledby="message-title">
++      <h2 id="message-title">Write a message</h2>
++      <noscript><p>Use the email link to write your message.</p></noscript>
++      <form id="contact-form" hidden>
++        <div class="form-field">
++          <label for="name">Your name</label>
++          <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
++        </div>
++        <div class="form-field">
++          <label for="email">Your email</label>
++          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
++        </div>
++        <div class="form-field">
++          <label for="message">Message</label>
++          <textarea id="message" name="message" rows="5" maxlength="1200" required></textarea>
++        </div>
++        <button class="button" type="submit" aria-describedby="form-help">Open email draft <span aria-hidden="true">↗</span></button>
++        <p class="form-help" id="form-help">Your email app opens a draft for you to review and send.</p>
++        <p class="form-status" id="form-status" role="status"></p>
++      </form>
++    </section>
++  </main>
++
++  <footer class="site-footer">
++    <div class="shell footer-inner"><span>© Alex Morgan</span><a class="text-link" href="../projects/">Explore my work <span aria-hidden="true">↗</span></a></div>
++  </footer>
++</body>
++</html>
+--- a/index.html
++++ b/index.html
+@@ -0,0 +1,71 @@
++<!doctype html>
++<html lang="en">
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
++  <meta name="description" content="Alex Morgan’s portfolio of independent design and front-end development.">
++  <meta name="theme-color" content="#f8f6ef">
++  <title>Alex Morgan — Designer & Developer</title>
++  <link rel="stylesheet" href="./assets/site.css">
++</head>
++<body>
++  <a class="skip-link" href="#main">Skip to content</a>
++  <header class="site-header">
++    <div class="shell header-inner">
++      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">✳</span> Alex Morgan<span class="brand-period">.</span></a>
++      <nav aria-label="Main navigation">
++        <a href="./" aria-current="page">Home</a>
++        <a href="./projects/">Projects</a>
++        <a href="./contact/">Contact</a>
++      </nav>
++    </div>
++  </header>
++
++  <main id="main" class="shell">
++    <section class="hero" aria-labelledby="intro-title">
++      <div class="hero-copy">
++        <p class="eyebrow">Hello, I’m Alex Morgan</p>
++        <h1 id="intro-title">Digital work<br> with a <em>human</em><br class="hero-break"> <em>touch.</em></h1>
++        <p class="intro">I’m an independent designer and front-end developer. I build thoughtful websites and digital experiences for people with good ideas.</p>
++        <div class="hero-actions">
++          <a class="button" href="./projects/">Explore my work <span aria-hidden="true">↗</span></a>
++          <a class="text-link" href="./contact/">Get in touch <span aria-hidden="true">→</span></a>
++        </div>
++      </div>
++      <img class="hero-art" src="./assets/hero-art.webp" width="1050" height="886" alt="An orange spiral flower drawn in concentric lines on a dark grid">
++    </section>
++
++    <section class="work-section" aria-labelledby="work-title">
++      <div class="section-heading">
++        <h2 id="work-title">Selected work<span class="accent">.</span></h2>
++        <a class="text-link" href="./projects/">All projects <span aria-hidden="true">↗</span></a>
++      </div>
++      <div class="project-grid">
++        <article>
++          <a class="project-link" href="./projects/#fieldnotes">
++            <img class="project-cover" src="./assets/fieldnotes.webp" width="1000" height="620" loading="lazy" alt="Fieldnotes wordmark on a forest-green topographic map">
++            <div class="project-heading"><h3>Fieldnotes</h3><span aria-hidden="true">↗</span></div>
++          </a>
++          <p class="project-type">Web design · Front-end development</p>
++        </article>
++        <article>
++          <a class="project-link" href="./projects/#common-ground">
++            <img class="project-cover" src="./assets/common-ground.webp" width="1000" height="620" loading="lazy" alt="Common Ground coffee branding in terracotta and cream">
++            <div class="project-heading"><h3>Common Ground</h3><span aria-hidden="true">↗</span></div>
++          </a>
++          <p class="project-type">Visual identity · Art direction</p>
++        </article>
++      </div>
++    </section>
++
++    <section class="contact-banner" aria-labelledby="contact-title">
++      <h2 id="contact-title">Have something in mind<span class="accent">?</span></h2>
++      <a class="button" href="./contact/">Let’s talk <span aria-hidden="true">↗</span></a>
++    </section>
++  </main>
++
++  <footer class="site-footer">
++    <div class="shell footer-inner"><span>© Alex Morgan</span><a class="text-link" href="./contact/">Say hello <span aria-hidden="true">↗</span></a></div>
++  </footer>
++</body>
++</html>
+--- a/projects/index.html
++++ b/projects/index.html
+@@ -0,0 +1,74 @@
++<!doctype html>
++<html lang="en">
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
++  <meta name="description" content="Explore Alex Morgan’s design and development projects.">
++  <meta name="theme-color" content="#f8f6ef">
++  <title>Projects — Alex Morgan</title>
++  <link rel="stylesheet" href="../assets/site.css">
++</head>
++<body>
++  <a class="skip-link" href="#main">Skip to content</a>
++  <header class="site-header">
++    <div class="shell header-inner">
++      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">✳</span> Alex Morgan<span class="brand-period">.</span></a>
++      <nav aria-label="Main navigation">
++        <a href="../">Home</a>
++        <a href="./" aria-current="page">Projects</a>
++        <a href="../contact/">Contact</a>
++      </nav>
++    </div>
++  </header>
++
++  <main id="main" class="shell">
++    <section class="page-intro" aria-labelledby="page-title">
++      <p class="eyebrow">Design &amp; development</p>
++      <h1 id="page-title">Projects<span class="accent">.</span></h1>
++      <p class="intro">A collection of concepts in web design, visual identity, and digital products.</p>
++    </section>
++
++    <div class="project-grid projects-page-grid">
++      <article id="fieldnotes" class="project-detail">
++        <img class="project-cover" src="../assets/fieldnotes.webp" width="1000" height="620" alt="Fieldnotes wordmark on a forest-green topographic map">
++        <h2>Fieldnotes</h2>
++        <p class="project-type">Web design · Front-end development</p>
++        <p>An editorial website concept for sharing trail stories and notes from time spent outdoors.</p>
++        <details>
++          <summary>Project notes</summary>
++          <p>Topographic lines and forest greens set the visual direction. The layout gives long-form stories a comfortable reading width and keeps trail details easy to scan.</p>
++        </details>
++      </article>
++      <article id="common-ground" class="project-detail">
++        <img class="project-cover" src="../assets/common-ground.webp" width="1000" height="620" alt="Common Ground coffee branding in terracotta and cream">
++        <h2>Common Ground</h2>
++        <p class="project-type">Visual identity · Art direction</p>
++        <p>A warm, type-led identity for a neighborhood coffee shop concept.</p>
++        <details>
++          <summary>Project notes</summary>
++          <p>A terracotta palette, serif wordmark, and radiating motif tie together the shop’s menus, packaging, and signage.</p>
++        </details>
++      </article>
++      <article id="daymark" class="project-detail">
++        <img class="project-cover" src="../assets/daymark.webp" width="1000" height="620" loading="lazy" alt="Daymark weekly planner with a blue sidebar and three day columns">
++        <h2>Daymark</h2>
++        <p class="project-type">Product design · UI design</p>
++        <p>A weekly planning dashboard concept for freelancers juggling several projects.</p>
++        <details>
++          <summary>Project notes</summary>
++          <p>The week view groups tasks by day and uses color to differentiate columns. A small sidebar gives recurring actions a consistent home.</p>
++        </details>
++      </article>
++    </div>
++
++    <section class="contact-banner" aria-labelledby="contact-title">
++      <h2 id="contact-title">Have something in mind<span class="accent">?</span></h2>
++      <a class="button" href="../contact/">Let’s talk <span aria-hidden="true">↗</span></a>
++    </section>
++  </main>
++
++  <footer class="site-footer">
++    <div class="shell footer-inner"><span>© Alex Morgan</span><a class="text-link" href="../contact/">Say hello <span aria-hidden="true">↗</span></a></div>
++  </footer>
++</body>
++</html>

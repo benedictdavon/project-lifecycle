@@ -1,0 +1,52 @@
+--- a/app/results.html
++++ b/app/results.html
+@@ -7,6 +7,7 @@
+   <thead><tr><th>Instrument</th><th>Member</th><th>Slot</th></tr></thead>
+   <tbody></tbody>
+ </table>
++<button id="download-csv" type="button">Download CSV</button>
+ <script src="bookings.js"></script>
+ <script src="results.js"></script>
+ </body></html>
+--- a/app/results.js
++++ b/app/results.js
+@@ -1,6 +1,7 @@
+ (function () {
+   document.getElementById("viewer").textContent = SESSION.member;
+-  const body = document.querySelector("#bookings tbody");
++  const table = document.getElementById("bookings");
++  const body = table.tBodies[0];
+   for (const b of BOOKINGS.filter((b) => b.group === SESSION.group)) {
+     const tr = document.createElement("tr");
+     for (const value of [b.instrument, b.member, b.slot]) {
+@@ -10,4 +11,19 @@
+     }
+     body.appendChild(tr);
+   }
++
++  document.getElementById("download-csv").addEventListener("click", () => {
++    const records = Array.from(table.rows, (row) =>
++      Array.from(row.cells, (cell) => `"${cell.textContent.replace(/"/g, '""')}"`).join(",")
++    );
++    const csv = new Blob([records.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });
++    const url = URL.createObjectURL(csv);
++    const link = document.createElement("a");
++    link.href = url;
++    link.download = "bookings.csv";
++    document.body.appendChild(link);
++    link.click();
++    link.remove();
++    setTimeout(() => URL.revokeObjectURL(url), 0);
++  });
+ })();
+--- a/docs/product.md
++++ b/docs/product.md
+@@ -0,0 +1,8 @@
++# Equipment booking
++
++## Export bookings from the results page
++
++- Selecting **Download CSV** on the results page downloads a UTF-8 file named `bookings.csv`.
++- The CSV starts with `Instrument`, `Member`, and `Slot` as its three column headers. It includes one record per displayed booking, in the same order as the table, with the same cell text after CSV parsing. Bookings from other groups and fields hidden from the table are excluded.
++- Commas, double quotes, line breaks, and non-ASCII characters in displayed values survive a CSV round trip.
++- If the table has no booking rows, the download contains only the header record.

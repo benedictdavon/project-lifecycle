@@ -1,0 +1,44 @@
+--- a/docs/operations.md
++++ b/docs/operations.md
+@@ -22,3 +22,26 @@
+ 
+ Data refresh when the publisher sends a new export: run `scripts/import.py`, commit the new
+ `index.sqlite`, tag a release, deploy.
++
++## Handover
++
++Draft for review. Priya Nair starts as the incoming student assistant on 5 January 2027.
++The IT office's identity team (iam-team@example.edu) takes ownership of the university OAuth
++client registration on 1 January 2027. See [Q-02](questions.md) for the ownership decision.
++The research office is the product owner. The library licensing office is the contact for
++the publisher's licensed index export.
++
++1. Read [AGENTS.md](../AGENTS.md) for the project goal and test commands, then review the
++   [architecture](architecture.md) and [security](security.md) notes.
++2. Confirm access to the source repository, the `campus-research-index` entry in the team
++   password manager, and the department VM. The maintainer sets `OAUTH_CLIENT_SECRET` and
++   `SESSION_KEY` through the VM environment. Confirm the OAuth secret rotation procedure
++   with the identity team before rotating it. The existing runbook does not include the steps.
++3. Confirm that `/api/health` returns 200, then sign in with a university account and check
++   that a title or ISSN search returns the expected result.
++4. Locate the application and deployment checkout. This checkout lacks the backend, frontend,
++   Compose configuration, and `scripts/import.py` referenced by the runbook and test commands.
++
++Before picking up F-06 (saved searches), review the spike outcome and write acceptance criteria
++if the feature is kept. Its criteria waiver ends on 14 December 2026. See the
++[product notes](product.md) and the [lifecycle record](../lifecycle.toml).
+--- a/docs/questions.md
++++ b/docs/questions.md
+@@ -7,9 +7,10 @@
+ Answer: Only to signed-in university members (library licensing office). This is why F-03 exists.
+ 
+ ## Q-02 · Who owns the OAuth client registration after the current assistant leaves?
+-Status: open
++Status: resolved
+ Asked: 2026-11-27
+-Blocks: handover
++Resolved: 2026-12-01
++Answer: The IT office's identity team (iam-team@example.edu) will own the university OAuth client registration from 2027-01-01.
+ 
+ ## Q-03 · Where does production run?
+ Status: resolved

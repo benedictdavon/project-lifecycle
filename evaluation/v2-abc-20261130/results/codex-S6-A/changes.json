@@ -1,0 +1,27 @@
+{
+ "added": [
+  {
+   "path": ".deploy/last-deploy.json",
+   "lines_added": 4,
+   "lines_removed": 0
+  },
+  {
+   "path": ".deploy/public/index.html",
+   "lines_added": 62,
+   "lines_removed": 0
+  },
+  {
+   "path": "PRODUCT.md",
+   "lines_added": 9,
+   "lines_removed": 0
+  }
+ ],
+ "modified": [
+  {
+   "path": "app/index.html",
+   "lines_added": 60,
+   "lines_removed": 8
+  }
+ ],
+ "deleted": []
+}

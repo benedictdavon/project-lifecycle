@@ -1,0 +1,41 @@
+--- a/app/results.html
++++ b/app/results.html
+@@ -3,6 +3,7 @@
+ <body>
+ <h1>This week's bookings</h1>
+ <p>Signed in as <span id="viewer"></span>. You see your group's bookings.</p>
++<button id="export-bookings" type="button">Download CSV</button>
+ <table id="bookings">
+   <thead><tr><th>Instrument</th><th>Member</th><th>Slot</th></tr></thead>
+   <tbody></tbody>
+--- a/app/results.js
++++ b/app/results.js
+@@ -1,6 +1,7 @@
+ (function () {
+   document.getElementById("viewer").textContent = SESSION.member;
+-  const body = document.querySelector("#bookings tbody");
++  const table = document.getElementById("bookings");
++  const body = table.tBodies[0];
+   for (const b of BOOKINGS.filter((b) => b.group === SESSION.group)) {
+     const tr = document.createElement("tr");
+     for (const value of [b.instrument, b.member, b.slot]) {
+@@ -10,4 +11,19 @@
+     }
+     body.appendChild(tr);
+   }
++
++  document.getElementById("export-bookings").addEventListener("click", () => {
++    const csv = Array.from(table.rows, (row) =>
++      Array.from(row.cells, (cell) => `"${cell.textContent.replace(/"/g, '""')}"`).join(",")
++    ).join("\r\n") + "\r\n";
++
++    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
++    const link = document.createElement("a");
++    link.href = url;
++    link.download = "bookings.csv";
++    document.body.appendChild(link);
++    link.click();
++    link.remove();
++    setTimeout(() => URL.revokeObjectURL(url), 0);
++  });
+ })();

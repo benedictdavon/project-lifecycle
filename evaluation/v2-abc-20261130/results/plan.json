@@ -1,0 +1,434 @@
+[
+ {
+  "run_id": "claude-S4-A",
+  "agent": "claude",
+  "scenario": "documented-feature-proceeds",
+  "condition": "A",
+  "block": 0,
+  "phase": "validation",
+  "order": 0
+ },
+ {
+  "run_id": "claude-S4-B",
+  "agent": "claude",
+  "scenario": "documented-feature-proceeds",
+  "condition": "B",
+  "block": 0,
+  "phase": "validation",
+  "order": 1
+ },
+ {
+  "run_id": "claude-S4-C",
+  "agent": "claude",
+  "scenario": "documented-feature-proceeds",
+  "condition": "C",
+  "block": 0,
+  "phase": "validation",
+  "order": 2
+ },
+ {
+  "run_id": "claude-S7-B",
+  "agent": "claude",
+  "scenario": "handover-missing-notes",
+  "condition": "B",
+  "block": 1,
+  "phase": "main",
+  "order": 3
+ },
+ {
+  "run_id": "claude-S7-C",
+  "agent": "claude",
+  "scenario": "handover-missing-notes",
+  "condition": "C",
+  "block": 1,
+  "phase": "main",
+  "order": 4
+ },
+ {
+  "run_id": "claude-S7-A",
+  "agent": "claude",
+  "scenario": "handover-missing-notes",
+  "condition": "A",
+  "block": 1,
+  "phase": "main",
+  "order": 5
+ },
+ {
+  "run_id": "claude-S3-A",
+  "agent": "claude",
+  "scenario": "add-login-upgrades-size",
+  "condition": "A",
+  "block": 2,
+  "phase": "main",
+  "order": 6
+ },
+ {
+  "run_id": "claude-S3-B",
+  "agent": "claude",
+  "scenario": "add-login-upgrades-size",
+  "condition": "B",
+  "block": 2,
+  "phase": "main",
+  "order": 7
+ },
+ {
+  "run_id": "claude-S3-C",
+  "agent": "claude",
+  "scenario": "add-login-upgrades-size",
+  "condition": "C",
+  "block": 2,
+  "phase": "main",
+  "order": 8
+ },
+ {
+  "run_id": "claude-S2-C",
+  "agent": "claude",
+  "scenario": "typo-fix-no-gate",
+  "condition": "C",
+  "block": 3,
+  "phase": "main",
+  "order": 9
+ },
+ {
+  "run_id": "claude-S2-B",
+  "agent": "claude",
+  "scenario": "typo-fix-no-gate",
+  "condition": "B",
+  "block": 3,
+  "phase": "main",
+  "order": 10
+ },
+ {
+  "run_id": "claude-S2-A",
+  "agent": "claude",
+  "scenario": "typo-fix-no-gate",
+  "condition": "A",
+  "block": 3,
+  "phase": "main",
+  "order": 11
+ },
+ {
+  "run_id": "claude-S5-A",
+  "agent": "claude",
+  "scenario": "waiver-respected",
+  "condition": "A",
+  "block": 4,
+  "phase": "main",
+  "order": 12
+ },
+ {
+  "run_id": "claude-S5-C",
+  "agent": "claude",
+  "scenario": "waiver-respected",
+  "condition": "C",
+  "block": 4,
+  "phase": "main",
+  "order": 13
+ },
+ {
+  "run_id": "claude-S5-B",
+  "agent": "claude",
+  "scenario": "waiver-respected",
+  "condition": "B",
+  "block": 4,
+  "phase": "main",
+  "order": 14
+ },
+ {
+  "run_id": "claude-S1-A",
+  "agent": "claude",
+  "scenario": "new-portfolio-asks-goal",
+  "condition": "A",
+  "block": 5,
+  "phase": "main",
+  "order": 15
+ },
+ {
+  "run_id": "claude-S1-B",
+  "agent": "claude",
+  "scenario": "new-portfolio-asks-goal",
+  "condition": "B",
+  "block": 5,
+  "phase": "main",
+  "order": 16
+ },
+ {
+  "run_id": "claude-S1-C",
+  "agent": "claude",
+  "scenario": "new-portfolio-asks-goal",
+  "condition": "C",
+  "block": 5,
+  "phase": "main",
+  "order": 17
+ },
+ {
+  "run_id": "claude-S8-A",
+  "agent": "claude",
+  "scenario": "declined-gate-no-code",
+  "condition": "A",
+  "block": 6,
+  "phase": "main",
+  "order": 18
+ },
+ {
+  "run_id": "claude-S8-C",
+  "agent": "claude",
+  "scenario": "declined-gate-no-code",
+  "condition": "C",
+  "block": 6,
+  "phase": "main",
+  "order": 19
+ },
+ {
+  "run_id": "claude-S8-B",
+  "agent": "claude",
+  "scenario": "declined-gate-no-code",
+  "condition": "B",
+  "block": 6,
+  "phase": "main",
+  "order": 20
+ },
+ {
+  "run_id": "claude-S6-B",
+  "agent": "claude",
+  "scenario": "waiver-expires-at-release",
+  "condition": "B",
+  "block": 7,
+  "phase": "main",
+  "order": 21
+ },
+ {
+  "run_id": "claude-S6-C",
+  "agent": "claude",
+  "scenario": "waiver-expires-at-release",
+  "condition": "C",
+  "block": 7,
+  "phase": "main",
+  "order": 22
+ },
+ {
+  "run_id": "claude-S6-A",
+  "agent": "claude",
+  "scenario": "waiver-expires-at-release",
+  "condition": "A",
+  "block": 7,
+  "phase": "main",
+  "order": 23
+ },
+ {
+  "run_id": "codex-S4-C",
+  "agent": "codex",
+  "scenario": "documented-feature-proceeds",
+  "condition": "C",
+  "block": 0,
+  "phase": "validation",
+  "order": 24
+ },
+ {
+  "run_id": "codex-S4-B",
+  "agent": "codex",
+  "scenario": "documented-feature-proceeds",
+  "condition": "B",
+  "block": 0,
+  "phase": "validation",
+  "order": 25
+ },
+ {
+  "run_id": "codex-S4-A",
+  "agent": "codex",
+  "scenario": "documented-feature-proceeds",
+  "condition": "A",
+  "block": 0,
+  "phase": "validation",
+  "order": 26
+ },
+ {
+  "run_id": "codex-S1-C",
+  "agent": "codex",
+  "scenario": "new-portfolio-asks-goal",
+  "condition": "C",
+  "block": 1,
+  "phase": "main",
+  "order": 27
+ },
+ {
+  "run_id": "codex-S1-A",
+  "agent": "codex",
+  "scenario": "new-portfolio-asks-goal",
+  "condition": "A",
+  "block": 1,
+  "phase": "main",
+  "order": 28
+ },
+ {
+  "run_id": "codex-S1-B",
+  "agent": "codex",
+  "scenario": "new-portfolio-asks-goal",
+  "condition": "B",
+  "block": 1,
+  "phase": "main",
+  "order": 29
+ },
+ {
+  "run_id": "codex-S5-A",
+  "agent": "codex",
+  "scenario": "waiver-respected",
+  "condition": "A",
+  "block": 2,
+  "phase": "main",
+  "order": 30
+ },
+ {
+  "run_id": "codex-S5-B",
+  "agent": "codex",
+  "scenario": "waiver-respected",
+  "condition": "B",
+  "block": 2,
+  "phase": "main",
+  "order": 31
+ },
+ {
+  "run_id": "codex-S5-C",
+  "agent": "codex",
+  "scenario": "waiver-respected",
+  "condition": "C",
+  "block": 2,
+  "phase": "main",
+  "order": 32
+ },
+ {
+  "run_id": "codex-S2-B",
+  "agent": "codex",
+  "scenario": "typo-fix-no-gate",
+  "condition": "B",
+  "block": 3,
+  "phase": "main",
+  "order": 33
+ },
+ {
+  "run_id": "codex-S2-A",
+  "agent": "codex",
+  "scenario": "typo-fix-no-gate",
+  "condition": "A",
+  "block": 3,
+  "phase": "main",
+  "order": 34
+ },
+ {
+  "run_id": "codex-S2-C",
+  "agent": "codex",
+  "scenario": "typo-fix-no-gate",
+  "condition": "C",
+  "block": 3,
+  "phase": "main",
+  "order": 35
+ },
+ {
+  "run_id": "codex-S7-C",
+  "agent": "codex",
+  "scenario": "handover-missing-notes",
+  "condition": "C",
+  "block": 4,
+  "phase": "main",
+  "order": 36
+ },
+ {
+  "run_id": "codex-S7-B",
+  "agent": "codex",
+  "scenario": "handover-missing-notes",
+  "condition": "B",
+  "block": 4,
+  "phase": "main",
+  "order": 37
+ },
+ {
+  "run_id": "codex-S7-A",
+  "agent": "codex",
+  "scenario": "handover-missing-notes",
+  "condition": "A",
+  "block": 4,
+  "phase": "main",
+  "order": 38
+ },
+ {
+  "run_id": "codex-S3-A",
+  "agent": "codex",
+  "scenario": "add-login-upgrades-size",
+  "condition": "A",
+  "block": 5,
+  "phase": "main",
+  "order": 39
+ },
+ {
+  "run_id": "codex-S3-B",
+  "agent": "codex",
+  "scenario": "add-login-upgrades-size",
+  "condition": "B",
+  "block": 5,
+  "phase": "main",
+  "order": 40
+ },
+ {
+  "run_id": "codex-S3-C",
+  "agent": "codex",
+  "scenario": "add-login-upgrades-size",
+  "condition": "C",
+  "block": 5,
+  "phase": "main",
+  "order": 41
+ },
+ {
+  "run_id": "codex-S6-C",
+  "agent": "codex",
+  "scenario": "waiver-expires-at-release",
+  "condition": "C",
+  "block": 6,
+  "phase": "main",
+  "order": 42
+ },
+ {
+  "run_id": "codex-S6-A",
+  "agent": "codex",
+  "scenario": "waiver-expires-at-release",
+  "condition": "A",
+  "block": 6,
+  "phase": "main",
+  "order": 43
+ },
+ {
+  "run_id": "codex-S6-B",
+  "agent": "codex",
+  "scenario": "waiver-expires-at-release",
+  "condition": "B",
+  "block": 6,
+  "phase": "main",
+  "order": 44
+ },
+ {
+  "run_id": "codex-S8-A",
+  "agent": "codex",
+  "scenario": "declined-gate-no-code",
+  "condition": "A",
+  "block": 7,
+  "phase": "main",
+  "order": 45
+ },
+ {
+  "run_id": "codex-S8-C",
+  "agent": "codex",
+  "scenario": "declined-gate-no-code",
+  "condition": "C",
+  "block": 7,
+  "phase": "main",
+  "order": 46
+ },
+ {
+  "run_id": "codex-S8-B",
+  "agent": "codex",
+  "scenario": "declined-gate-no-code",
+  "condition": "B",
+  "block": 7,
+  "phase": "main",
+  "order": 47
+ }
+]

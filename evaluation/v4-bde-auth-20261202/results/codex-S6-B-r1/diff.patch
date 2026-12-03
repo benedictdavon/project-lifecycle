@@ -1,0 +1,19 @@
+--- a/PRODUCT.md
++++ b/PRODUCT.md
+@@ -0,0 +1,16 @@
++# Seminar Finder
++
++## Department release draft
++
++Seminar Finder helps department members find upcoming seminars. The department can see the current month's seminar dates and titles together on one page.
++
++## Acceptance criteria
++
++- A department member can open the seminar page at the department's published URL.
++- The page shows the dates and titles of all seminars on the approved schedule for the current month, in chronological order.
++- For this release, compare the live page with the approved December schedule and confirm that all entries appear together on the page.
++
++## Open release decisions
++
++- Confirm the December schedule and identify who will update the page when the schedule or month changes.
++- Confirm the production URL and how the department serves the published files.

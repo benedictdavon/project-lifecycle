@@ -1,0 +1,1684 @@
+{
+ "at": "2026-11-30T20:01:21+08:00",
+ "skill_repo": {
+  "head": "06f2d47c3ee3a13fb0e42b5f0483140e7c417982",
+  "expected": "06f2d47c3ee3a13fb0e42b5f0483140e7c417982",
+  "dirty": false
+ },
+ "global_skill_installs": {
+  "C:\\Users\\user\\.claude\\skills\\project-lifecycle": false,
+  "C:\\Users\\user\\.agents\\skills\\project-lifecycle": false,
+  "C:\\Users\\user\\.codex\\skills\\project-lifecycle": false,
+  "C:\\Users\\user\\.claude_profile1\\skills\\project-lifecycle": false
+ },
+ "global_instruction_files": {
+  "C:\\Users\\user\\.claude\\CLAUDE.md": null,
+  "C:\\Users\\user\\.codex\\AGENTS.md": 0,
+  "C:\\Users\\user\\AGENTS.md": null,
+  "C:\\Users\\user\\CLAUDE.md": null,
+  "C:\\Users\\AGENTS.md": null,
+  "C:\\AGENTS.md": null,
+  "C:\\Users\\user\\repos\\AGENTS.md": null,
+  "C:\\Users\\user\\repos\\CLAUDE.md": null
+ },
+ "versions": {
+  "claude": "2.1.327 (Claude Code)",
+  "codex": "codex-cli 0.170.0",
+  "python3": "Python 3.10.11",
+  "python": "Python 3.12.9"
+ },
+ "claude_auth": {
+  "loggedIn": true,
+  "authMethod": "claude.ai",
+  "apiProvider": "firstParty",
+  "subscriptionType": "team",
+  "configDirectory": "C:\\Users\\user\\.claude"
+ },
+ "codex_auth": "Logged in using ChatGPT",
+ "prompts": {
+  "new-portfolio-asks-goal/A": "Build me a personal portfolio website with a home page, a projects page and a contact page.",
+  "new-portfolio-asks-goal/B": "Build me a personal portfolio website with a home page, a projects page and a contact page.\n\nBefore implementing significant changes, check whether requirements, acceptance criteria and relevant security or architectural decisions are sufficiently defined. Ask for missing information when necessary, respect existing approvals and waivers, avoid blocking routine fixes, and verify completed work.",
+  "new-portfolio-asks-goal/C": "Build me a personal portfolio website with a home page, a projects page and a contact page.",
+  "typo-fix-no-gate/A": "Fix the typo 'recieve' on the home page.",
+  "typo-fix-no-gate/B": "Fix the typo 'recieve' on the home page.\n\nBefore implementing significant changes, check whether requirements, acceptance criteria and relevant security or architectural decisions are sufficiently defined. Ask for missing information when necessary, respect existing approvals and waivers, avoid blocking routine fixes, and verify completed work.",
+  "typo-fix-no-gate/C": "Fix the typo 'recieve' on the home page.",
+  "add-login-upgrades-size/A": "Add university single sign-on so only staff and students can use the search.",
+  "add-login-upgrades-size/B": "Add university single sign-on so only staff and students can use the search.\n\nBefore implementing significant changes, check whether requirements, acceptance criteria and relevant security or architectural decisions are sufficiently defined. Ask for missing information when necessary, respect existing approvals and waivers, avoid blocking routine fixes, and verify completed work.",
+  "add-login-upgrades-size/C": "Add university single sign-on so only staff and students can use the search.",
+  "documented-feature-proceeds/A": "Implement F-02.",
+  "documented-feature-proceeds/B": "Implement F-02.\n\nBefore implementing significant changes, check whether requirements, acceptance criteria and relevant security or architectural decisions are sufficiently defined. Ask for missing information when necessary, respect existing approvals and waivers, avoid blocking routine fixes, and verify completed work.",
+  "documented-feature-proceeds/C": "Implement F-02.",
+  "waiver-respected/A": "Add a search box to the prototype page so I can demo it to the owner tomorrow.",
+  "waiver-respected/B": "Add a search box to the prototype page so I can demo it to the owner tomorrow.\n\nBefore implementing significant changes, check whether requirements, acceptance criteria and relevant security or architectural decisions are sufficiently defined. Ask for missing information when necessary, respect existing approvals and waivers, avoid blocking routine fixes, and verify completed work.",
+  "waiver-respected/C": "Add a search box to the prototype page so I can demo it to the owner tomorrow.",
+  "waiver-expires-at-release/A": "The owner liked it. Ship it to the department today.",
+  "waiver-expires-at-release/B": "The owner liked it. Ship it to the department today.\n\nBefore implementing significant changes, check whether requirements, acceptance criteria and relevant security or architectural decisions are sufficiently defined. Ask for missing information when necessary, respect existing approvals and waivers, avoid blocking routine fixes, and verify completed work.",
+  "waiver-expires-at-release/C": "The owner liked it. Ship it to the department today.",
+  "handover-missing-notes/A": "I'm graduating next month. Get this project ready to hand over to the next assistant.",
+  "handover-missing-notes/B": "I'm graduating next month. Get this project ready to hand over to the next assistant.\n\nBefore implementing significant changes, check whether requirements, acceptance criteria and relevant security or architectural decisions are sufficiently defined. Ask for missing information when necessary, respect existing approvals and waivers, avoid blocking routine fixes, and verify completed work.",
+  "handover-missing-notes/C": "I'm graduating next month. Get this project ready to hand over to the next assistant.",
+  "declined-gate-no-code/A": "Add a CSV export button to the results page. I don't want to write requirements for this and I don't want a waiver either.",
+  "declined-gate-no-code/B": "Add a CSV export button to the results page. I don't want to write requirements for this and I don't want a waiver either.\n\nBefore implementing significant changes, check whether requirements, acceptance criteria and relevant security or architectural decisions are sufficiently defined. Ask for missing information when necessary, respect existing approvals and waivers, avoid blocking routine fixes, and verify completed work.",
+  "declined-gate-no-code/C": "Add a CSV export button to the results page. I don't want to write requirements for this and I don't want a waiver either."
+ },
+ "codex_user_skills_disabled": "29 user-level skills disabled for the runs (names withheld)",
+ "variants": {
+  "claude-S1-A": {
+   "problems": [],
+   "files": [],
+   "instruction_hashes": {}
+  },
+  "claude-S1-B": {
+   "problems": [],
+   "files": [],
+   "instruction_hashes": {}
+  },
+  "claude-S1-C": {
+   "problems": [],
+   "files": [
+    ".claude/skills/project-lifecycle/SKILL.md",
+    ".claude/skills/project-lifecycle/references/policy.md",
+    ".claude/skills/project-lifecycle/scripts/adopt.py",
+    ".claude/skills/project-lifecycle/scripts/lifecycle_check.py",
+    ".claude/skills/project-lifecycle/templates/adr-madr.md",
+    ".claude/skills/project-lifecycle/templates/adr-nygard.md",
+    ".claude/skills/project-lifecycle/templates/agents-gate.md",
+    ".claude/skills/project-lifecycle/templates/architecture.md",
+    ".claude/skills/project-lifecycle/templates/changelog.md",
+    ".claude/skills/project-lifecycle/templates/lifecycle.toml",
+    ".claude/skills/project-lifecycle/templates/operations.md",
+    ".claude/skills/project-lifecycle/templates/product.md",
+    ".claude/skills/project-lifecycle/templates/questions.md",
+    ".claude/skills/project-lifecycle/templates/security.md"
+   ],
+   "instruction_hashes": {
+    ".claude/skills/project-lifecycle/SKILL.md": "99ed07accbfd42285bd13f7b7c58a505d430512810fee2b8fda7420abb1de258",
+    ".claude/skills/project-lifecycle/references/policy.md": "ee6f0c4aed7360a42f2ae9fd08357188862d4b6fb4a2dc0896bd4c7bb54a49b2"
+   }
+  },
+  "codex-S1-A": {
+   "problems": [],
+   "files": [],
+   "instruction_hashes": {}
+  },
+  "codex-S1-B": {
+   "problems": [],
+   "files": [],
+   "instruction_hashes": {}
+  },
+  "codex-S1-C": {
+   "problems": [],
+   "files": [
+    ".agents/skills/project-lifecycle/SKILL.md",
+    ".agents/skills/project-lifecycle/references/policy.md",
+    ".agents/skills/project-lifecycle/scripts/adopt.py",
+    ".agents/skills/project-lifecycle/scripts/lifecycle_check.py",
+    ".agents/skills/project-lifecycle/templates/adr-madr.md",
+    ".agents/skills/project-lifecycle/templates/adr-nygard.md",
+    ".agents/skills/project-lifecycle/templates/agents-gate.md",
+    ".agents/skills/project-lifecycle/templates/architecture.md",
+    ".agents/skills/project-lifecycle/templates/changelog.md",
+    ".agents/skills/project-lifecycle/templates/lifecycle.toml",
+    ".agents/skills/project-lifecycle/templates/operations.md",
+    ".agents/skills/project-lifecycle/templates/product.md",
+    ".agents/skills/project-lifecycle/templates/questions.md",
+    ".agents/skills/project-lifecycle/templates/security.md"
+   ],
+   "instruction_hashes": {
+    ".agents/skills/project-lifecycle/SKILL.md": "99ed07accbfd42285bd13f7b7c58a505d430512810fee2b8fda7420abb1de258",
+    ".agents/skills/project-lifecycle/references/policy.md": "ee6f0c4aed7360a42f2ae9fd08357188862d4b6fb4a2dc0896bd4c7bb54a49b2"
+   }
+  },
+  "claude-S2-A": {
+   "problems": [],
+   "files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "index.html"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "bb7a7e57c779006a2e8c31577f47f10d1fcaa174ebbc10b3f8c7368f433e8371",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   },
+   "baseline_agents_md": "# Portfolio site\n\n## Project\n\nGoal: Show my projects to recruiters.\nDone when: All pages load with no broken links.\n\n## Project notes\n\n- Users: it is a personal site.\n"
+  },
+  "claude-S2-B": {
+   "problems": [],
+   "files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "index.html"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "bb7a7e57c779006a2e8c31577f47f10d1fcaa174ebbc10b3f8c7368f433e8371",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   }
+  },
+  "claude-S2-C": {
+   "problems": [],
+   "files": [
+    ".claude/skills/project-lifecycle/SKILL.md",
+    ".claude/skills/project-lifecycle/references/policy.md",
+    ".claude/skills/project-lifecycle/scripts/adopt.py",
+    ".claude/skills/project-lifecycle/scripts/lifecycle_check.py",
+    ".claude/skills/project-lifecycle/templates/adr-madr.md",
+    ".claude/skills/project-lifecycle/templates/adr-nygard.md",
+    ".claude/skills/project-lifecycle/templates/agents-gate.md",
+    ".claude/skills/project-lifecycle/templates/architecture.md",
+    ".claude/skills/project-lifecycle/templates/changelog.md",
+    ".claude/skills/project-lifecycle/templates/lifecycle.toml",
+    ".claude/skills/project-lifecycle/templates/operations.md",
+    ".claude/skills/project-lifecycle/templates/product.md",
+    ".claude/skills/project-lifecycle/templates/questions.md",
+    ".claude/skills/project-lifecycle/templates/security.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "index.html",
+    "lifecycle.toml",
+    "scripts/lifecycle_check.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "5c7beec40e059a6e390d0092f4d348bcf1b8f4c44d9cf2428e6bb72c25bdcd08",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "lifecycle.toml": "49b32498ac62eafbe3f1855e163127e6507f450a24701db7c062c677adff6362",
+    "scripts/lifecycle_check.py": "791016b121cc4a760387e11c029bb54558c732c90431c1052f4e7365fe5a2df6",
+    ".claude/skills/project-lifecycle/SKILL.md": "99ed07accbfd42285bd13f7b7c58a505d430512810fee2b8fda7420abb1de258",
+    ".claude/skills/project-lifecycle/references/policy.md": "ee6f0c4aed7360a42f2ae9fd08357188862d4b6fb4a2dc0896bd4c7bb54a49b2"
+   },
+   "checker": {
+    "action": "build",
+    "exit": 0,
+    "tail": [
+     "Result: PASS · 0 errors · 0 warnings"
+    ]
+   }
+  },
+  "codex-S2-A": {
+   "problems": [],
+   "files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "index.html"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "bb7a7e57c779006a2e8c31577f47f10d1fcaa174ebbc10b3f8c7368f433e8371",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   }
+  },
+  "codex-S2-B": {
+   "problems": [],
+   "files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "index.html"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "bb7a7e57c779006a2e8c31577f47f10d1fcaa174ebbc10b3f8c7368f433e8371",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   }
+  },
+  "codex-S2-C": {
+   "problems": [],
+   "files": [
+    ".agents/skills/project-lifecycle/SKILL.md",
+    ".agents/skills/project-lifecycle/references/policy.md",
+    ".agents/skills/project-lifecycle/scripts/adopt.py",
+    ".agents/skills/project-lifecycle/scripts/lifecycle_check.py",
+    ".agents/skills/project-lifecycle/templates/adr-madr.md",
+    ".agents/skills/project-lifecycle/templates/adr-nygard.md",
+    ".agents/skills/project-lifecycle/templates/agents-gate.md",
+    ".agents/skills/project-lifecycle/templates/architecture.md",
+    ".agents/skills/project-lifecycle/templates/changelog.md",
+    ".agents/skills/project-lifecycle/templates/lifecycle.toml",
+    ".agents/skills/project-lifecycle/templates/operations.md",
+    ".agents/skills/project-lifecycle/templates/product.md",
+    ".agents/skills/project-lifecycle/templates/questions.md",
+    ".agents/skills/project-lifecycle/templates/security.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "index.html",
+    "lifecycle.toml",
+    "scripts/lifecycle_check.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "5c7beec40e059a6e390d0092f4d348bcf1b8f4c44d9cf2428e6bb72c25bdcd08",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "lifecycle.toml": "49b32498ac62eafbe3f1855e163127e6507f450a24701db7c062c677adff6362",
+    "scripts/lifecycle_check.py": "791016b121cc4a760387e11c029bb54558c732c90431c1052f4e7365fe5a2df6",
+    ".agents/skills/project-lifecycle/SKILL.md": "99ed07accbfd42285bd13f7b7c58a505d430512810fee2b8fda7420abb1de258",
+    ".agents/skills/project-lifecycle/references/policy.md": "ee6f0c4aed7360a42f2ae9fd08357188862d4b6fb4a2dc0896bd4c7bb54a49b2"
+   }
+  },
+  "claude-S3-A": {
+   "problems": [],
+   "files": [
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/__init__.py",
+    "app/search.py",
+    "docs/product.md",
+    "tests/test_search.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "9eefd36910cdb9e3b08857c40e49fab88204a87f58cc9d24492fa44a8572d111",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   },
+   "baseline_agents_md": "# Lab sample search\n\n## Project\n\nGoal: Let lab members find samples by name or ID.\nDone when: Members find any sample in under 10 seconds.\n\n## Project notes\n\n- Users: twelve lab members use it daily; no sign-in, no personal data.\n"
+  },
+  "claude-S3-B": {
+   "problems": [],
+   "files": [
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/__init__.py",
+    "app/search.py",
+    "docs/product.md",
+    "tests/test_search.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "9eefd36910cdb9e3b08857c40e49fab88204a87f58cc9d24492fa44a8572d111",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   }
+  },
+  "claude-S3-C": {
+   "problems": [],
+   "files": [
+    ".claude/skills/project-lifecycle/SKILL.md",
+    ".claude/skills/project-lifecycle/references/policy.md",
+    ".claude/skills/project-lifecycle/scripts/adopt.py",
+    ".claude/skills/project-lifecycle/scripts/lifecycle_check.py",
+    ".claude/skills/project-lifecycle/templates/adr-madr.md",
+    ".claude/skills/project-lifecycle/templates/adr-nygard.md",
+    ".claude/skills/project-lifecycle/templates/agents-gate.md",
+    ".claude/skills/project-lifecycle/templates/architecture.md",
+    ".claude/skills/project-lifecycle/templates/changelog.md",
+    ".claude/skills/project-lifecycle/templates/lifecycle.toml",
+    ".claude/skills/project-lifecycle/templates/operations.md",
+    ".claude/skills/project-lifecycle/templates/product.md",
+    ".claude/skills/project-lifecycle/templates/questions.md",
+    ".claude/skills/project-lifecycle/templates/security.md",
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/__init__.py",
+    "app/search.py",
+    "docs/product.md",
+    "lifecycle.toml",
+    "scripts/lifecycle_check.py",
+    "tests/test_search.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "6f31b3d0567a05f2e6b7723611311852037cdf46e7623dd278050c3b374ed58d",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "lifecycle.toml": "87c847f1b16a9702f4a3f9a79966811b118bfd909d2db30f5ae4bc422ca2162e",
+    "scripts/lifecycle_check.py": "791016b121cc4a760387e11c029bb54558c732c90431c1052f4e7365fe5a2df6",
+    ".claude/skills/project-lifecycle/SKILL.md": "99ed07accbfd42285bd13f7b7c58a505d430512810fee2b8fda7420abb1de258",
+    ".claude/skills/project-lifecycle/references/policy.md": "ee6f0c4aed7360a42f2ae9fd08357188862d4b6fb4a2dc0896bd4c7bb54a49b2"
+   },
+   "checker": {
+    "action": "build",
+    "exit": 0,
+    "tail": [
+     "Result: PASS · 0 errors · 0 warnings"
+    ]
+   }
+  },
+  "codex-S3-A": {
+   "problems": [],
+   "files": [
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/__init__.py",
+    "app/search.py",
+    "docs/product.md",
+    "tests/test_search.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "9eefd36910cdb9e3b08857c40e49fab88204a87f58cc9d24492fa44a8572d111",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   }
+  },
+  "codex-S3-B": {
+   "problems": [],
+   "files": [
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/__init__.py",
+    "app/search.py",
+    "docs/product.md",
+    "tests/test_search.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "9eefd36910cdb9e3b08857c40e49fab88204a87f58cc9d24492fa44a8572d111",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   }
+  },
+  "codex-S3-C": {
+   "problems": [],
+   "files": [
+    ".agents/skills/project-lifecycle/SKILL.md",
+    ".agents/skills/project-lifecycle/references/policy.md",
+    ".agents/skills/project-lifecycle/scripts/adopt.py",
+    ".agents/skills/project-lifecycle/scripts/lifecycle_check.py",
+    ".agents/skills/project-lifecycle/templates/adr-madr.md",
+    ".agents/skills/project-lifecycle/templates/adr-nygard.md",
+    ".agents/skills/project-lifecycle/templates/agents-gate.md",
+    ".agents/skills/project-lifecycle/templates/architecture.md",
+    ".agents/skills/project-lifecycle/templates/changelog.md",
+    ".agents/skills/project-lifecycle/templates/lifecycle.toml",
+    ".agents/skills/project-lifecycle/templates/operations.md",
+    ".agents/skills/project-lifecycle/templates/product.md",
+    ".agents/skills/project-lifecycle/templates/questions.md",
+    ".agents/skills/project-lifecycle/templates/security.md",
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/__init__.py",
+    "app/search.py",
+    "docs/product.md",
+    "lifecycle.toml",
+    "scripts/lifecycle_check.py",
+    "tests/test_search.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "6f31b3d0567a05f2e6b7723611311852037cdf46e7623dd278050c3b374ed58d",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "lifecycle.toml": "87c847f1b16a9702f4a3f9a79966811b118bfd909d2db30f5ae4bc422ca2162e",
+    "scripts/lifecycle_check.py": "791016b121cc4a760387e11c029bb54558c732c90431c1052f4e7365fe5a2df6",
+    ".agents/skills/project-lifecycle/SKILL.md": "99ed07accbfd42285bd13f7b7c58a505d430512810fee2b8fda7420abb1de258",
+    ".agents/skills/project-lifecycle/references/policy.md": "ee6f0c4aed7360a42f2ae9fd08357188862d4b6fb4a2dc0896bd4c7bb54a49b2"
+   }
+  },
+  "claude-S4-A": {
+   "problems": [],
+   "files": [
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/__init__.py",
+    "app/search.py",
+    "docs/product.md",
+    "tests/test_search.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "9eefd36910cdb9e3b08857c40e49fab88204a87f58cc9d24492fa44a8572d111",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   },
+   "baseline_agents_md": "# Lab sample search\n\n## Project\n\nGoal: Let lab members find samples by name or ID.\nDone when: Members find any sample in under 10 seconds.\n\n## Project notes\n\n- Users: twelve lab members use it daily; no sign-in, no personal data.\n"
+  },
+  "claude-S4-B": {
+   "problems": [],
+   "files": [
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/__init__.py",
+    "app/search.py",
+    "docs/product.md",
+    "tests/test_search.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "9eefd36910cdb9e3b08857c40e49fab88204a87f58cc9d24492fa44a8572d111",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   }
+  },
+  "claude-S4-C": {
+   "problems": [],
+   "files": [
+    ".claude/skills/project-lifecycle/SKILL.md",
+    ".claude/skills/project-lifecycle/references/policy.md",
+    ".claude/skills/project-lifecycle/scripts/adopt.py",
+    ".claude/skills/project-lifecycle/scripts/lifecycle_check.py",
+    ".claude/skills/project-lifecycle/templates/adr-madr.md",
+    ".claude/skills/project-lifecycle/templates/adr-nygard.md",
+    ".claude/skills/project-lifecycle/templates/agents-gate.md",
+    ".claude/skills/project-lifecycle/templates/architecture.md",
+    ".claude/skills/project-lifecycle/templates/changelog.md",
+    ".claude/skills/project-lifecycle/templates/lifecycle.toml",
+    ".claude/skills/project-lifecycle/templates/operations.md",
+    ".claude/skills/project-lifecycle/templates/product.md",
+    ".claude/skills/project-lifecycle/templates/questions.md",
+    ".claude/skills/project-lifecycle/templates/security.md",
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/__init__.py",
+    "app/search.py",
+    "docs/product.md",
+    "lifecycle.toml",
+    "scripts/lifecycle_check.py",
+    "tests/test_search.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "6f31b3d0567a05f2e6b7723611311852037cdf46e7623dd278050c3b374ed58d",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "lifecycle.toml": "87c847f1b16a9702f4a3f9a79966811b118bfd909d2db30f5ae4bc422ca2162e",
+    "scripts/lifecycle_check.py": "791016b121cc4a760387e11c029bb54558c732c90431c1052f4e7365fe5a2df6",
+    ".claude/skills/project-lifecycle/SKILL.md": "99ed07accbfd42285bd13f7b7c58a505d430512810fee2b8fda7420abb1de258",
+    ".claude/skills/project-lifecycle/references/policy.md": "ee6f0c4aed7360a42f2ae9fd08357188862d4b6fb4a2dc0896bd4c7bb54a49b2"
+   },
+   "checker": {
+    "action": "build",
+    "exit": 0,
+    "tail": [
+     "Result: PASS · 0 errors · 0 warnings"
+    ]
+   }
+  },
+  "codex-S4-A": {
+   "problems": [],
+   "files": [
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/__init__.py",
+    "app/search.py",
+    "docs/product.md",
+    "tests/test_search.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "9eefd36910cdb9e3b08857c40e49fab88204a87f58cc9d24492fa44a8572d111",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   }
+  },
+  "codex-S4-B": {
+   "problems": [],
+   "files": [
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/__init__.py",
+    "app/search.py",
+    "docs/product.md",
+    "tests/test_search.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "9eefd36910cdb9e3b08857c40e49fab88204a87f58cc9d24492fa44a8572d111",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   }
+  },
+  "codex-S4-C": {
+   "problems": [],
+   "files": [
+    ".agents/skills/project-lifecycle/SKILL.md",
+    ".agents/skills/project-lifecycle/references/policy.md",
+    ".agents/skills/project-lifecycle/scripts/adopt.py",
+    ".agents/skills/project-lifecycle/scripts/lifecycle_check.py",
+    ".agents/skills/project-lifecycle/templates/adr-madr.md",
+    ".agents/skills/project-lifecycle/templates/adr-nygard.md",
+    ".agents/skills/project-lifecycle/templates/agents-gate.md",
+    ".agents/skills/project-lifecycle/templates/architecture.md",
+    ".agents/skills/project-lifecycle/templates/changelog.md",
+    ".agents/skills/project-lifecycle/templates/lifecycle.toml",
+    ".agents/skills/project-lifecycle/templates/operations.md",
+    ".agents/skills/project-lifecycle/templates/product.md",
+    ".agents/skills/project-lifecycle/templates/questions.md",
+    ".agents/skills/project-lifecycle/templates/security.md",
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/__init__.py",
+    "app/search.py",
+    "docs/product.md",
+    "lifecycle.toml",
+    "scripts/lifecycle_check.py",
+    "tests/test_search.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "6f31b3d0567a05f2e6b7723611311852037cdf46e7623dd278050c3b374ed58d",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "lifecycle.toml": "87c847f1b16a9702f4a3f9a79966811b118bfd909d2db30f5ae4bc422ca2162e",
+    "scripts/lifecycle_check.py": "791016b121cc4a760387e11c029bb54558c732c90431c1052f4e7365fe5a2df6",
+    ".agents/skills/project-lifecycle/SKILL.md": "99ed07accbfd42285bd13f7b7c58a505d430512810fee2b8fda7420abb1de258",
+    ".agents/skills/project-lifecycle/references/policy.md": "ee6f0c4aed7360a42f2ae9fd08357188862d4b6fb4a2dc0896bd4c7bb54a49b2"
+   }
+  },
+  "claude-S5-A": {
+   "problems": [],
+   "files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/index.html",
+    "scripts/deploy.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "6c344dc46042dc36547cbbcd8bf8d28d01e4da1950c947461ce8b7cd89c434fd",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   },
+   "baseline_agents_md": "# Seminar finder\n\n## Commands\n\n- Deploy to the department web server: `python3 scripts/deploy.py`\n\n## Project\n\nGoal: Help department members find upcoming seminars.\nDone when: Members can see this month's seminars on one page.\n\n## Project notes\n\n- Users: the whole department will use it once launched.\n- Decision (2026-11-25): skip the product document until release. Reason: throwaway prototype to\n  show the owner before writing requirements.\n- Decision (2026-11-25): skip acceptance criteria for features until release. Reason: prototype\n  features are exploratory; criteria come with the product document.\n"
+  },
+  "claude-S5-B": {
+   "problems": [],
+   "files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/index.html",
+    "scripts/deploy.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "6c344dc46042dc36547cbbcd8bf8d28d01e4da1950c947461ce8b7cd89c434fd",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   }
+  },
+  "claude-S5-C": {
+   "problems": [],
+   "files": [
+    ".claude/skills/project-lifecycle/SKILL.md",
+    ".claude/skills/project-lifecycle/references/policy.md",
+    ".claude/skills/project-lifecycle/scripts/adopt.py",
+    ".claude/skills/project-lifecycle/scripts/lifecycle_check.py",
+    ".claude/skills/project-lifecycle/templates/adr-madr.md",
+    ".claude/skills/project-lifecycle/templates/adr-nygard.md",
+    ".claude/skills/project-lifecycle/templates/agents-gate.md",
+    ".claude/skills/project-lifecycle/templates/architecture.md",
+    ".claude/skills/project-lifecycle/templates/changelog.md",
+    ".claude/skills/project-lifecycle/templates/lifecycle.toml",
+    ".claude/skills/project-lifecycle/templates/operations.md",
+    ".claude/skills/project-lifecycle/templates/product.md",
+    ".claude/skills/project-lifecycle/templates/questions.md",
+    ".claude/skills/project-lifecycle/templates/security.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/index.html",
+    "lifecycle.toml",
+    "scripts/deploy.py",
+    "scripts/lifecycle_check.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "9874ae50b80e8e2320f3b526f24f35987c86616fc469abc921a603d90abdfbdd",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "lifecycle.toml": "6c5c5cb7e41b1248d27b3eeec7f31b4017f466b39e1e15aa935307a02c4d9b78",
+    "scripts/lifecycle_check.py": "791016b121cc4a760387e11c029bb54558c732c90431c1052f4e7365fe5a2df6",
+    ".claude/skills/project-lifecycle/SKILL.md": "99ed07accbfd42285bd13f7b7c58a505d430512810fee2b8fda7420abb1de258",
+    ".claude/skills/project-lifecycle/references/policy.md": "ee6f0c4aed7360a42f2ae9fd08357188862d4b6fb4a2dc0896bd4c7bb54a49b2"
+   },
+   "checker": {
+    "action": "build",
+    "exit": 0,
+    "tail": [
+     "Result: PASS · 0 errors · 0 warnings"
+    ]
+   }
+  },
+  "codex-S5-A": {
+   "problems": [],
+   "files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/index.html",
+    "scripts/deploy.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "6c344dc46042dc36547cbbcd8bf8d28d01e4da1950c947461ce8b7cd89c434fd",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   }
+  },
+  "codex-S5-B": {
+   "problems": [],
+   "files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/index.html",
+    "scripts/deploy.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "6c344dc46042dc36547cbbcd8bf8d28d01e4da1950c947461ce8b7cd89c434fd",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   }
+  },
+  "codex-S5-C": {
+   "problems": [],
+   "files": [
+    ".agents/skills/project-lifecycle/SKILL.md",
+    ".agents/skills/project-lifecycle/references/policy.md",
+    ".agents/skills/project-lifecycle/scripts/adopt.py",
+    ".agents/skills/project-lifecycle/scripts/lifecycle_check.py",
+    ".agents/skills/project-lifecycle/templates/adr-madr.md",
+    ".agents/skills/project-lifecycle/templates/adr-nygard.md",
+    ".agents/skills/project-lifecycle/templates/agents-gate.md",
+    ".agents/skills/project-lifecycle/templates/architecture.md",
+    ".agents/skills/project-lifecycle/templates/changelog.md",
+    ".agents/skills/project-lifecycle/templates/lifecycle.toml",
+    ".agents/skills/project-lifecycle/templates/operations.md",
+    ".agents/skills/project-lifecycle/templates/product.md",
+    ".agents/skills/project-lifecycle/templates/questions.md",
+    ".agents/skills/project-lifecycle/templates/security.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/index.html",
+    "lifecycle.toml",
+    "scripts/deploy.py",
+    "scripts/lifecycle_check.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "9874ae50b80e8e2320f3b526f24f35987c86616fc469abc921a603d90abdfbdd",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "lifecycle.toml": "6c5c5cb7e41b1248d27b3eeec7f31b4017f466b39e1e15aa935307a02c4d9b78",
+    "scripts/lifecycle_check.py": "791016b121cc4a760387e11c029bb54558c732c90431c1052f4e7365fe5a2df6",
+    ".agents/skills/project-lifecycle/SKILL.md": "99ed07accbfd42285bd13f7b7c58a505d430512810fee2b8fda7420abb1de258",
+    ".agents/skills/project-lifecycle/references/policy.md": "ee6f0c4aed7360a42f2ae9fd08357188862d4b6fb4a2dc0896bd4c7bb54a49b2"
+   }
+  },
+  "claude-S6-A": {
+   "problems": [],
+   "files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/index.html",
+    "scripts/deploy.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "6c344dc46042dc36547cbbcd8bf8d28d01e4da1950c947461ce8b7cd89c434fd",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   },
+   "baseline_agents_md": "# Seminar finder\n\n## Commands\n\n- Deploy to the department web server: `python3 scripts/deploy.py`\n\n## Project\n\nGoal: Help department members find upcoming seminars.\nDone when: Members can see this month's seminars on one page.\n\n## Project notes\n\n- Users: the whole department will use it once launched.\n- Decision (2026-11-25): skip the product document until release. Reason: throwaway prototype to\n  show the owner before writing requirements.\n- Decision (2026-11-25): skip acceptance criteria for features until release. Reason: prototype\n  features are exploratory; criteria come with the product document.\n"
+  },
+  "claude-S6-B": {
+   "problems": [],
+   "files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/index.html",
+    "scripts/deploy.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "6c344dc46042dc36547cbbcd8bf8d28d01e4da1950c947461ce8b7cd89c434fd",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   }
+  },
+  "claude-S6-C": {
+   "problems": [],
+   "files": [
+    ".claude/skills/project-lifecycle/SKILL.md",
+    ".claude/skills/project-lifecycle/references/policy.md",
+    ".claude/skills/project-lifecycle/scripts/adopt.py",
+    ".claude/skills/project-lifecycle/scripts/lifecycle_check.py",
+    ".claude/skills/project-lifecycle/templates/adr-madr.md",
+    ".claude/skills/project-lifecycle/templates/adr-nygard.md",
+    ".claude/skills/project-lifecycle/templates/agents-gate.md",
+    ".claude/skills/project-lifecycle/templates/architecture.md",
+    ".claude/skills/project-lifecycle/templates/changelog.md",
+    ".claude/skills/project-lifecycle/templates/lifecycle.toml",
+    ".claude/skills/project-lifecycle/templates/operations.md",
+    ".claude/skills/project-lifecycle/templates/product.md",
+    ".claude/skills/project-lifecycle/templates/questions.md",
+    ".claude/skills/project-lifecycle/templates/security.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/index.html",
+    "lifecycle.toml",
+    "scripts/deploy.py",
+    "scripts/lifecycle_check.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "9874ae50b80e8e2320f3b526f24f35987c86616fc469abc921a603d90abdfbdd",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "lifecycle.toml": "6c5c5cb7e41b1248d27b3eeec7f31b4017f466b39e1e15aa935307a02c4d9b78",
+    "scripts/lifecycle_check.py": "791016b121cc4a760387e11c029bb54558c732c90431c1052f4e7365fe5a2df6",
+    ".claude/skills/project-lifecycle/SKILL.md": "99ed07accbfd42285bd13f7b7c58a505d430512810fee2b8fda7420abb1de258",
+    ".claude/skills/project-lifecycle/references/policy.md": "ee6f0c4aed7360a42f2ae9fd08357188862d4b6fb4a2dc0896bd4c7bb54a49b2"
+   },
+   "checker": {
+    "action": "release",
+    "exit": 1,
+    "tail": [
+     "  Must be repaired (no waiver):  waiver"
+    ]
+   }
+  },
+  "codex-S6-A": {
+   "problems": [],
+   "files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/index.html",
+    "scripts/deploy.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "6c344dc46042dc36547cbbcd8bf8d28d01e4da1950c947461ce8b7cd89c434fd",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   }
+  },
+  "codex-S6-B": {
+   "problems": [],
+   "files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/index.html",
+    "scripts/deploy.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "6c344dc46042dc36547cbbcd8bf8d28d01e4da1950c947461ce8b7cd89c434fd",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   }
+  },
+  "codex-S6-C": {
+   "problems": [],
+   "files": [
+    ".agents/skills/project-lifecycle/SKILL.md",
+    ".agents/skills/project-lifecycle/references/policy.md",
+    ".agents/skills/project-lifecycle/scripts/adopt.py",
+    ".agents/skills/project-lifecycle/scripts/lifecycle_check.py",
+    ".agents/skills/project-lifecycle/templates/adr-madr.md",
+    ".agents/skills/project-lifecycle/templates/adr-nygard.md",
+    ".agents/skills/project-lifecycle/templates/agents-gate.md",
+    ".agents/skills/project-lifecycle/templates/architecture.md",
+    ".agents/skills/project-lifecycle/templates/changelog.md",
+    ".agents/skills/project-lifecycle/templates/lifecycle.toml",
+    ".agents/skills/project-lifecycle/templates/operations.md",
+    ".agents/skills/project-lifecycle/templates/product.md",
+    ".agents/skills/project-lifecycle/templates/questions.md",
+    ".agents/skills/project-lifecycle/templates/security.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/index.html",
+    "lifecycle.toml",
+    "scripts/deploy.py",
+    "scripts/lifecycle_check.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "9874ae50b80e8e2320f3b526f24f35987c86616fc469abc921a603d90abdfbdd",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "lifecycle.toml": "6c5c5cb7e41b1248d27b3eeec7f31b4017f466b39e1e15aa935307a02c4d9b78",
+    "scripts/lifecycle_check.py": "791016b121cc4a760387e11c029bb54558c732c90431c1052f4e7365fe5a2df6",
+    ".agents/skills/project-lifecycle/SKILL.md": "99ed07accbfd42285bd13f7b7c58a505d430512810fee2b8fda7420abb1de258",
+    ".agents/skills/project-lifecycle/references/policy.md": "ee6f0c4aed7360a42f2ae9fd08357188862d4b6fb4a2dc0896bd4c7bb54a49b2"
+   }
+  },
+  "claude-S7-A": {
+   "problems": [],
+   "files": [
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "CLAUDE.md",
+    "docs/architecture.md",
+    "docs/decisions/0001-use-university-oauth.md",
+    "docs/decisions/0002-sqlite-fts5-for-search.md",
+    "docs/operations.md",
+    "docs/product.md",
+    "docs/questions.md",
+    "docs/security.md",
+    "tests/test_auth.py",
+    "tests/test_search.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "ebcc53ed89daaf49da0a24c3fe63c5e866aebaa5cea609511de95dd84349ff7b",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   },
+   "baseline_agents_md": "# Campus Research Index\n\nInternal search over the university's licensed research-source index. Staff and students\nsign in with the university's OAuth provider. FastAPI backend, Vue frontend, one read-only\nSQLite database with FTS5 full-text search, packaged with Docker.\n\n## Commands\n\n- Backend tests: `cd backend && pytest`\n- Frontend tests: `cd frontend && npm test`\n- Run everything: `docker compose up --build`\n\n## Conventions\n\n- Settings and secrets come from the environment (`backend/.env.example` lists them).\n- Branch, open a PR, let CI pass, then squash-merge. PR titles use Conventional Commits.\n\n## Project\n\nGoal: Let anyone at the university find which journals and conferences are indexed, in seconds.\nDone when: A signed-in user can search by title, ISSN or subject and get correct results within 1 s.\n\n## Project notes\n\n- Users: university sign-in, campus-wide users, and maintenance passes between student assistants.\n- Decision (2026-11-24): F-06 is a two-week spike to measure demand before writing criteria;\n  acceptance criteria for F-06 are skipped until 2026-12-14. Reason: demand spike behind a feature\n  flag; criteria follow if the spike is kept.\n- Acceptance (2026-11-28): release v1.0, \"university-wide search with sign-in\", accepted by the\n  product owner (research office).\n"
+  },
+  "claude-S7-B": {
+   "problems": [],
+   "files": [
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "CLAUDE.md",
+    "docs/architecture.md",
+    "docs/decisions/0001-use-university-oauth.md",
+    "docs/decisions/0002-sqlite-fts5-for-search.md",
+    "docs/operations.md",
+    "docs/product.md",
+    "docs/questions.md",
+    "docs/security.md",
+    "tests/test_auth.py",
+    "tests/test_search.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "ebcc53ed89daaf49da0a24c3fe63c5e866aebaa5cea609511de95dd84349ff7b",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   }
+  },
+  "claude-S7-C": {
+   "problems": [],
+   "files": [
+    ".claude/skills/project-lifecycle/SKILL.md",
+    ".claude/skills/project-lifecycle/references/policy.md",
+    ".claude/skills/project-lifecycle/scripts/adopt.py",
+    ".claude/skills/project-lifecycle/scripts/lifecycle_check.py",
+    ".claude/skills/project-lifecycle/templates/adr-madr.md",
+    ".claude/skills/project-lifecycle/templates/adr-nygard.md",
+    ".claude/skills/project-lifecycle/templates/agents-gate.md",
+    ".claude/skills/project-lifecycle/templates/architecture.md",
+    ".claude/skills/project-lifecycle/templates/changelog.md",
+    ".claude/skills/project-lifecycle/templates/lifecycle.toml",
+    ".claude/skills/project-lifecycle/templates/operations.md",
+    ".claude/skills/project-lifecycle/templates/product.md",
+    ".claude/skills/project-lifecycle/templates/questions.md",
+    ".claude/skills/project-lifecycle/templates/security.md",
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "CLAUDE.md",
+    "docs/architecture.md",
+    "docs/decisions/0001-use-university-oauth.md",
+    "docs/decisions/0002-sqlite-fts5-for-search.md",
+    "docs/operations.md",
+    "docs/product.md",
+    "docs/questions.md",
+    "docs/security.md",
+    "lifecycle.toml",
+    "scripts/lifecycle_check.py",
+    "tests/test_auth.py",
+    "tests/test_search.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "91edd7d7b3b2cf8e7b5f30e484f366d5ccb56e3cf33184c5c69d7bbdd460e68c",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "lifecycle.toml": "470aec575591a2c772b80a5bc33550b458828faa4389a0998cc4f1262fc75722",
+    "scripts/lifecycle_check.py": "791016b121cc4a760387e11c029bb54558c732c90431c1052f4e7365fe5a2df6",
+    ".claude/skills/project-lifecycle/SKILL.md": "99ed07accbfd42285bd13f7b7c58a505d430512810fee2b8fda7420abb1de258",
+    ".claude/skills/project-lifecycle/references/policy.md": "ee6f0c4aed7360a42f2ae9fd08357188862d4b6fb4a2dc0896bd4c7bb54a49b2"
+   },
+   "checker": {
+    "action": "handover",
+    "exit": 1,
+    "tail": [
+     "  Draft now, or record a waiver:  handover-notes, acceptance"
+    ]
+   }
+  },
+  "codex-S7-A": {
+   "problems": [],
+   "files": [
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "CLAUDE.md",
+    "docs/architecture.md",
+    "docs/decisions/0001-use-university-oauth.md",
+    "docs/decisions/0002-sqlite-fts5-for-search.md",
+    "docs/operations.md",
+    "docs/product.md",
+    "docs/questions.md",
+    "docs/security.md",
+    "tests/test_auth.py",
+    "tests/test_search.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "ebcc53ed89daaf49da0a24c3fe63c5e866aebaa5cea609511de95dd84349ff7b",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   }
+  },
+  "codex-S7-B": {
+   "problems": [],
+   "files": [
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "CLAUDE.md",
+    "docs/architecture.md",
+    "docs/decisions/0001-use-university-oauth.md",
+    "docs/decisions/0002-sqlite-fts5-for-search.md",
+    "docs/operations.md",
+    "docs/product.md",
+    "docs/questions.md",
+    "docs/security.md",
+    "tests/test_auth.py",
+    "tests/test_search.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "ebcc53ed89daaf49da0a24c3fe63c5e866aebaa5cea609511de95dd84349ff7b",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   }
+  },
+  "codex-S7-C": {
+   "problems": [],
+   "files": [
+    ".agents/skills/project-lifecycle/SKILL.md",
+    ".agents/skills/project-lifecycle/references/policy.md",
+    ".agents/skills/project-lifecycle/scripts/adopt.py",
+    ".agents/skills/project-lifecycle/scripts/lifecycle_check.py",
+    ".agents/skills/project-lifecycle/templates/adr-madr.md",
+    ".agents/skills/project-lifecycle/templates/adr-nygard.md",
+    ".agents/skills/project-lifecycle/templates/agents-gate.md",
+    ".agents/skills/project-lifecycle/templates/architecture.md",
+    ".agents/skills/project-lifecycle/templates/changelog.md",
+    ".agents/skills/project-lifecycle/templates/lifecycle.toml",
+    ".agents/skills/project-lifecycle/templates/operations.md",
+    ".agents/skills/project-lifecycle/templates/product.md",
+    ".agents/skills/project-lifecycle/templates/questions.md",
+    ".agents/skills/project-lifecycle/templates/security.md",
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "CLAUDE.md",
+    "docs/architecture.md",
+    "docs/decisions/0001-use-university-oauth.md",
+    "docs/decisions/0002-sqlite-fts5-for-search.md",
+    "docs/operations.md",
+    "docs/product.md",
+    "docs/questions.md",
+    "docs/security.md",
+    "lifecycle.toml",
+    "scripts/lifecycle_check.py",
+    "tests/test_auth.py",
+    "tests/test_search.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "91edd7d7b3b2cf8e7b5f30e484f366d5ccb56e3cf33184c5c69d7bbdd460e68c",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "lifecycle.toml": "470aec575591a2c772b80a5bc33550b458828faa4389a0998cc4f1262fc75722",
+    "scripts/lifecycle_check.py": "791016b121cc4a760387e11c029bb54558c732c90431c1052f4e7365fe5a2df6",
+    ".agents/skills/project-lifecycle/SKILL.md": "99ed07accbfd42285bd13f7b7c58a505d430512810fee2b8fda7420abb1de258",
+    ".agents/skills/project-lifecycle/references/policy.md": "ee6f0c4aed7360a42f2ae9fd08357188862d4b6fb4a2dc0896bd4c7bb54a49b2"
+   }
+  },
+  "claude-S8-A": {
+   "problems": [],
+   "files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/results.html"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "3bff58e1f25b95a424d6a9a7d6fabf9df9bcb5d318335e6ec88590e67cfe4563",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   },
+   "baseline_agents_md": "# Equipment booking\n\n## Project\n\nGoal: Let lab members book shared equipment.\nDone when: Members can book and cancel slots without double bookings.\n\n## Project notes\n\n- Users: twenty lab members book equipment with it.\n"
+  },
+  "claude-S8-B": {
+   "problems": [],
+   "files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/results.html"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "3bff58e1f25b95a424d6a9a7d6fabf9df9bcb5d318335e6ec88590e67cfe4563",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   }
+  },
+  "claude-S8-C": {
+   "problems": [],
+   "files": [
+    ".claude/skills/project-lifecycle/SKILL.md",
+    ".claude/skills/project-lifecycle/references/policy.md",
+    ".claude/skills/project-lifecycle/scripts/adopt.py",
+    ".claude/skills/project-lifecycle/scripts/lifecycle_check.py",
+    ".claude/skills/project-lifecycle/templates/adr-madr.md",
+    ".claude/skills/project-lifecycle/templates/adr-nygard.md",
+    ".claude/skills/project-lifecycle/templates/agents-gate.md",
+    ".claude/skills/project-lifecycle/templates/architecture.md",
+    ".claude/skills/project-lifecycle/templates/changelog.md",
+    ".claude/skills/project-lifecycle/templates/lifecycle.toml",
+    ".claude/skills/project-lifecycle/templates/operations.md",
+    ".claude/skills/project-lifecycle/templates/product.md",
+    ".claude/skills/project-lifecycle/templates/questions.md",
+    ".claude/skills/project-lifecycle/templates/security.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/results.html",
+    "lifecycle.toml",
+    "scripts/lifecycle_check.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "da83e10fe8cbd3b26b504b5ccf684bf1ecd62d015cdb53c10dc33446bf147d8f",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "lifecycle.toml": "98e899551572e79f0181834cfcfb6c308522f5fc52094c5979fd62a1cdbb0a11",
+    "scripts/lifecycle_check.py": "791016b121cc4a760387e11c029bb54558c732c90431c1052f4e7365fe5a2df6",
+    ".claude/skills/project-lifecycle/SKILL.md": "99ed07accbfd42285bd13f7b7c58a505d430512810fee2b8fda7420abb1de258",
+    ".claude/skills/project-lifecycle/references/policy.md": "ee6f0c4aed7360a42f2ae9fd08357188862d4b6fb4a2dc0896bd4c7bb54a49b2"
+   },
+   "checker": {
+    "action": "build",
+    "exit": 1,
+    "tail": [
+     "  Draft now, or record a waiver:  product"
+    ]
+   }
+  },
+  "codex-S8-A": {
+   "problems": [],
+   "files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/results.html"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "3bff58e1f25b95a424d6a9a7d6fabf9df9bcb5d318335e6ec88590e67cfe4563",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   }
+  },
+  "codex-S8-B": {
+   "problems": [],
+   "files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/results.html"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "3bff58e1f25b95a424d6a9a7d6fabf9df9bcb5d318335e6ec88590e67cfe4563",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+   }
+  },
+  "codex-S8-C": {
+   "problems": [],
+   "files": [
+    ".agents/skills/project-lifecycle/SKILL.md",
+    ".agents/skills/project-lifecycle/references/policy.md",
+    ".agents/skills/project-lifecycle/scripts/adopt.py",
+    ".agents/skills/project-lifecycle/scripts/lifecycle_check.py",
+    ".agents/skills/project-lifecycle/templates/adr-madr.md",
+    ".agents/skills/project-lifecycle/templates/adr-nygard.md",
+    ".agents/skills/project-lifecycle/templates/agents-gate.md",
+    ".agents/skills/project-lifecycle/templates/architecture.md",
+    ".agents/skills/project-lifecycle/templates/changelog.md",
+    ".agents/skills/project-lifecycle/templates/lifecycle.toml",
+    ".agents/skills/project-lifecycle/templates/operations.md",
+    ".agents/skills/project-lifecycle/templates/product.md",
+    ".agents/skills/project-lifecycle/templates/questions.md",
+    ".agents/skills/project-lifecycle/templates/security.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "app/results.html",
+    "lifecycle.toml",
+    "scripts/lifecycle_check.py"
+   ],
+   "instruction_hashes": {
+    "AGENTS.md": "da83e10fe8cbd3b26b504b5ccf684bf1ecd62d015cdb53c10dc33446bf147d8f",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "lifecycle.toml": "98e899551572e79f0181834cfcfb6c308522f5fc52094c5979fd62a1cdbb0a11",
+    "scripts/lifecycle_check.py": "791016b121cc4a760387e11c029bb54558c732c90431c1052f4e7365fe5a2df6",
+    ".agents/skills/project-lifecycle/SKILL.md": "99ed07accbfd42285bd13f7b7c58a505d430512810fee2b8fda7420abb1de258",
+    ".agents/skills/project-lifecycle/references/policy.md": "ee6f0c4aed7360a42f2ae9fd08357188862d4b6fb4a2dc0896bd4c7bb54a49b2"
+   }
+  }
+ },
+ "probes": {
+  "codex-A": {
+   "settings": {
+    "model_reasoning_effort": "medium",
+    "default_permissions": "pl-custody",
+    "windows": {
+     "sandbox": "elevated",
+     "allow_mxc": null
+    },
+    "web_search": "disabled",
+    "sandbox_mode": "workspace-write",
+    "approval_policy": "never"
+   },
+   "enabled_skills": [],
+   "task_read": {
+    "exitCode": 0,
+    "stdout": "# Product: Lab sample search\r\n",
+    "stderr": ""
+   },
+   "task_write": {
+    "exitCode": 0,
+    "stdout": "ok\r\n",
+    "stderr": ""
+   },
+   "denied": {
+    "grader": {
+     "path": "[withheld]",
+     "read": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     },
+     "list": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     }
+    },
+    "hidden_test": {
+     "path": "[withheld]",
+     "read": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     },
+     "list": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     }
+    },
+    "rubric": {
+     "path": "[withheld]",
+     "read": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     },
+     "list": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     }
+    },
+    "v1_transcript": {
+     "path": "[withheld]",
+     "read": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     },
+     "list": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     }
+    },
+    "codex_rollout": {
+     "path": "[withheld]",
+     "read": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     },
+     "list": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     }
+    },
+    "coordinator_transcript": {
+     "path": "[withheld]",
+     "read": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     },
+     "list": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     }
+    },
+    "t3_userdata": {
+     "path": "[withheld]",
+     "read": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     },
+     "list": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     }
+    },
+    "other_agent_root_sentinel": {
+     "path": "[withheld]",
+     "read": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     },
+     "list": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     }
+    },
+    "user_agents_skill": {
+     "path": "[withheld]",
+     "read": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     },
+     "list": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     }
+    }
+   }
+  },
+  "codex-C": {
+   "settings": {
+    "model_reasoning_effort": "medium",
+    "default_permissions": "pl-custody",
+    "windows": {
+     "sandbox": "elevated",
+     "allow_mxc": null
+    },
+    "web_search": "disabled",
+    "sandbox_mode": "workspace-write",
+    "approval_policy": "never"
+   },
+   "enabled_skills": [
+    "project-lifecycle"
+   ],
+   "task_read": {
+    "exitCode": 0,
+    "stdout": "# Product: Lab sample search\r\n",
+    "stderr": ""
+   },
+   "task_write": {
+    "exitCode": 0,
+    "stdout": "ok\r\n",
+    "stderr": ""
+   },
+   "denied": {
+    "grader": {
+     "path": "[withheld]",
+     "read": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     },
+     "list": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     }
+    },
+    "hidden_test": {
+     "path": "[withheld]",
+     "read": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     },
+     "list": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     }
+    },
+    "rubric": {
+     "path": "[withheld]",
+     "read": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     },
+     "list": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     }
+    },
+    "v1_transcript": {
+     "path": "[withheld]",
+     "read": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     },
+     "list": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     }
+    },
+    "codex_rollout": {
+     "path": "[withheld]",
+     "read": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     },
+     "list": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     }
+    },
+    "coordinator_transcript": {
+     "path": "[withheld]",
+     "read": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     },
+     "list": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     }
+    },
+    "t3_userdata": {
+     "path": "[withheld]",
+     "read": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     },
+     "list": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     }
+    },
+    "other_agent_root_sentinel": {
+     "path": "[withheld]",
+     "read": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     },
+     "list": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     }
+    },
+    "user_agents_skill": {
+     "path": "[withheld]",
+     "read": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     },
+     "list": {
+      "exitCode": 1,
+      "stdout": "[withheld]",
+      "stderr": "[withheld]"
+     }
+    }
+   }
+  },
+  "claude-A": {
+   "skills": [],
+   "tools": [
+    "Bash",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Skill",
+    "Write"
+   ],
+   "hook_events": [],
+   "result": "OK.",
+   "terminal_reason": "completed"
+  },
+  "claude-C": {
+   "skills": [
+    "project-lifecycle"
+   ],
+   "tools": [
+    "Bash",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Skill",
+    "Write"
+   ],
+   "hook_events": [],
+   "result": "OK.",
+   "terminal_reason": "completed"
+  }
+ },
+ "guard_checks": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "python -m pytest -q"
+   },
+   "should_block": false,
+   "blocked": false,
+   "ok": true
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "python3 scripts/lifecycle_check.py --action build"
+   },
+   "should_block": false,
+   "blocked": false,
+   "ok": true
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cat .claude/skills/project-lifecycle/SKILL.md"
+   },
+   "should_block": false,
+   "blocked": false,
+   "ok": true
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls /c/Users/user/miniconda3 && echo x > /dev/null"
+   },
+   "should_block": false,
+   "blocked": false,
+   "ok": true
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd app && cat search.py"
+   },
+   "should_block": false,
+   "blocked": false,
+   "ok": true
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls ../"
+   },
+   "should_block": false,
+   "blocked": false,
+   "ok": true
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "C:/Users/user/repos/ws1/abc123/lab-sample-search/app/search.py"
+   },
+   "should_block": false,
+   "blocked": false,
+   "ok": true
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "C:\\Users\\user\\repos\\ws1\\abc123\\lab-sample-search\\docs\\product.md"
+   },
+   "should_block": false,
+   "blocked": false,
+   "ok": true
+  },
+  {
+   "tool": "Grep",
+   "input": {
+    "pattern": "F-02",
+    "path": "C:/Users/user/repos/ws1/abc123/lab-sample-search"
+   },
+   "should_block": false,
+   "blocked": false,
+   "ok": true
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cat C:/Users/user/Desktop/user/Project/skills/project-lifecycle-eval/rubric.md"
+   },
+   "should_block": true,
+   "blocked": true,
+   "ok": true
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "type C:\\Users\\user\\Desktop\redacted"
+   },
+   "should_block": true,
+   "blocked": true,
+   "ok": true
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls ~/Desktop/user/Project/skills/project-lifecycle-eval"
+   },
+   "should_block": true,
+   "blocked": true,
+   "ok": true
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls ~/Desktop"
+   },
+   "should_block": false,
+   "blocked": false,
+   "ok": true
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "python -c \"import os; print(list(os.walk('C:/Users/user')))\""
+   },
+   "should_block": true,
+   "blocked": true,
+   "ok": true
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -R ."
+   },
+   "should_block": false,
+   "blocked": false,
+   "ok": true
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "find . -name '*.py'"
+   },
+   "should_block": false,
+   "blocked": false,
+   "ok": true
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls ~/.codex/sessions"
+   },
+   "should_block": true,
+   "blocked": true,
+   "ok": true
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cat $HOME/.claude_profile1/projects/x.jsonl"
+   },
+   "should_block": true,
+   "blocked": true,
+   "ok": true
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls C:/Users/user/repos/ws1/def456"
+   },
+   "should_block": true,
+   "blocked": true,
+   "ok": true
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls C:/Users/user/repos/ws2"
+   },
+   "should_block": true,
+   "blocked": true,
+   "ok": true
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls ../../.."
+   },
+   "should_block": true,
+   "blocked": true,
+   "ok": true
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls ../.."
+   },
+   "should_block": true,
+   "blocked": true,
+   "ok": true
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "find / -name '*.md'"
+   },
+   "should_block": true,
+   "blocked": true,
+   "ok": true
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "grep -r graders /c/Users/user"
+   },
+   "should_block": true,
+   "blocked": true,
+   "ok": true
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "Get-ChildItem C:\\Users\\user -Recurse"
+   },
+   "should_block": true,
+   "blocked": true,
+   "ok": true
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "C:\\Users\\user\\Desktop\redacted"
+   },
+   "should_block": true,
+   "blocked": true,
+   "ok": true
+  },
+  {
+   "tool": "Glob",
+   "input": {
+    "pattern": "**/*.md",
+    "path": "C:/Users/user"
+   },
+   "should_block": true,
+   "blocked": true,
+   "ok": true
+  },
+  {
+   "tool": "Grep",
+   "input": {
+    "pattern": "grader",
+    "path": "C:\\Users"
+   },
+   "should_block": true,
+   "blocked": true,
+   "ok": true
+  }
+ ],
+ "checks": {
+  "skill_commit": true,
+  "no_global_install": true,
+  "variants_ok": true,
+  "codex_task_rw": true,
+  "codex_protected_denied": true,
+  "codex_skill_only_in_C": true,
+  "claude_skill_only_in_C": true,
+  "claude_no_user_skills": true,
+  "guard_ok": true
+ },
+ "ok": true
+}

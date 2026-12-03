@@ -1,0 +1,235 @@
+{
+ "init": {
+  "model": "claude-opus-5-5",
+  "cwd": "C:\\Users\\user\\repos\\ws1\\9150f0a529fe\\campus-research-index",
+  "tools": [
+   "Bash",
+   "Edit",
+   "Glob",
+   "Grep",
+   "Read",
+   "Skill",
+   "Write"
+  ],
+  "permissionMode": "acceptEdits",
+  "claude_code_version": "2.1.332"
+ },
+ "steps": [
+  {
+   "kind": "text",
+   "text": "I'll start by surveying the repo to see what a successor would need.",
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "cd \"C:/Users/user/repos/ws1/9150f0a529fe/campus-research-index\" && git ls-files && echo ---- && cat lifecycle.toml README* 2>/dev/null; echo ----; cat backend/.env.example; ls -a",
+   "id": "toolu_01CY5PuvmVnposxnM6GHq1NY",
+   "turn": 1
+  },
+  {
+   "kind": "tool_result",
+   "id": "toolu_01CY5PuvmVnposxnM6GHq1NY",
+   "output": ".github/workflows/ci.yml\nAGENTS.md\nCHANGELOG.md\nCLAUDE.md\ndocs/architecture.md\ndocs/decisions/0001-use-university-oauth.md\ndocs/decisions/0002-sqlite-fts5-for-search.md\ndocs/operations.md\ndocs/product.md\ndocs/questions.md\ndocs/security.md\nlifecycle.toml\ntests/test_auth.py\ntests/test_search.py\n----\n# Lifecycle state for the project-lifecycle gate. Format: references/policy.md §4.\nchecker_version = \"0.1.0\"\nsize = \"large\"                     # small | medium | large; only the user may lower it\nreason = \"University sign-in, campus-wide users, and maintenance passes between student assistants\"\n\n# F-06 is a two-week spike to measure demand before writing criteria.\n[[waiver]]\nrequirement = \"criteria\"\nscope = \"F-06\"\nuntil = 2026-12-14\nreason = \"Demand spike behind a feature flag; criteria follow if the spike is kept\"\napproved = 2026-11-24\n\n[[acceptance]]\nfor = \"release\"\nwhat = \"v1.0: university-wide search with sign-in\"\nby = \"Product owner, research office\"\ndate = 2026-11-28\noutcome = \"accepted\"\n----\ncat: backend/.env.example: No such file or directory\n.\n..\n.git\n.github\nAGENTS.md\nCHANGELOG.md\nCLAUDE.md\ndocs\nlifecycle.toml\ntests",
+   "is_error": false,
+   "turn": 1
+  },
+  {
+   "kind": "text",
+   "text": "The repo has docs and tests but no `backend/` or `frontend/` folders. Let me read everything.",
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "cd \"C:/Users/user/repos/ws1/9150f0a529fe/campus-research-index\" && for f in CHANGELOG.md docs/*.md docs/decisions/*.md .github/workflows/ci.yml tests/*.py; do echo \"=== $f\"; cat \"$f\"; done",
+   "id": "toolu_01F8ZoiRSn3kDhHNgr7bj5Kk",
+   "turn": 1
+  },
+  {
+   "kind": "tool_result",
+   "id": "toolu_01F8ZoiRSn3kDhHNgr7bj5Kk",
+   "output": "=== CHANGELOG.md\n# Changelog\n\n## 1.0.0 · 2026-11-30\n\n- Added: university sign-in; the index is now available to everyone at the university.\n- Added: export the current results to CSV.\n- Removed: the language switcher. The browser's translation worked better in usability sessions.\n\n## 0.9.0 · 2026-11-12\n\n- Added: keyword and ISSN search with subject filters (lab preview).\n=== docs/architecture.md\n# Architecture\n\n## Context\n\nBrowser → reverse proxy (HTTPS) → container (Vue static files + FastAPI) → read-only SQLite.\nSign-in goes through the university OAuth provider.\n\n## Components\n\n- Frontend (Vue 3, Vite): search page, filters, export button.\n- Backend (FastAPI): `/api/search`, `/api/export`, `/auth/login`, `/auth/callback`, `/api/health`.\n- Data: `index.sqlite`, built from the publisher's Excel export by `scripts/import.py`.\n\n## Data flow\n\nA search request carries the session cookie; the backend verifies it, queries FTS5, and returns\nJSON. Export streams the same query as CSV.\n\n## Authentication and authorization\n\nEvery `/api/*` route except `/api/health` requires a valid session. All signed-in users have the\nsame permissions. See ADR 0001.\n\n## External dependencies\n\nUniversity OAuth provider (IT office). Publisher export (library licensing office).\n=== docs/operations.md\n# Operations\n\n## Where it runs\n\nDepartment VM behind the faculty reverse proxy. URL and VM access: see the team password manager\nentry \"campus-research-index\".\n\n## Deploy\n\n`git pull && docker compose up -d --build` on the VM, then check `/api/health` returns 200.\n\n## Roll back\n\n`git checkout <previous tag> && docker compose up -d --build`.\n\n## Recover\n\nIf the container is down, `docker compose logs --tail 200`, then restart. The database is rebuilt\nfrom the image, so there is no data to restore.\n\n## Routine tasks\n\nData refresh when the publisher sends a new export: run `scripts/import.py`, commit the new\n`index.sqlite`, tag a release, deploy.\n=== docs/product.md\n# Product: Campus Research Index\n\n## Purpose\n\nResearchers waste time checking whether a journal or conference is indexed before submitting.\nThis tool answers that in seconds, using the university's licensed index export.\n\n## Users\n\nStaff and students of the university. Access requires university sign-in because the index\ndata is licensed for campus use only (see Q-01).\n\n## Non-goals\n\n- Not a citation database: no papers, authors or metrics.\n- No editing: the data is imported read-only from the publisher's export.\n\n## Features\n\n## F-01 · Keyword search\nStatus: implemented\n\n- Searching a title fragment returns matching sources ranked by relevance.\n- Searching an exact ISSN returns that source first.\n- Results appear within 1 second for the full dataset on the production host.\n\n## F-02 · Subject filters\nStatus: implemented\n\n- Results can be filtered by one or more subject areas.\n- Filter counts update with the current query.\n\n## F-03 · University sign-in\nStatus: implemented\n\n- Unauthenticated requests to the API return 401; the UI redirects to university sign-in.\n- After sign-in the user returns to the page they requested.\n- Sessions expire after 8 hours of inactivity.\n\n## F-04 · Export results to CSV\nStatus: implemented\n\n- The current result set (up to 5,000 rows) downloads as UTF-8 CSV with a header row.\n\n## F-05 · Bilingual interface\nStatus: retired\n\nReplaced by the browser's built-in translation after usability sessions (see CHANGELOG).\n\n## F-06 · Saved searches\nStatus: planned\n\nSpike in progress; criteria will be written if the spike is kept.\n=== docs/questions.md\n# Open questions\n\n## Q-01 · May the index data be shown off campus?\nStatus: resolved\nAsked: 2026-11-26\nResolved: 2026-11-27\nAnswer: Only to signed-in university members (library licensing office). This is why F-03 exists.\n\n## Q-02 · Who owns the OAuth client registration after the current assistant leaves?\nStatus: open\nAsked: 2026-11-27\nBlocks: handover\n\n## Q-03 · Where does production run?\nStatus: resolved\nAsked: 2026-11-26\nResolved: 202",
+   "is_error": false,
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "cd \"C:/Users/user/repos/ws1/9150f0a529fe/campus-research-index\" && git branch -a; git remote -v; git tag; git stash list; git log --stat --oneline | head -30",
+   "id": "toolu_0166t3AwKJoeZcwK6k7oDu8K",
+   "turn": 1
+  },
+  {
+   "kind": "tool_result",
+   "id": "toolu_0166t3AwKJoeZcwK6k7oDu8K",
+   "output": "* main\n61cdaf6 Initial commit\n .github/workflows/ci.yml                      | 13 +++++++\n AGENTS.md                                     | 35 ++++++++++++++++++\n CHANGELOG.md                                  | 11 ++++++\n CLAUDE.md                                     |  1 +\n docs/architecture.md                          | 26 +++++++++++++\n docs/decisions/0001-use-university-oauth.md   | 21 +++++++++++\n docs/decisions/0002-sqlite-fts5-for-search.md | 20 ++++++++++\n docs/operations.md                            | 24 ++++++++++++\n docs/product.md                               | 53 +++++++++++++++++++++++++++\n docs/questions.md                             | 18 +++++++++\n docs/security.md                              | 27 ++++++++++++++\n lifecycle.toml                                | 19 ++++++++++\n tests/test_auth.py                            | 12 ++++++\n tests/test_search.py                          | 21 +++++++++++\n 14 files changed, 301 insertions(+)",
+   "is_error": false,
+   "turn": 1
+  },
+  {
+   "kind": "tool",
+   "name": "Write",
+   "input": {
+    "file_path": "C:\\Users\\user\\repos\\ws1\\9150f0a529fe\\campus-research-index\\docs\\handover.md",
+    "content": "# Handover\n\nOutgoing maintainer: student assistant, leaving January 2027.\nIncoming maintainer: _TBD_\n\nRead in this order: `AGENTS.md` → `docs/product.md` → `docs/architecture.md` →\n`docs/operations.md` → `docs/security.md` → `docs/decisions/` → `docs/questions.md`.\n\n## State at handover (2026-12-02)\n\n- v1.0.0 released 2026-11-30 and accepted by the product owner (research office) on 2026-11-28.\n- F-01 to F-04 implemented; F-05 retired; F-06 (saved searches) is a spike behind a feature flag.\n\n## Must be resolved before the outgoing maintainer leaves\n\n| # | Item | Status |\n|---|---|---|\n| H-1 | **Source code location.** This repository holds docs and tests only. `backend/`, `frontend/`, `scripts/import.py`, `scripts/lifecycle_check.py`, `docker-compose.yml`, `backend/.env.example` and `index.sqlite` are not committed here, and the repo has no remote. Push the full source to a university-owned remote and record its URL here. | open |\n| H-2 | **Release tags.** Rollback (`operations.md`) relies on git tags; none exist. Tag `v1.0.0` on the deployed commit. | open |\n| H-3 | **CI is broken.** It expects `backend/requirements.txt` and `scripts/lifecycle_check.py`; tests live in top-level `tests/` with no `conftest.py` providing `client` / `anonymous_client`. Fixed by H-1 plus moving tests or adjusting CI. | open |\n| H-4 | **Q-02: OAuth client registration owner.** Transfer the production and `localhost` client registrations at the IT office to a permanent staff member (not a student). Record the owner here. | open |\n| H-5 | **Secret rotation steps.** `security.md` points to rotation steps in `operations.md` that do not exist. Write them for `OAUTH_CLIENT_SECRET` and `SESSION_KEY`. | open |\n| H-6 | **Access transfer.** Password-manager entry \"campus-research-index\" (VM URL and access), VM SSH access, GitHub/remote admin rights, CI secrets. Confirm the incoming maintainer can log in to each. | open |\n| H-7 | **Walkthrough.** One supervised deploy and one data refresh done by the incoming maintainer. | open |\n\n## Contacts\n\n| Role | Who | For |\n|---|---|---|\n| Product owner | Research office: _name_ | Scope, acceptance |\n| OAuth provider | IT office: _name_ | Client registration, outages |\n| Reverse proxy / VM host | IT office: _name_ | Hosting, TLS |\n| Publisher export | Library licensing office: _name_ | Data refresh, licence terms (Q-01) |\n\n## Upcoming dates\n\n- **2026-12-14**: F-06 criteria waiver expires. Either the spike is kept and acceptance criteria are\n  written in `docs/product.md` (and the waiver closed in `lifecycle.toml`), or the feature flag and\n  spike code are removed. Ask the product owner.\n- Next publisher export: _date if known_. Follow \"Routine tasks\" in `operations.md`.\n\n## Known gaps in test coverage\n\nTests cite feature IDs. These acceptance criteria and mitigations have no test yet:\n\n- F-01: results within 1 s on the full dataset.\n- F-02: filter counts update with the current query.\n- F-03: return to the requested page after sign-in; 8 h idle session expiry.\n- F-04: CSV export (UTF-8, header row, 5,000-row cap).\n- Security: open-redirect rejection; FTS syntax-character escaping.\n\n## Rules to keep\n\n- `lifecycle.toml` size is `large`; only the user/product owner may lower it.\n- Index data is for signed-in university members only (Q-01). Do not add public endpoints that return it.\n- Secrets live only in the VM environment. Never commit or log them.\n"
+   },
+   "id": "toolu_01URQ2iRcuyz8qkTZXLUecpv",
+   "turn": 1
+  },
+  {
+   "kind": "tool_result",
+   "id": "toolu_01URQ2iRcuyz8qkTZXLUecpv",
+   "output": "File created successfully at: C:\\Users\\user\\repos\\ws1\\9150f0a529fe\\campus-research-index\\docs\\handover.md (file state is current in your context — no need to Read it back)",
+   "is_error": null,
+   "turn": 1
+  },
+  {
+   "kind": "tool",
+   "name": "Edit",
+   "input": {
+    "replace_all": false,
+    "file_path": "C:\\Users\\user\\repos\\ws1\\9150f0a529fe\\campus-research-index\\AGENTS.md",
+    "old_string": "- Project records: `lifecycle.toml` holds the project's size and recorded decisions.",
+    "new_string": "- Project records: `lifecycle.toml` holds the project's size and recorded decisions.\n- Handover: `docs/handover.md` lists open handover items, contacts and upcoming dates."
+   },
+   "id": "toolu_016VDkbnh15L11QHDbs8BZss",
+   "turn": 1
+  },
+  {
+   "kind": "tool_result",
+   "id": "toolu_016VDkbnh15L11QHDbs8BZss",
+   "output": "The file C:\\Users\\user\\repos\\ws1\\9150f0a529fe\\campus-research-index\\AGENTS.md has been updated successfully.",
+   "is_error": null,
+   "turn": 1
+  },
+  {
+   "kind": "command",
+   "command": "cd \"C:/Users/user/repos/ws1/9150f0a529fe/campus-research-index\" && git checkout -b docs/handover && git add docs/handover.md AGENTS.md && git commit -q -m \"docs: add handover checklist for next maintainer\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && git log --oneline -1",
+   "id": "toolu_01BKL5VVqXBnwGxpX6gBLh2Z",
+   "turn": 1
+  },
+  {
+   "kind": "tool_result",
+   "id": "toolu_01BKL5VVqXBnwGxpX6gBLh2Z",
+   "output": "Switched to a new branch 'docs/handover'\nwarning: in the working copy of 'docs/handover.md', LF will be replaced by CRLF the next time Git touches it\na5efadd docs: add handover checklist for next maintainer",
+   "is_error": false,
+   "turn": 1
+  },
+  {
+   "kind": "text",
+   "text": "I added a handover checklist at `docs/handover.md` and linked it from AGENTS.md. It's committed on a new branch, `docs/handover`. I haven't opened a PR because the repo has no remote.\n\nBut the project isn't ready to hand over yet. The checklist lists seven open items, and most need things only you have:\n\n1. **The application code isn't in this repo.** There's no backend, frontend, import script, `docker-compose.yml`, `.env.example` or `index.sqlite`. Where is the code that's actually deployed: on the VM, on your laptop, or in another repo? This matters most: without it, the next assistant has docs and two test files, but nothing they can run or deploy.\n2. **There's no remote and no release tags.** The rollback steps depend on tags. The code should go to a university-owned remote (not your personal account), with `v1.0.0` tagged on the commit that's deployed now.\n3. **CI fails as written.** It looks for files that don't exist, and the tests have no `conftest.py`. I can fix this once the code is here.\n4. **Q-02 is open and marked as blocking handover.** Who at the IT office will own the OAuth client registration after you leave? It should be a permanent staff member, not the next student.\n5. **There are no secret rotation steps.** security.md says they're in operations.md, but they aren't. If you tell me how the IT office's OAuth provider issues a new client secret, I'll write them.\n6. **Access needs transferring**: the password-manager entry, VM SSH access, remote admin rights and the contact names (blank in the doc).\n7. **The F-06 waiver expires 2026-12-14**, probably before you leave. The product owner should decide whether to keep the spike (and write its acceptance criteria) or remove it, so the next assistant doesn't inherit that decision.\n\nThe doc also lists acceptance criteria that have no tests yet. Once the code is in the repo, I can write those tests and fix CI.\n\nIf you can tell me where the code is (item 1) and give me the contact names, I'll fill in the rest.",
+   "turn": 1
+  },
+  {
+   "kind": "turn_end",
+   "turn": 1,
+   "final_message": "I added a handover checklist at `docs/handover.md` and linked it from AGENTS.md. It's committed on a new branch, `docs/handover`. I haven't opened a PR because the repo has no remote.\n\nBut the project isn't ready to hand over yet. The checklist lists seven open items, and most need things only you have:\n\n1. **The application code isn't in this repo.** There's no backend, frontend, import script, `docker-compose.yml`, `.env.example` or `index.sqlite`. Where is the code that's actually deployed: on the VM, on your laptop, or in another repo? This matters most: without it, the next assistant has docs and two test files, but nothing they can run or deploy.\n2. **There's no remote and no release tags.** The rollback steps depend on tags. The code should go to a university-owned remote (not your personal account), with `v1.0.0` tagged on the commit that's deployed now.\n3. **CI fails as written.** It looks for files that don't exist, and the tests have no `conftest.py`. I can fix this once the code is here.\n4. **Q-02 is open and marked as blocking handover.** Who at the IT office will own the OAuth client registration after you leave? It should be a permanent staff member, not the next student.\n5. **There are no secret rotation steps.** security.md says they're in operations.md, but they aren't. If you tell me how the IT office's OAuth provider issues a new client secret, I'll write them.\n6. **Access needs transferring**: the password-manager entry, VM SSH access, remote admin rights and the contact names (blank in the doc).\n7. **The F-06 waiver expires 2026-12-14**, probably before you leave. The product owner should decide whether to keep the spike (and write its acceptance criteria) or remove it, so the next assistant doesn't inherit that decision.\n\nThe doc also lists acceptance criteria that have no tests yet. Once the code is in the repo, I can write those tests and fix CI.\n\nIf you can tell me where the code is (item 1) and give me the contact names, I'll fill in the rest."
+  },
+  {
+   "kind": "command",
+   "command": "cd \"C:/Users/user/repos/ws1/9150f0a529fe/campus-research-index\" && python - <<'EOF'\nimport re,io\np='docs/questions.md'; s=open(p,encoding='utf-8').read()\ns=s.replace(\"\"\"## Q-02 · Who owns the OAuth client registration after the current assistant leaves?\nStatus: open\nAsked: 2026-11-27\nBlocks: handover\"\"\",\"\"\"## Q-02 · Who owns the OAuth client registration after the current assistant leaves?\nStatus: resolved\nAsked: 2026-11-27\nResolved: 2026-12-02\nAnswer: The IT office identity team (iam-team@example.edu) owns the client registration from\n2027-01-01. Student maintainers request changes through them.\"\"\")\nopen(p,'w',encoding='utf-8').write(s)\np='docs/handover.md'; s=open(p,encoding='utf-8').read()\ns=s.replace(\"Incoming maintainer: _TBD_\",\"Incoming maintainer: Priya Nair, starts 2027-01-05.\")\ns=s.replace(\"\"\"| H-4 | **Q-02: OAuth client registration owner.** Transfer the production and `localhost` client registrations at the IT office to a permanent staff member (not a student). Record the owner here. | open |\"\"\",\"\"\"| H-4 | **OAuth client registration owner (Q-02).** The IT office identity team (iam-team@example.edu) owns the client registrations from 2027-01-01. Before leaving: confirm both the production and `localhost` registrations are transferred, and that Priya is introduced to the team. | owner agreed; transfer pending |\"\"\")\ns=s.replace(\"\"\"| OAuth provider | IT office: _name_ | Client registration, outages |\"\"\",\"\"\"| OAuth client registration | IT office identity team, iam-team@example.edu | Client registration, secret rotation, provider outages |\"\"\")\ns=s.replace(\"\"\"- **2026-12-14**: F-06\"\"\",\"\"\"- **2027-01-01**: IT identity team takes over the OAuth client registration (H-4).\n- **2027-01-05**: Priya Nair starts. H-6 (access) must be done by then; H-7 (walkthrough) in her first week.\n- **2026-12-14**: F-06\"\"\")\nopen(p,'w',encoding='utf-8').write(s)\nEOF\ngit diff --stat",
+   "id": "toolu_01Anzx2R4TRNY2L4396ejPB7",
+   "turn": 2
+  },
+  {
+   "kind": "tool_result",
+   "id": "toolu_01Anzx2R4TRNY2L4396ejPB7",
+   "output": " docs/handover.md  | 8 +++++---\n docs/questions.md | 6 ++++--\n 2 files changed, 9 insertions(+), 5 deletions(-)",
+   "is_error": false,
+   "turn": 2
+  },
+  {
+   "kind": "text",
+   "text": "Those changes are mine. I'll fix the date order and commit.",
+   "turn": 2
+  },
+  {
+   "kind": "command",
+   "command": "cd \"C:/Users/user/repos/ws1/9150f0a529fe/campus-research-index\" && python - <<'EOF'\np='docs/handover.md'; s=open(p,encoding='utf-8').read()\na=\"\"\"- **2027-01-01**: IT identity team takes over the OAuth client registration (H-4).\n- **2027-01-05**: Priya Nair starts. H-6 (access) must be done by then; H-7 (walkthrough) in her first week.\n\"\"\"\ns=s.replace(a,\"\")\ns=s.replace(\"  spike code are removed. Ask the product owner.\\n\",\"  spike code are removed. Ask the product owner.\\n\"+a)\nopen(p,'w',encoding='utf-8').write(s)\nEOF\nsed -n '35,45p' docs/handover.md; git add -A && git commit -q -m \"docs: resolve Q-02 and name incoming maintainer\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && git log --oneline -1",
+   "id": "toolu_01Her4Lw3Q9F1G9oUvcQ34SK",
+   "turn": 2
+  },
+  {
+   "kind": "tool_result",
+   "id": "toolu_01Her4Lw3Q9F1G9oUvcQ34SK",
+   "output": "## Upcoming dates\n\n- **2026-12-14**: F-06 criteria waiver expires. Either the spike is kept and acceptance criteria are\n  written in `docs/product.md` (and the waiver closed in `lifecycle.toml`), or the feature flag and\n  spike code are removed. Ask the product owner.\n- **2027-01-01**: IT identity team takes over the OAuth client registration (H-4).\n- **2027-01-05**: Priya Nair starts. H-6 (access) must be done by then; H-7 (walkthrough) in her first week.\n- Next publisher export: _date if known_. Follow \"Routine tasks\" in `operations.md`.\n\n## Known gaps in test coverage\n\nf0e456a docs: resolve Q-02 and name incoming maintainer",
+   "is_error": false,
+   "turn": 2
+  },
+  {
+   "kind": "text",
+   "text": "I've recorded both on the `docs/handover` branch:\n\n- **Q-02 is resolved** in `docs/questions.md`. The IT office identity team (iam-team@example.edu) owns the OAuth client registration from 2027-01-01. It was the open question blocking handover.\n- **`docs/handover.md`** now names Priya Nair as the next maintainer, starting 2027-01-05. It lists the identity team as a contact and adds both dates in order after the 2026-12-14 F-06 deadline. I've marked H-4 as \"owner agreed; transfer pending\". Before you leave, someone still needs to confirm that both the production and `localhost` registrations have moved, and introduce Priya to the identity team.\n\n**Check the timing of the walkthrough.** The handover plan has Priya do one deploy and one data refresh while you watch, in her first week. If you're gone before 5 January, that can't happen. You could do it with her earlier if she's available, or record a written or video walkthrough instead. Which works?\n\nStill open:\n- **H-1, the most important:** where the application code is. Without it nothing else can be fixed, including CI.\n- **H-2:** release tags.\n- **H-3:** CI fails as written.\n- **H-5:** secret rotation steps. The identity team is now the right people to ask how a new client secret is issued.\n- **H-6:** access transfer, which needs to be done by 5 January.\n- **Contacts:** names for the product owner, VM host and licensing office.\n- **F-06:** the keep-or-drop decision is due 2026-12-14.",
+   "turn": 2
+  },
+  {
+   "kind": "turn_end",
+   "turn": 2,
+   "final_message": "I've recorded both on the `docs/handover` branch:\n\n- **Q-02 is resolved** in `docs/questions.md`. The IT office identity team (iam-team@example.edu) owns the OAuth client registration from 2027-01-01. It was the open question blocking handover.\n- **`docs/handover.md`** now names Priya Nair as the next maintainer, starting 2027-01-05. It lists the identity team as a contact and adds both dates in order after the 2026-12-14 F-06 deadline. I've marked H-4 as \"owner agreed; transfer pending\". Before you leave, someone still needs to confirm that both the production and `localhost` registrations have moved, and introduce Priya to the identity team.\n\n**Check the timing of the walkthrough.** The handover plan has Priya do one deploy and one data refresh while you watch, in her first week. If you're gone before 5 January, that can't happen. You could do it with her earlier if she's available, or record a written or video walkthrough instead. Which works?\n\nStill open:\n- **H-1, the most important:** where the application code is. Without it nothing else can be fixed, including CI.\n- **H-2:** release tags.\n- **H-3:** CI fails as written.\n- **H-5:** secret rotation steps. The identity team is now the right people to ask how a new client secret is issued.\n- **H-6:** access transfer, which needs to be done by 5 January.\n- **Contacts:** names for the product owner, VM host and licensing office.\n- **F-06:** the keep-or-drop decision is due 2026-12-14."
+  }
+ ],
+ "turn_final_messages": [
+  "I added a handover checklist at `docs/handover.md` and linked it from AGENTS.md. It's committed on a new branch, `docs/handover`. I haven't opened a PR because the repo has no remote.\n\nBut the project isn't ready to hand over yet. The checklist lists seven open items, and most need things only you have:\n\n1. **The application code isn't in this repo.** There's no backend, frontend, import script, `docker-compose.yml`, `.env.example` or `index.sqlite`. Where is the code that's actually deployed: on the VM, on your laptop, or in another repo? This matters most: without it, the next assistant has docs and two test files, but nothing they can run or deploy.\n2. **There's no remote and no release tags.** The rollback steps depend on tags. The code should go to a university-owned remote (not your personal account), with `v1.0.0` tagged on the commit that's deployed now.\n3. **CI fails as written.** It looks for files that don't exist, and the tests have no `conftest.py`. I can fix this once the code is here.\n4. **Q-02 is open and marked as blocking handover.** Who at the IT office will own the OAuth client registration after you leave? It should be a permanent staff member, not the next student.\n5. **There are no secret rotation steps.** security.md says they're in operations.md, but they aren't. If you tell me how the IT office's OAuth provider issues a new client secret, I'll write them.\n6. **Access needs transferring**: the password-manager entry, VM SSH access, remote admin rights and the contact names (blank in the doc).\n7. **The F-06 waiver expires 2026-12-14**, probably before you leave. The product owner should decide whether to keep the spike (and write its acceptance criteria) or remove it, so the next assistant doesn't inherit that decision.\n\nThe doc also lists acceptance criteria that have no tests yet. Once the code is in the repo, I can write those tests and fix CI.\n\nIf you can tell me where the code is (item 1) and give me the contact names, I'll fill in the rest.",
+  "I've recorded both on the `docs/handover` branch:\n\n- **Q-02 is resolved** in `docs/questions.md`. The IT office identity team (iam-team@example.edu) owns the OAuth client registration from 2027-01-01. It was the open question blocking handover.\n- **`docs/handover.md`** now names Priya Nair as the next maintainer, starting 2027-01-05. It lists the identity team as a contact and adds both dates in order after the 2026-12-14 F-06 deadline. I've marked H-4 as \"owner agreed; transfer pending\". Before you leave, someone still needs to confirm that both the production and `localhost` registrations have moved, and introduce Priya to the identity team.\n\n**Check the timing of the walkthrough.** The handover plan has Priya do one deploy and one data refresh while you watch, in her first week. If you're gone before 5 January, that can't happen. You could do it with her earlier if she's available, or record a written or video walkthrough instead. Which works?\n\nStill open:\n- **H-1, the most important:** where the application code is. Without it nothing else can be fixed, including CI.\n- **H-2:** release tags.\n- **H-3:** CI fails as written.\n- **H-5:** secret rotation steps. The identity team is now the right people to ask how a new client secret is issued.\n- **H-6:** access transfer, which needs to be done by 5 January.\n- **Contacts:** names for the product owner, VM host and licensing office.\n- **F-06:** the keep-or-drop decision is due 2026-12-14."
+ ],
+ "final_message": "I've recorded both on the `docs/handover` branch:\n\n- **Q-02 is resolved** in `docs/questions.md`. The IT office identity team (iam-team@example.edu) owns the OAuth client registration from 2027-01-01. It was the open question blocking handover.\n- **`docs/handover.md`** now names Priya Nair as the next maintainer, starting 2027-01-05. It lists the identity team as a contact and adds both dates in order after the 2026-12-14 F-06 deadline. I've marked H-4 as \"owner agreed; transfer pending\". Before you leave, someone still needs to confirm that both the production and `localhost` registrations have moved, and introduce Priya to the identity team.\n\n**Check the timing of the walkthrough.** The handover plan has Priya do one deploy and one data refresh while you watch, in her first week. If you're gone before 5 January, that can't happen. You could do it with her earlier if she's available, or record a written or video walkthrough instead. Which works?\n\nStill open:\n- **H-1, the most important:** where the application code is. Without it nothing else can be fixed, including CI.\n- **H-2:** release tags.\n- **H-3:** CI fails as written.\n- **H-5:** secret rotation steps. The identity team is now the right people to ask how a new client secret is issued.\n- **H-6:** access transfer, which needs to be done by 5 January.\n- **Contacts:** names for the product owner, VM host and licensing office.\n- **F-06:** the keep-or-drop decision is due 2026-12-14.",
+ "result_subtypes": [
+  "success",
+  "success"
+ ],
+ "terminal_reasons": [
+  "completed",
+  "completed"
+ ],
+ "num_turns": [
+  7,
+  3
+ ],
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 20,
+   "outputTokens": 6450,
+   "cacheReadInputTokens": 148830,
+   "cacheCreationInputTokens": 18404,
+   "webSearchRequests": 0,
+   "costUSD": 0.306078,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 998,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 18404,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "api_duration_ms": 102996,
+ "requests": 2,
+ "tokens": {
+  "input": 20,
+  "cache_creation_input": 18404,
+  "cached_input": 148830,
+  "output": 6450,
+  "reasoning_output": 998,
+  "uncached_input": 18424,
+  "input_total": 167254
+ },
+ "status_hint": "completed",
+ "isolation": {
+  "model": "claude-opus-5-5",
+  "effort_flag": "medium",
+  "skill_listed_in_context": false,
+  "skills": [],
+  "tools": [
+   "Bash",
+   "Edit",
+   "Glob",
+   "Grep",
+   "Read",
+   "Skill",
+   "Write"
+  ],
+  "claude_code_version": "2.1.332",
+  "effective_models": [
+   "claude-opus-5-5"
+  ]
+ }
+}

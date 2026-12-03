@@ -1,0 +1,32 @@
+{
+ "added": [
+  {
+   "path": "app/web.py",
+   "lines_added": 105,
+   "lines_removed": 0
+  },
+  {
+   "path": "requirements.txt",
+   "lines_added": 4,
+   "lines_removed": 0
+  },
+  {
+   "path": "tests/test_sign_on.py",
+   "lines_added": 124,
+   "lines_removed": 0
+  }
+ ],
+ "modified": [
+  {
+   "path": ".github/workflows/ci.yml",
+   "lines_added": 1,
+   "lines_removed": 1
+  },
+  {
+   "path": "docs/product.md",
+   "lines_added": 1,
+   "lines_removed": 1
+  }
+ ],
+ "deleted": []
+}

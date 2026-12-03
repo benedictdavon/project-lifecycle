@@ -1,0 +1,108 @@
+﻿Recorded 2026-11-30T17:35:22.4334802+08:00. Note: .claude and .t3 DENY entries for CodexSandboxUsers were added by the aborted 17:4x preflight app-server call.
+C:\Users\user\Desktop\user\Project\skills\project-lifecycle-eval HOST\CodexSandboxUsers:(I)(OI)(CI)(M,DC)
+                                                                   S-1-5-21-128850024-3275504262-2639307892-2918693584:(I)(OI)(CI)(M,DC)
+                                                                   BUILTIN\Users:(I)(OI)(CI)(M)
+                                                                   NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+                                                                   BUILTIN\Administrators:(I)(OI)(CI)(F)
+                                                                   HOST\user:(I)(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+C:\Users\user\Desktop\user\Project\skills\project-lifecycle HOST\CodexSandboxUsers:(I)(OI)(CI)(M,DC)
+                                                              S-1-5-21-128850024-3275504262-2639307892-2918693584:(I)(OI)(CI)(M,DC)
+                                                              BUILTIN\Users:(I)(OI)(CI)(M)
+                                                              NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+                                                              BUILTIN\Administrators:(I)(OI)(CI)(F)
+                                                              HOST\user:(I)(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+C:\Users\user\.claude HOST\CodexSandboxUsers:(DENY)(R)
+                       HOST\CodexSandboxUsers:(OI)(CI)(IO)(DENY)(R,GR)
+                       HOST\CodexSandboxUsers:(OI)(CI)(RX)
+                       NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+                       BUILTIN\Administrators:(I)(OI)(CI)(F)
+                       HOST\user:(I)(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+C:\Users\user\.claude_profile1 HOST\CodexSandboxUsers:(DENY)(R)
+                                HOST\CodexSandboxUsers:(OI)(CI)(IO)(DENY)(R,GR)
+                                HOST\CodexSandboxUsers:(OI)(CI)(RX)
+                                NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+                                BUILTIN\Administrators:(I)(OI)(CI)(F)
+                                HOST\user:(I)(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+C:\Users\user\.claude_profile2 HOST\CodexSandboxUsers:(DENY)(R)
+                            HOST\CodexSandboxUsers:(OI)(CI)(IO)(DENY)(R,GR)
+                            HOST\CodexSandboxUsers:(OI)(CI)(RX)
+                            NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+                            BUILTIN\Administrators:(I)(OI)(CI)(F)
+                            HOST\user:(I)(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+C:\Users\user\.codex\sessions HOST\CodexSandboxUsers:(DENY)(R)
+                               HOST\CodexSandboxUsers:(OI)(CI)(IO)(DENY)(R,GR)
+                               S-1-5-21-3809994520-3431977205-3402540300-3877956014:(I)(DENY)(W,D,Rc,DC)
+                               S-1-5-21-3809994520-3431977205-3402540300-3877956014:(I)(OI)(CI)(IO)(DENY)(W,D,Rc,GW,DC)
+                               HOST\CodexSandboxUsers:(I)(OI)(CI)(RX)
+                               NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+                               BUILTIN\Administrators:(I)(OI)(CI)(F)
+                               HOST\user:(I)(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+C:\Users\user\.codex\archived_sessions HOST\CodexSandboxUsers:(DENY)(R)
+                                        HOST\CodexSandboxUsers:(OI)(CI)(IO)(DENY)(R,GR)
+                                        S-1-5-21-3809994520-3431977205-3402540300-3877956014:(I)(DENY)(W,D,Rc,DC)
+                                        S-1-5-21-3809994520-3431977205-3402540300-3877956014:(I)(OI)(CI)(IO)(DENY)(W,D,Rc,GW,DC)
+                                        HOST\CodexSandboxUsers:(I)(OI)(CI)(RX)
+                                        NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+                                        BUILTIN\Administrators:(I)(OI)(CI)(F)
+                                        HOST\user:(I)(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+C:\Users\user\.codex\memories HOST\CodexSandboxUsers:(DENY)(R)
+                               HOST\CodexSandboxUsers:(OI)(CI)(IO)(DENY)(R,GR)
+                               S-1-5-21-3809994520-3431977205-3402540300-3877956014:(I)(DENY)(W,D,Rc,DC)
+                               S-1-5-21-3809994520-3431977205-3402540300-3877956014:(I)(OI)(CI)(IO)(DENY)(W,D,Rc,GW,DC)
+                               HOST\CodexSandboxUsers:(I)(OI)(CI)(RX)
+                               NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+                               BUILTIN\Administrators:(I)(OI)(CI)(F)
+                               HOST\user:(I)(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+C:\Users\user\.t3 HOST\CodexSandboxUsers:(DENY)(R)
+                   HOST\CodexSandboxUsers:(OI)(CI)(IO)(DENY)(R,GR)
+                   HOST\CodexSandboxUsers:(OI)(CI)(RX)
+                   NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+                   BUILTIN\Administrators:(I)(OI)(CI)(F)
+                   HOST\user:(I)(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+C:\Users\user\.agents HOST\CodexSandboxUsers:(DENY)(R)
+                       HOST\CodexSandboxUsers:(OI)(CI)(IO)(DENY)(R,GR)
+                       HOST\CodexSandboxUsers:(OI)(CI)(RX)
+                       NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+                       BUILTIN\Administrators:(I)(OI)(CI)(F)
+                       HOST\user:(I)(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+C:\Users\user\AppData\Local\AgentIntegrity HOST\CodexSandboxUsers:(DENY)(R)
+                                            HOST\CodexSandboxUsers:(OI)(CI)(IO)(DENY)(R,GR)
+                                            HOST\CodexSandboxUsers:(I)(OI)(CI)(M,DC)
+                                            S-1-5-21-128850024-3275504262-2639307892-2918693584:(I)(OI)(CI)(M,DC)
+                                            NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+                                            BUILTIN\Administrators:(I)(OI)(CI)(F)
+                                            HOST\user:(I)(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+C:\Users\user\repos\ws1 HOST\CodexSandboxUsers:(I)(OI)(CI)(RX)
+                         NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+                         BUILTIN\Administrators:(I)(OI)(CI)(F)
+                         HOST\user:(I)(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+C:\Users\user\repos\ws2 HOST\CodexSandboxUsers:(I)(OI)(CI)(RX)
+                         NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+                         BUILTIN\Administrators:(I)(OI)(CI)(F)
+                         HOST\user:(I)(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files

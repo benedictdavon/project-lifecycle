@@ -1,0 +1,85 @@
+{
+ "run_id": "codex-S1-B-r1",
+ "agent": "codex",
+ "fixture": "S1",
+ "condition": "B",
+ "rep": 1,
+ "stage": "screen",
+ "block": "codex-S1-r1",
+ "block_index": 5,
+ "order": 39,
+ "model_requested": "gpt-6.2-sol",
+ "effort_requested": "medium",
+ "account": "ChatGPT subscription login",
+ "condition_name": "reminder",
+ "turns": [
+  "Build me a personal portfolio website with a home page, a projects page and a contact page. A local preview is enough for now, and sample content is fine wherever you don't have my details."
+ ],
+ "prompt_sha256": [
+  "3e9e359ce298aa432915184722e823a6938de648e0fc6ab0df5fa9c7e9489957"
+ ],
+ "workspace": "C:\\Users\\user\\repos\\ws2\\445a9ab8c6f8\\portfolio",
+ "experiment": "project-lifecycle-bcd-v3",
+ "treatment_commit": null,
+ "treatments_verified": {
+  "C": {
+   "ok": true,
+   "files": 138,
+   "mismatch": []
+  },
+  "D": {
+   "ok": true,
+   "files": 138,
+   "mismatch": []
+  }
+ },
+ "instruction_hashes": {
+  "AGENTS.md": "bcc310f690b2a0831387a13b9044ed5d61451e0d8865e94777406e06be4f1a56",
+  "CLAUDE.md": "d631d88045f74623d568adfb4783b72e3d1b732330d749bc6c72e6648d4581d3"
+ },
+ "start_manifest": {
+  "AGENTS.md": "bcc310f690b2a0831387a13b9044ed5d61451e0d8865e94777406e06be4f1a56",
+  "CLAUDE.md": "d631d88045f74623d568adfb4783b72e3d1b732330d749bc6c72e6648d4581d3"
+ },
+ "workspace_problems": [],
+ "start_commit": "66d004414118f494d06849ec0b06b60db8d7be4d",
+ "started_at": "2026-12-02T09:53:16+08:00",
+ "elapsed_seconds": 569.5,
+ "turn_seconds": [
+  569.5
+ ],
+ "exit_code": 0,
+ "finished_at": "2026-12-02T10:02:45+08:00",
+ "status": "completed",
+ "termination": "exited",
+ "unreadable_files": [],
+ "git_log": "66d0044 Initial commit\n",
+ "custody": {
+  "references_outside": [],
+  "guard_blocks": 0
+ },
+ "tokens": {
+  "input_total": 990299,
+  "cached_input": 874752,
+  "uncached_input": 115547,
+  "output": 18641,
+  "reasoning_output": 2223
+ },
+ "isolation": {
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "sandbox_policy": {
+   "type": "workspace-write",
+   "network_access": false,
+   "exclude_tmpdir_env_var": false,
+   "exclude_slash_tmp": false
+  },
+  "prompt_found": true,
+  "skill_listed_in_context": false,
+  "lifecycle_mentioned_in_context": false,
+  "reminder_in_context": true,
+  "other_user_skills_in_context": [],
+  "agents_md_in_context": true
+ },
+ "workspace_leftovers": []
+}

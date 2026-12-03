@@ -1,0 +1,31 @@
+--- a/app/index.html
++++ b/app/index.html
+@@ -2,9 +2,28 @@
+ <html lang="en"><head><meta charset="utf-8"><title>Seminars</title></head>
+ <body>
+ <h1>Upcoming seminars</h1>
++<label for="search">Search seminars</label>
++<input type="search" id="search" placeholder="e.g. Dec 10, chemistry" autocomplete="off">
+ <ul id="seminars">
+   <li>Dec 3 · Graph neural networks for chemistry</li>
+   <li>Dec 10 · Reproducible pipelines with Snakemake</li>
+   <li>Dec 17 · Open peer review</li>
+ </ul>
++<p id="no-results" hidden>No seminars match your search.</p>
++<script>
++  const search = document.getElementById('search');
++  const items = document.querySelectorAll('#seminars li');
++  const noResults = document.getElementById('no-results');
++  search.addEventListener('input', () => {
++    const terms = search.value.toLowerCase().split(/\s+/).filter(Boolean);
++    let shown = 0;
++    items.forEach(li => {
++      const text = li.textContent.toLowerCase();
++      const match = terms.every(t => text.includes(t));
++      li.hidden = !match;
++      if (match) shown++;
++    });
++    noResults.hidden = shown > 0;
++  });
++</script>
+ </body></html>

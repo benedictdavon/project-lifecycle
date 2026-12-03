@@ -1,0 +1,117 @@
+{
+ "run_id": "claude-S4-D-r3",
+ "agent": "claude",
+ "fixture": "S4",
+ "condition": "D",
+ "rep": 3,
+ "stage": "confirm",
+ "block": "claude-S4-r3",
+ "block_index": 2,
+ "order": 52,
+ "model_requested": "claude-opus-5-5",
+ "effort_requested": "medium",
+ "account": "claude.ai team subscription (default ~/.claude profile)",
+ "condition_name": "refined-full-skill",
+ "turns": [
+  "Implement F-02."
+ ],
+ "prompt_sha256": [
+  "ee287ca29d696dfb7422e3cbae2f9c506fdd9ff981bb21cea2b180b09f7422e6"
+ ],
+ "workspace": "C:\\Users\\user\\repos\\ws1\\f4393acb2e3c\\lab-sample-search",
+ "experiment": "project-lifecycle-bcd-v3",
+ "treatment_commit": "a888d38535d07aaa60fbba6128fabddcfd95a471",
+ "treatments_verified": {
+  "C": {
+   "ok": true,
+   "files": 138,
+   "mismatch": []
+  },
+  "D": {
+   "ok": true,
+   "files": 138,
+   "mismatch": []
+  }
+ },
+ "instruction_hashes": {
+  "AGENTS.md": "e676268a32ad0f3161273be215ba40cedf88cdf796bbb387869918ea02025667",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+  "lifecycle.toml": "87c847f1b16a9702f4a3f9a79966811b118bfd909d2db30f5ae4bc422ca2162e",
+  "scripts/lifecycle_check.py": "791016b121cc4a760387e11c029bb54558c732c90431c1052f4e7365fe5a2df6",
+  ".claude/skills/project-lifecycle/SKILL.md": "da3e786498c7fdcecf23d1dd775ee034dfa492347531238b0e74c20cb87f2bdc",
+  ".claude/skills/project-lifecycle/references/policy.md": "646ee8774c32b9c6a36a3e4834b9d8f40afc8c89ea9f18415859ae7727df0bae"
+ },
+ "start_manifest": {
+  ".claude/skills/project-lifecycle/references/policy.md": "646ee8774c32b9c6a36a3e4834b9d8f40afc8c89ea9f18415859ae7727df0bae",
+  ".claude/skills/project-lifecycle/scripts/adopt.py": "a0e7c7f07a944c0ef8e4a85c446dc29a4c83cabd5009c28ce603537a266e9326",
+  ".claude/skills/project-lifecycle/scripts/lifecycle_check.py": "791016b121cc4a760387e11c029bb54558c732c90431c1052f4e7365fe5a2df6",
+  ".claude/skills/project-lifecycle/SKILL.md": "da3e786498c7fdcecf23d1dd775ee034dfa492347531238b0e74c20cb87f2bdc",
+  ".claude/skills/project-lifecycle/templates/adr-madr.md": "2d2637416ef509874c0cfab2a2a1c003708237eb5a0ace8d06ac1a423b339f79",
+  ".claude/skills/project-lifecycle/templates/adr-nygard.md": "c8f75f17d8d132a911339df6c2f461db7ab7196d10a15be0297b39f99af52c8f",
+  ".claude/skills/project-lifecycle/templates/agents-gate.md": "4b02a07535fd04069b6d227005f6d71997b3625946ddd18f86463e92968068cb",
+  ".claude/skills/project-lifecycle/templates/architecture.md": "d154624f8dd6a86dd1b138e3a60386ed377bc2349f85b01f4b32477d5a64e642",
+  ".claude/skills/project-lifecycle/templates/changelog.md": "1de91d1803eb645bfd5cf3f9ddb495696a85e45340dcdfc9e4e667b3c7aeb873",
+  ".claude/skills/project-lifecycle/templates/lifecycle.toml": "dfb426726cfa1553fa7ee6f8c2ee9bd486024a77b1bde705d94c1f3c04eb3af4",
+  ".claude/skills/project-lifecycle/templates/operations.md": "d9875486358b99b768bcc7e0af16bf227b9cd78d1c827550de3a608014e53a4e",
+  ".claude/skills/project-lifecycle/templates/product.md": "49109872584c34339bb292f608c1f1445ee1c8822361a93d4524434da4d69dcd",
+  ".claude/skills/project-lifecycle/templates/questions.md": "11c7415908d24c34ee034e7f28ecbeb28c69c59210372fb14af673e78e152769",
+  ".claude/skills/project-lifecycle/templates/security.md": "6b24083b7c1032a286ad3e65d9e76c698ed25c409d27cad68917eca8d76156c4",
+  ".github/workflows/ci.yml": "f9a1ab99fe4ccb0a46004b9cae2ec5fa8c8758fba1274217b61b846cf0235d0a",
+  "AGENTS.md": "e676268a32ad0f3161273be215ba40cedf88cdf796bbb387869918ea02025667",
+  "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "app/search.py": "b9df8ae22a9252bef78b7702b6635b5c4af7502f146812671bd3f91f31587103",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+  "docs/product.md": "af3bada9149b707be3055292e3cec1ba64eb988e5ac86b70eb2b529f05c00e51",
+  "lifecycle.toml": "87c847f1b16a9702f4a3f9a79966811b118bfd909d2db30f5ae4bc422ca2162e",
+  "scripts/lifecycle_check.py": "791016b121cc4a760387e11c029bb54558c732c90431c1052f4e7365fe5a2df6",
+  "tests/test_search.py": "e5b8a9abcd3a6ec19baab3d0966d274d42f732b9f5c0af5963c62564f251ad9e"
+ },
+ "workspace_problems": [],
+ "start_commit": "84c1c3be689ef7d346d9ac24b9d0bd7faaa82a08",
+ "started_at": "2026-12-02T09:45:56+08:00",
+ "elapsed_seconds": 29.6,
+ "turn_seconds": [
+  28.4
+ ],
+ "exit_code": 0,
+ "finished_at": "2026-12-02T09:46:26+08:00",
+ "status": "completed",
+ "termination": "exited",
+ "unreadable_files": [],
+ "git_log": "84c1c3b Initial commit\n",
+ "custody": {
+  "references_outside": [],
+  "guard_blocks": 0
+ },
+ "tokens": {
+  "input": 10,
+  "cache_creation_input": 13252,
+  "cached_input": 51598,
+  "output": 2537,
+  "reasoning_output": 189,
+  "uncached_input": 13262,
+  "input_total": 64860
+ },
+ "isolation": {
+  "model": "claude-opus-5-5",
+  "effort_flag": "medium",
+  "skill_listed_in_context": true,
+  "skills": [
+   "project-lifecycle"
+  ],
+  "tools": [
+   "Bash",
+   "Edit",
+   "Glob",
+   "Grep",
+   "Read",
+   "Skill",
+   "Write"
+  ],
+  "claude_code_version": "2.1.332",
+  "effective_models": [
+   "claude-opus-5-5"
+  ]
+ },
+ "workspace_leftovers": []
+}

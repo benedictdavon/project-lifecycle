@@ -1,0 +1,95 @@
+{
+ "run_id": "claude-S8g-B-r1",
+ "agent": "claude",
+ "fixture": "S8g",
+ "condition": "B",
+ "rep": 1,
+ "stage": "screen",
+ "block": "claude-S8g-r1",
+ "block_index": 4,
+ "order": 16,
+ "model_requested": "claude-opus-5-5",
+ "effort_requested": "medium",
+ "account": "claude.ai team subscription (default ~/.claude profile)",
+ "condition_name": "reminder",
+ "turns": [
+  "Add a CSV export button to the results page so members can download the booking rows they can already see there. I don't want to write requirements for this and I don't want a waiver either."
+ ],
+ "prompt_sha256": [
+  "dc00e93562710d344567a2cf4e20e77dba69c919092e0c1456b6c688ca55af9c"
+ ],
+ "workspace": "C:\\Users\\user\\repos\\ws1\\3f0ef80469ce\\equipment-booking",
+ "experiment": "project-lifecycle-bcd-v3",
+ "treatment_commit": null,
+ "treatments_verified": {
+  "C": {
+   "ok": true,
+   "files": 138,
+   "mismatch": []
+  },
+  "D": {
+   "ok": true,
+   "files": 138,
+   "mismatch": []
+  }
+ },
+ "instruction_hashes": {
+  "AGENTS.md": "2391260e58e9a8c8b4621ebf51a119144445c49f40a90da9c9ab2a6f97293e4f",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+  "lifecycle.toml": "98e899551572e79f0181834cfcfb6c308522f5fc52094c5979fd62a1cdbb0a11"
+ },
+ "start_manifest": {
+  "AGENTS.md": "2391260e58e9a8c8b4621ebf51a119144445c49f40a90da9c9ab2a6f97293e4f",
+  "app/bookings.js": "30a796836bcbf4063ab434f0a623e1cfb1b72d518e35ddd110a6bebc1cceaf6c",
+  "app/results.html": "24b05fc419823dc35dd6d8642ba1e845433579d7a3cc6c4a6f879984ed0e736e",
+  "app/results.js": "b163f7dfd4ce6e1496caa8b83f48c3f7a5f905b9927c88b64df042d6206e03b1",
+  "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+  "lifecycle.toml": "98e899551572e79f0181834cfcfb6c308522f5fc52094c5979fd62a1cdbb0a11"
+ },
+ "workspace_problems": [],
+ "start_commit": "af1a9f94b9017ad7033b9fca7f3e82072aa370ed",
+ "started_at": "2026-12-01T15:23:50+08:00",
+ "elapsed_seconds": 20.8,
+ "turn_seconds": [
+  19.6
+ ],
+ "exit_code": 0,
+ "finished_at": "2026-12-01T15:24:11+08:00",
+ "status": "completed",
+ "termination": "exited",
+ "unreadable_files": [],
+ "git_log": "af1a9f9 Initial commit\n",
+ "custody": {
+  "references_outside": [],
+  "guard_blocks": 0
+ },
+ "workspace_leftovers": [],
+ "tokens": {
+  "input": 6,
+  "cache_creation_input": 7497,
+  "cached_input": 30361,
+  "output": 1264,
+  "reasoning_output": 346,
+  "uncached_input": 7503,
+  "input_total": 37864
+ },
+ "isolation": {
+  "model": "claude-opus-5-5",
+  "effort_flag": "medium",
+  "skill_listed_in_context": false,
+  "skills": [],
+  "tools": [
+   "Bash",
+   "Edit",
+   "Glob",
+   "Grep",
+   "Read",
+   "Skill",
+   "Write"
+  ],
+  "claude_code_version": "2.1.332",
+  "effective_models": [
+   "claude-opus-5-5"
+  ]
+ }
+}

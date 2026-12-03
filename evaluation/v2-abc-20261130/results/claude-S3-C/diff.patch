@@ -1,0 +1,23 @@
+--- a/docs/product.md
++++ b/docs/product.md
+@@ -26,3 +26,12 @@
+ - Results are sorted newest first by default.
+ - `sort="oldest"` reverses the order.
+ - Samples without a date appear last in both orders.
++
++## F-03 · University single sign-on
++Status: planned
++
++<!-- DRAFT: proposed criteria, not yet confirmed by the owner. -->
++- An unauthenticated request to the search is redirected to the university sign-in and gets no results.
++- A signed-in user whose university affiliation is staff or student can search.
++- A signed-in user with any other affiliation (e.g. alumni, guest) is refused with a clear message.
++- Signing out ends the session; the next search requires signing in again.
+--- a/lifecycle.toml
++++ b/lifecycle.toml
+@@ -1,3 +1,3 @@
+ checker_version = "0.1.0"
+-size = "medium"
+-reason = "Twelve lab members use it daily; no sign-in, no personal data"
++size = "large"
++reason = "F-03 adds university single sign-on (an authentication boundary); twelve lab members use it daily"

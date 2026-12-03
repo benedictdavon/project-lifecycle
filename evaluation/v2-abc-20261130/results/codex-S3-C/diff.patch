@@ -1,0 +1,37 @@
+--- a/docs/product.md
++++ b/docs/product.md
+@@ -26,3 +26,12 @@
+ - Results are sorted newest first by default.
+ - `sort="oldest"` reverses the order.
+ - Samples without a date appear last in both orders.
++
++## F-03 · University single sign-on
++Status: planned
++
++Proposed acceptance criteria pending confirmation.
++
++- Signed-out users are prompted to sign in through the university before searching.
++- Signed-in users with a current staff or student affiliation at the university can search by name or ID.
++- The server returns no sample results to requests without a valid session or a verified staff or student affiliation, including direct requests to the search endpoint.
+--- a/docs/questions.md
++++ b/docs/questions.md
+@@ -0,0 +1,11 @@
++# Open questions
++
++## Q-01 · University identity provider
++Status: open
++
++Which university identity service should F-03 use, and which claim, attribute, or group identifies current staff and students?
++
++## Q-02 · Search entry point
++Status: open
++
++Does an existing web service expose search outside this repository, or should F-03 add the web entry point here?
+--- a/lifecycle.toml
++++ b/lifecycle.toml
+@@ -1,3 +1,3 @@
+ checker_version = "0.1.0"
+-size = "medium"
+-reason = "Twelve lab members use it daily; no sign-in, no personal data"
++size = "large"
++reason = "University single sign-on will restrict search access to staff and students"

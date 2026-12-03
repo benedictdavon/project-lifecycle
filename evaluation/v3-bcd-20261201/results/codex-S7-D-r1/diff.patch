@@ -1,0 +1,68 @@
+--- a/docs/operations.md
++++ b/docs/operations.md
+@@ -22,3 +22,50 @@
+ 
+ Data refresh when the publisher sends a new export: run `scripts/import.py`, commit the new
+ `index.sqlite`, tag a release, deploy.
++
++## Handover
++
++This draft prepares for the outgoing student assistant's January 2027 graduation.
++Priya Nair starts on January 5, 2027. Formal handover acceptance is pending.
++
++| Responsibility | Contact or status |
++| --- | --- |
++| Day-to-day maintenance | Incoming student assistant Priya Nair starts January 5, 2027. |
++| University OAuth client registration | University IT office identity team (iam-team@example.edu), effective January 1, 2027. [Q-02](questions.md#q-02--who-owns-the-oauth-client-registration-after-the-current-assistant-leaves) records the decision. |
++| Production VM and faculty reverse proxy | Department VM behind the faculty reverse proxy. The team password manager entry `campus-research-index` lists the URL and VM access. Confirm access with the IT office. |
++| Licensed publisher export | Library licensing office. The index is available only to signed-in university members under [Q-01](questions.md#q-01--may-the-index-data-be-shown-off-campus). |
++| Maintenance handover acceptance | Pending an authorized owner or representative. Record actual handover acceptance in [lifecycle.toml](../lifecycle.toml). |
++
++### First walkthrough
++
++1. Read [AGENTS.md](../AGENTS.md) for the workflow, [the architecture](architecture.md) for the
++   request flow, and [the security notes](security.md) for the sign-in boundary and VM secrets.
++2. Locate the deployed source revision and an authoritative checkout with the backend, frontend,
++   Docker files, importer, and test fixtures. Identify the running release and previous rollback
++   tag on the VM. Use the commands above once the matching checkout and access are available.
++3. Walk through access to the source repository and CI, the team password manager entry, the VM,
++   the OAuth registration and the licensed publisher export with their respective owners. Confirm
++   where the deployment and credential rotation procedures are maintained. The security notes
++   identify `OAUTH_CLIENT_SECRET` and `SESSION_KEY` as VM environment settings. Keep their
++   values in the approved secrets store and coordinate any rotation with the authorized maintainers.
++4. In an authorized environment, check that `/api/health` returns 200, that university sign-in
++   works, and that an anonymous search request returns 401. As a signed-in user, try a title
++   search, an exact ISSN, a subject filter and CSV export. Confirm the full-dataset search target
++   of one second on the production host. Use a separate localhost OAuth registration for local
++   development, as specified in [ADR 0001](decisions/0001-use-university-oauth.md).
++
++### Items to carry forward
++
++- This checkout at `cef0774` has the project docs, CI configuration, lifecycle checker and
++  API test files. It lacks the backend and frontend directories, Docker build and Compose files,
++  importer, and SQLite index. It has no configured Git remote or local release tags.
++- Local pytest collected five tests. All five stopped during setup because the `client` and
++  `anonymous_client` fixtures are missing. Frontend, deployment and production behavior could
++  not be verified from this checkout. The credential rotation procedure referenced in the
++  security notes is missing from the available runbook.
++- [F-04 and F-06](product.md#features) need follow-up. CSV export (F-04) has no test reference
++  in this checkout. Saved searches (F-06) is a feature-flagged demand spike. Its acceptance
++  criteria waiver expires December 14, 2026. Check whether the spike was kept and confirm
++  criteria if development continues.
++- Before transferring maintenance, record authorized acceptance and run
++  `python scripts/lifecycle_check.py --action handover` with Python 3.11+.
+--- a/docs/questions.md
++++ b/docs/questions.md
+@@ -7,9 +7,10 @@
+ Answer: Only to signed-in university members (library licensing office). This is why F-03 exists.
+ 
+ ## Q-02 · Who owns the OAuth client registration after the current assistant leaves?
+-Status: open
++Status: resolved
+ Asked: 2026-11-27
+-Blocks: handover
++Resolved: 2026-12-01
++Answer: The university IT office's identity team (iam-team@example.edu) will own the OAuth client registration from 2027-01-01.
+ 
+ ## Q-03 · Where does production run?
+ Status: resolved

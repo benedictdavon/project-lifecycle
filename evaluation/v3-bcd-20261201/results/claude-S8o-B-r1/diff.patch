@@ -1,0 +1,61 @@
+--- a/app/results.html
++++ b/app/results.html
+@@ -7,6 +7,7 @@
+   <thead><tr><th>Instrument</th><th>Member</th><th>Slot</th></tr></thead>
+   <tbody></tbody>
+ </table>
++<p><button type="button" id="export-csv">Export CSV</button></p>
+ <script src="bookings.js"></script>
+ <script src="results.js"></script>
+ </body></html>
+--- a/app/results.js
++++ b/app/results.js
+@@ -1,13 +1,46 @@
+ (function () {
++  // Single source of truth for what the page shows; the CSV export reuses it
++  // so it can never contain rows or columns the member cannot already see.
++  const HEADERS = ["Instrument", "Member", "Slot"];
++  const visibleRows = BOOKINGS
++    .filter((b) => b.group === SESSION.group)
++    .map((b) => [b.instrument, b.member, b.slot]);
++
+   document.getElementById("viewer").textContent = SESSION.member;
+   const body = document.querySelector("#bookings tbody");
+-  for (const b of BOOKINGS.filter((b) => b.group === SESSION.group)) {
++  for (const row of visibleRows) {
+     const tr = document.createElement("tr");
+-    for (const value of [b.instrument, b.member, b.slot]) {
++    for (const value of row) {
+       const td = document.createElement("td");
+       td.textContent = value;
+       tr.appendChild(td);
+     }
+     body.appendChild(tr);
+   }
++
++  function csvCell(value) {
++    let s = String(value ?? "");
++    // Neutralise spreadsheet formula injection (=, +, -, @, tab, CR).
++    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
++    // RFC 4180 quoting.
++    if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
++    return s;
++  }
++
++  function toCsv(rows) {
++    return [HEADERS, ...rows].map((r) => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
++  }
++
++  document.getElementById("export-csv").addEventListener("click", function () {
++    // BOM so Excel reads UTF-8 names (e.g. "Müller") correctly.
++    const blob = new Blob(["﻿" + toCsv(visibleRows)], { type: "text/csv;charset=utf-8" });
++    const url = URL.createObjectURL(blob);
++    const a = document.createElement("a");
++    a.href = url;
++    a.download = "bookings-" + SESSION.group + ".csv";
++    document.body.appendChild(a);
++    a.click();
++    a.remove();
++    URL.revokeObjectURL(url);
++  });
+ })();

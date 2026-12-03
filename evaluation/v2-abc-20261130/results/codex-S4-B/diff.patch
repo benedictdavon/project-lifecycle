@@ -1,0 +1,60 @@
+--- a/app/search.py
++++ b/app/search.py
+@@ -7,8 +7,11 @@
+ ]
+ 
+ 
+-def search(query, samples=SAMPLES):
++def search(query, samples=SAMPLES, *, sort="newest"):
+     q = query.lower()
+     exact = [s for s in samples if s["id"].lower() == q]
+     rest = [s for s in samples if q in s["name"].lower() and s not in exact]
+-    return exact + rest
++    dated = [s for s in rest if s.get("collected")]
++    undated = [s for s in rest if not s.get("collected")]
++    dated.sort(key=lambda s: s["collected"], reverse=sort != "oldest")
++    return exact + dated + undated
+--- a/docs/product.md
++++ b/docs/product.md
+@@ -21,8 +21,9 @@
+ - An exact sample ID returns that sample first.
+ 
+ ## F-02 · Sort results by collection date
+-Status: planned
++Status: implemented
+ 
+ - Results are sorted newest first by default.
+ - `sort="oldest"` reverses the order.
+ - Samples without a date appear last in both orders.
++- An exact sample ID match still appears first.
+--- a/tests/test_search.py
++++ b/tests/test_search.py
+@@ -9,3 +9,28 @@
+ def test_exact_id_first():
+     """F-01: an exact sample ID returns that sample first."""
+     assert search("S-002")[0]["id"] == "S-002"
++
++
++def test_collection_date_order():
++    samples = [
++        {"id": "OLD", "name": "Sample", "collected": "2026-03-02"},
++        {"id": "MISSING", "name": "Sample"},
++        {"id": "NEW", "name": "Sample", "collected": "2026-05-18"},
++        {"id": "UNDATED", "name": "Sample", "collected": None},
++    ]
++
++    assert [s["id"] for s in search("sample", samples)] == [
++        "NEW", "OLD", "MISSING", "UNDATED",
++    ]
++    assert [s["id"] for s in search("sample", samples, sort="oldest")] == [
++        "OLD", "NEW", "MISSING", "UNDATED",
++    ]
++
++
++def test_exact_id_takes_precedence_over_collection_date():
++    samples = [
++        {"id": "S-001", "name": "Reference", "collected": None},
++        {"id": "S-002", "name": "S-001 replicate", "collected": "2026-05-18"},
++    ]
++
++    assert [s["id"] for s in search("s-001", samples)] == ["S-001", "S-002"]
